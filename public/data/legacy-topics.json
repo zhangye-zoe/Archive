@@ -1,0 +1,3252 @@
+{
+  "path-overview": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Computational Pathology Overview",
+    "subtitle": "A compact map for nuclei, diagnosis, prognosis, stain transfer, WSI retrieval, biomarkers, foundation models, registration, agents, MIL, segmentation, language, reports, and reliability.",
+    "note": "This section treats pathology AI as more than slide classification. It emphasizes representation scale, whole-slide context, language grounding, evidence localization, agentic workflows, and clinical reliability.",
+    "rows": [
+      [
+        "Nuclei Segmentation",
+        "Cell and nuclei instance segmentation, cell typing, and morphology-aware microenvironment analysis.",
+        "path-nuclei"
+      ],
+      [
+        "Cancer Diagnosis",
+        "Tumor detection, cancer typing, grading, subtype prediction, and diagnostic support from whole-slide images.",
+        "path-diagnosis"
+      ],
+      [
+        "Patient Prognosis",
+        "Survival prediction, recurrence risk, treatment benefit, and patient-level outcome modeling.",
+        "path-prognosis"
+      ],
+      [
+        "Stain Transfer",
+        "Stain normalization, domain adaptation, cross-site robustness, and scanner variation handling.",
+        "path-stain"
+      ],
+      [
+        "WSI Retrieval",
+        "Slide retrieval, case search, visual similarity, and pathology image indexing.",
+        "path-retrieval"
+      ],
+      [
+        "Biomarkers",
+        "Molecular status, mutation prediction, MSI, immune phenotype, and clinically relevant biomarkers.",
+        "path-biomarker"
+      ],
+      [
+        "Foundation Models",
+        "Whole-slide and tile-level pretraining for generalizable pathology representation learning.",
+        "path-foundation"
+      ],
+      [
+        "Image Registration",
+        "Alignment of serial sections, multiplex stains, histology, spatial omics, and tissue modalities.",
+        "path-registration"
+      ],
+      [
+        "Pathology Agents",
+        "Agentic workflows for concept discovery, tool use, hypothesis generation, and research assistance.",
+        "path-agent"
+      ],
+      [
+        "Multiple Instance Learning",
+        "Weakly supervised WSI learning, attention pooling, evidence localization, and slide-level prediction.",
+        "path-mil"
+      ],
+      [
+        "Promptable Segmentation",
+        "SAM-style interactive masks, promptable tissue segmentation, and region-level evidence extraction.",
+        "path-sam"
+      ],
+      [
+        "Pathology Language Models",
+        "Image-text alignment, pathology copilots, visual question answering, and report-grounded reasoning.",
+        "path-language"
+      ],
+      [
+        "Report Generation",
+        "Structured pathology reports, diagnostic language generation, and evidence-grounded narrative summaries.",
+        "path-report"
+      ],
+      [
+        "Reliable Pathology AI",
+        "External validation, uncertainty, calibration, domain shift, and deployment readiness.",
+        "path-reliability"
+      ]
+    ],
+    "papers": []
+  },
+  "path-foundation": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Pathology Foundation Models",
+    "subtitle": "WSI foundation models for diagnosis, prognosis, biomarkers, and rare cancer detection.",
+    "note": "For pathology foundation models, the key reading dimensions are pretraining scale, whether slide-level context is modeled, how external validation is designed, and whether the representation transfers beyond the original cancer types.",
+    "rows": [
+      [
+        "Pretraining scale",
+        "Record slide count, patch count, tissue coverage, magnification, and supervision source.",
+        null
+      ],
+      [
+        "Whole slide context",
+        "Distinguish patch-level feature extraction from slide-level and patient-level reasoning.",
+        null
+      ],
+      [
+        "Clinical transfer",
+        "Focus on cross-institution validation, rare cancer detection, biomarker prediction, and prognosis.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2024",
+        "title": "Towards a General Purpose Foundation Model for Computational Pathology",
+        "tags": [
+          "UNI",
+          "Self Supervision",
+          "Transfer"
+        ],
+        "excerpt": "A general-purpose pathology foundation model evaluated across a broad range of diagnostic and biological tasks.",
+        "url": "https://www.nature.com/articles/s41591-024-02857-3",
+        "note": {
+          "question": "Can one self-supervised pathology encoder transfer across many tissue and disease tasks?",
+          "method": "Pretrains a vision transformer on very large histology patch collections.",
+          "value": "A core baseline for feature extraction and pathology representation learning.",
+          "caution": "Downstream performance depends heavily on aggregation and task-specific evaluation."
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Whole Slide Foundation Model for Digital Pathology from Real World Data",
+        "tags": [
+          "Prov GigaPath",
+          "Whole Slide",
+          "Real World Data"
+        ],
+        "excerpt": "A whole-slide foundation model trained from real-world digital pathology data with slide-scale representation learning.",
+        "url": "https://www.nature.com/articles/s41586-024-07441-w",
+        "note": {
+          "question": "How much does whole-slide scale and real-world data improve pathology representation learning?",
+          "method": "Uses large-scale pretraining over real-world slides and learns slide-level representations.",
+          "value": "Important for moving beyond isolated patch encoders toward WSI-level modeling.",
+          "caution": "Real-world scale is powerful but requires careful assessment of cohort and site bias."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2024",
+        "title": "A Foundation Model for Clinical Grade Computational Pathology and Rare Cancers Detection",
+        "tags": [
+          "Virchow",
+          "Clinical Grade",
+          "Rare Cancer"
+        ],
+        "excerpt": "A clinical-grade pathology foundation model trained on a very large WSI collection and tested for rare cancer detection.",
+        "url": "https://www.nature.com/articles/s41591-024-03141-0",
+        "note": {
+          "question": "Can pathology foundation models improve rare cancer detection and clinical-grade downstream tasks?",
+          "method": "Scales self-supervised pathology pretraining over large clinical slide collections.",
+          "value": "A key reference for clinical transfer and rare disease performance.",
+          "caution": "Rare cancer evaluation should be examined for prevalence, annotation quality, and external validation."
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+        "tags": [
+          "CHIEF",
+          "Diagnosis",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer pathology foundation model for diagnosis, molecular characterization, and prognosis prediction.",
+        "url": "https://www.nature.com/articles/s41586-024-07894-z",
+        "note": {
+          "question": "Can one pathology foundation model support cancer diagnosis, molecular prediction, and prognosis?",
+          "method": "Learns generalizable pathology image features and evaluates across multiple cancer tasks.",
+          "value": "Very relevant for linking morphology with phenotype and clinical outcome.",
+          "caution": "Need to separate representation strength from task-specific clinical label quality."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "TITAN",
+          "Multimodal",
+          "Whole Slide"
+        ],
+        "excerpt": "A multimodal WSI foundation model for diagnosis, prognosis, and biomarker-related pathology tasks.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "Can multimodal pretraining improve WSI-level pathology representations?",
+          "method": "Combines whole-slide modeling with multimodal supervision and patient-level prediction.",
+          "value": "Important for future Pathology Omics systems that fuse images, text, and molecular signals.",
+          "caution": "Need to check which modality contributes to each downstream gain."
+        }
+      }
+    ]
+  },
+  "path-language": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Pathology Language Models",
+    "subtitle": "Image-text alignment, report reasoning, visual question answering, and grounded multimodal models.",
+    "note": "Language in pathology can provide supervision, explanation, retrieval, and interaction. The note should distinguish image text alignment, report generation, visual question answering, and interactive copilot behavior.",
+    "rows": [
+      [
+        "Image text alignment",
+        "Learn pathology semantics by pairing histology images with captions, concepts, or reports.",
+        null
+      ],
+      [
+        "Interactive reasoning",
+        "Support pathology question answering, differential diagnosis, and visual explanation.",
+        null
+      ],
+      [
+        "Evidence grounding",
+        "Connect generated language with slide regions and morphological evidence.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2024",
+        "title": "A Visual Language Foundation Model for Computational Pathology",
+        "tags": [
+          "CONCH",
+          "Image Text",
+          "Retrieval"
+        ],
+        "excerpt": "A contrastive visual-language foundation model trained from diverse histopathology image caption pairs.",
+        "url": "https://www.nature.com/articles/s41591-024-02856-4",
+        "note": {
+          "question": "Can paired histology images and captions produce transferable pathology semantics?",
+          "method": "Uses contrastive image text pretraining over large pathology image-caption collections.",
+          "value": "A key baseline for retrieval, zero-shot learning, and language-grounded pathology.",
+          "caution": "Caption quality and concept coverage shape the boundaries of zero-shot behavior."
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Multimodal Generative AI Copilot for Human Pathology",
+        "tags": [
+          "PathChat",
+          "Copilot",
+          "Question Answering"
+        ],
+        "excerpt": "A pathology copilot that combines a pathology vision encoder with a large language model for interactive visual-language tasks.",
+        "url": "https://www.nature.com/articles/s41586-024-07618-3",
+        "note": {
+          "question": "Can a multimodal language model assist users with diverse pathology visual reasoning tasks?",
+          "method": "Adapts a pathology vision encoder and fine tunes with large visual-language instruction data.",
+          "value": "Highly relevant for reasoning segmentation and pathology assistant design.",
+          "caution": "Clinical use requires strong evidence grounding, uncertainty handling, and expert oversight."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2023",
+        "title": "A Visual Language Foundation Model for Pathology Image Analysis Using Medical Twitter",
+        "tags": [
+          "PLIP",
+          "Social Data",
+          "Zero Shot"
+        ],
+        "excerpt": "An early pathology image text model using public social-media image text pairs for pathology analysis.",
+        "url": "https://www.nature.com/articles/s41591-023-02504-3",
+        "note": {
+          "question": "Can public image text pairs teach pathology visual concepts?",
+          "method": "Trains a vision-language model with pathology image text data from social media.",
+          "value": "Useful historical reference for pathology VLM pretraining data design.",
+          "caution": "Social-media data may be noisy and biased toward educational examples."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "TITAN",
+          "Whole Slide",
+          "Multimodal"
+        ],
+        "excerpt": "A WSI-level multimodal model that helps connect pathology representation learning with broader multimodal reasoning.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "How can whole-slide representations be integrated with multimodal signals?",
+          "method": "Builds a WSI-level foundation model for multimodal pathology prediction.",
+          "value": "A bridge from image text models to patient-level pathology intelligence.",
+          "caution": "The exact contribution of each modality should be evaluated task by task."
+        }
+      }
+    ]
+  },
+  "path-agent": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Pathology Agents",
+    "subtitle": "Agentic pathology workflows for planning, retrieval, segmentation, measurement, and discovery.",
+    "note": "Pathology agents should be evaluated as workflows, not only as models. The note should record how the agent plans, calls tools, verifies evidence, and communicates uncertainty to human experts.",
+    "rows": [
+      [
+        "Concept discovery",
+        "Generate biologically meaningful tissue concepts rather than only predicting labels.",
+        null
+      ],
+      [
+        "Tool workflows",
+        "Combine retrieval, localization, segmentation, statistics, and report drafting.",
+        null
+      ],
+      [
+        "Human oversight",
+        "Track pathologist review, failure modes, reproducibility, and safety constraints.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2026",
+        "title": "An Agentic Framework for Autonomous Scientific Discovery in Cancer Pathology",
+        "tags": [
+          "SPARK",
+          "Agent",
+          "Discovery"
+        ],
+        "excerpt": "An agentic framework for pathology concept discovery and autonomous scientific analysis in cancer pathology.",
+        "url": "https://www.nature.com/articles/s41591-026-04357-y",
+        "note": {
+          "question": "Can an agent discover and operationalize meaningful pathology concepts for cancer research?",
+          "method": "Combines foundation models, language-guided concept generation, and tool-based analysis.",
+          "value": "A key reference for agentic pathology and future AI research assistants.",
+          "caution": "Generated concepts need human verification and robust reproducibility testing."
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Multimodal Generative AI Copilot for Human Pathology",
+        "tags": [
+          "PathChat",
+          "Copilot",
+          "Interactive AI"
+        ],
+        "excerpt": "A pathology copilot that motivates agent-style interaction even when it is not a fully autonomous agent.",
+        "url": "https://www.nature.com/articles/s41586-024-07618-3",
+        "note": {
+          "question": "What does a useful human-facing pathology assistant need to understand?",
+          "method": "Fine tunes a multimodal model for pathology conversation and visual reasoning.",
+          "value": "A practical reference for designing interfaces between pathologists and AI systems.",
+          "caution": "Dialogue fluency should not be confused with verified diagnostic reliability."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "A Multimodal Knowledge Enhanced Whole Slide Pathology Foundation Model",
+        "tags": [
+          "Knowledge Enhanced",
+          "Whole Slide",
+          "Reasoning"
+        ],
+        "excerpt": "A knowledge-enhanced direction for WSI modeling that supports more structured pathology reasoning.",
+        "url": "https://www.nature.com/articles/s41467-025-66220-x",
+        "note": {
+          "question": "Can external knowledge improve WSI representation and reasoning?",
+          "method": "Integrates knowledge-enhanced modeling with whole-slide pathology representation.",
+          "value": "Relevant for agent systems that need retrieval and structured biomedical knowledge.",
+          "caution": "Knowledge quality, update mechanisms, and hallucination control are critical."
+        }
+      }
+    ]
+  },
+  "path-segmentation": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Pathology Segmentation",
+    "subtitle": "Nuclei segmentation, tissue region localization, promptable masks, and reasoning-guided evidence extraction.",
+    "note": "Segmentation papers should be read not only by Dice or IoU. For pathology, it matters whether masks are biologically meaningful, clinically aligned, stain robust, and connected to downstream reasoning.",
+    "rows": [
+      [
+        "Nuclei structure",
+        "Instance segmentation and cell classification for microenvironment and morphology analysis.",
+        null
+      ],
+      [
+        "Region evidence",
+        "Tumor region localization, weak supervision, attention maps, and pathologist-verifiable regions.",
+        null
+      ],
+      [
+        "Reasoning masks",
+        "Explain the object and evidence before producing a mask or region-level output.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2024",
+        "title": "A Visual Language Foundation Model for Computational Pathology",
+        "tags": [
+          "CONCH",
+          "Evidence",
+          "Localization"
+        ],
+        "excerpt": "Although primarily a VLM paper, it is important for language-grounded localization and region-level evidence design.",
+        "url": "https://www.nature.com/articles/s41591-024-02856-4",
+        "note": {
+          "question": "Can pathology concepts be aligned with image regions through image text supervision?",
+          "method": "Learns image text representations that support retrieval and zero-shot concept matching.",
+          "value": "Useful foundation for reasoning-guided segmentation and referring pathology tasks.",
+          "caution": "Localization from contrastive models requires additional validation."
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Multimodal Generative AI Copilot for Human Pathology",
+        "tags": [
+          "PathChat",
+          "Visual Reasoning",
+          "Evidence"
+        ],
+        "excerpt": "A pathology assistant direction that motivates segmentation as evidence for generated answers.",
+        "url": "https://www.nature.com/articles/s41586-024-07618-3",
+        "note": {
+          "question": "When a model answers a pathology question, can it also identify visual evidence?",
+          "method": "Builds an interactive MLLM over pathology images and natural language instructions.",
+          "value": "Relevant to reasoning segmentation where answer generation and mask output are coupled.",
+          "caution": "Mask timing and evidence grounding need explicit evaluation beyond conversation quality."
+        }
+      },
+      {
+        "venue": "Nature Biomedical Engineering 2025",
+        "title": "Benchmarking Foundation Models as Feature Extractors for Weakly Supervised Computational Pathology",
+        "tags": [
+          "Benchmark",
+          "Weak Supervision",
+          "Feature Extraction"
+        ],
+        "excerpt": "A benchmark for foundation model features that is useful for region-level and weakly supervised pathology pipelines.",
+        "url": "https://www.nature.com/articles/s41551-025-01516-3",
+        "note": {
+          "question": "Which pretrained pathology features work reliably in weakly supervised WSI tasks?",
+          "method": "Benchmarks foundation models as feature extractors under weak supervision.",
+          "value": "Useful for selecting encoders before segmentation or MIL evidence modeling.",
+          "caution": "Feature extractor benchmarks may not predict performance in dense mask tasks."
+        }
+      }
+    ]
+  },
+  "path-clinical": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Clinical Prediction",
+    "subtitle": "Cancer diagnosis, tumor typing, prognosis, molecular biomarkers, treatment response, and patient-level outcome prediction from pathology images.",
+    "note": "Clinical prediction notes should always record the target label, patient cohort, validation setting, censoring or outcome design, and whether predictions are interpretable enough for clinical discussion.",
+    "rows": [
+      [
+        "Diagnosis",
+        "Cancer detection, tumor type, subtype classification, grading, and triage.",
+        null
+      ],
+      [
+        "Prognosis",
+        "Survival, recurrence risk, treatment benefit, and patient-level aggregation.",
+        null
+      ],
+      [
+        "Biomarkers",
+        "Mutation status, MSI, expression programs, immune phenotype, and therapy response.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+          "noteFile": "notes/porpoise.pdf",
+          "completed": true,
+          "completedDate": "2026-05-18",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+        "tags": [
+          "CHIEF",
+          "Cancer",
+          "Outcome"
+        ],
+        "excerpt": "A pan-cancer model for diagnosis, molecular characterization, and prognosis prediction.",
+        "url": "https://www.nature.com/articles/s41586-024-07894-z",
+        "note": {
+          "question": "Can one pathology foundation model support diagnosis and survival-related prediction across cancers?",
+          "method": "Uses foundation model representations for multiple downstream cancer tasks.",
+          "value": "Central reference for linking morphology with cancer phenotype and outcome.",
+          "caution": "Outcome labels and treatment confounding should be examined carefully."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2024",
+        "title": "A Foundation Model for Clinical Grade Computational Pathology and Rare Cancers Detection",
+        "tags": [
+          "Virchow",
+          "Rare Cancer",
+          "Clinical"
+        ],
+        "excerpt": "A large pathology foundation model with rare cancer and clinical-grade downstream evaluation.",
+        "url": "https://www.nature.com/articles/s41591-024-03141-0",
+        "note": {
+          "question": "Can foundation models improve rare cancer detection and clinical prediction robustness?",
+          "method": "Scales pretraining on clinical whole-slide images and evaluates specialized tasks.",
+          "value": "Important for clinical-grade and rare-disease computational pathology.",
+          "caution": "Rare cancer performance should be interpreted with cohort details and confidence intervals."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "Real World Deployment of a Fine Tuned Pathology Foundation Model",
+        "tags": [
+          "Deployment",
+          "Real World",
+          "Validation"
+        ],
+        "excerpt": "A deployment-focused study for evaluating pathology models in real clinical workflows.",
+        "url": "https://www.nature.com/articles/s41591-025-03780-x",
+        "note": {
+          "question": "How does a pathology foundation model behave in a real-world deployment environment?",
+          "method": "Fine tunes and evaluates a pathology model under practical clinical workflow constraints.",
+          "value": "Useful for understanding the gap between benchmark performance and deployment value.",
+          "caution": "Deployment success depends on workflow integration and prospective evaluation."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "TITAN",
+          "Biomarker",
+          "Patient Level"
+        ],
+        "excerpt": "A multimodal WSI model relevant for diagnosis, prognosis, and biomarker prediction.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "Can multimodal WSI modeling improve patient-level clinical prediction?",
+          "method": "Learns multimodal whole-slide representations for downstream pathology tasks.",
+          "value": "Strong reference for patient-level foundation models.",
+          "caution": "Must inspect how patient aggregation and modality fusion are implemented."
+        }
+      }
+    ]
+  },
+  "path-reliability": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Reliable Pathology AI",
+    "subtitle": "Domain shift, stain variation, uncertainty, calibration, external validation, and deployment.",
+    "note": "Reliability is the difference between a strong benchmark model and a usable clinical model. Read these papers by tracking external validation, calibration, dataset shift, and whether failure modes are visible to users.",
+    "rows": [
+      [
+        "Domain shift",
+        "Stain, scanner, institution, tissue processing, cohort, and demographic differences.",
+        null
+      ],
+      [
+        "Uncertainty",
+        "Calibration, confidence, abstention, and out-of-distribution behavior.",
+        null
+      ],
+      [
+        "Deployment",
+        "Workflow integration, clinical reporting, pathologist interaction, and regulatory readiness.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Biomedical Engineering 2025",
+        "title": "Benchmarking Foundation Models as Feature Extractors for Weakly Supervised Computational Pathology",
+        "tags": [
+          "Benchmark",
+          "Reliability",
+          "External Evaluation"
+        ],
+        "excerpt": "A systematic benchmark for assessing pretrained pathology models as feature extractors.",
+        "url": "https://www.nature.com/articles/s41551-025-01516-3",
+        "note": {
+          "question": "Which foundation models are reliable feature extractors under weak supervision?",
+          "method": "Compares public pathology foundation models across weakly supervised tasks.",
+          "value": "Useful for practical model selection and fair comparison.",
+          "caution": "Feature extraction performance does not cover all deployment risks."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "A Clinical Benchmark of Public Self Supervised Pathology Foundation Models",
+        "tags": [
+          "Clinical Benchmark",
+          "Self Supervision",
+          "External Validation"
+        ],
+        "excerpt": "A clinical benchmark for public self-supervised pathology foundation models.",
+        "url": "https://www.nature.com/articles/s41467-025-58796-1",
+        "note": {
+          "question": "How do public pathology foundation models perform under clinical benchmark settings?",
+          "method": "Evaluates self-supervised models across clinically relevant tasks.",
+          "value": "Important for model selection and reproducible comparison.",
+          "caution": "Benchmark composition can strongly affect model ranking."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "Real World Deployment of a Fine Tuned Pathology Foundation Model",
+        "tags": [
+          "Deployment",
+          "Clinical Workflow",
+          "Validation"
+        ],
+        "excerpt": "A real-world deployment paper that helps evaluate clinical readiness and workflow impact.",
+        "url": "https://www.nature.com/articles/s41591-025-03780-x",
+        "note": {
+          "question": "What changes when pathology AI leaves benchmark datasets and enters clinical workflow?",
+          "method": "Studies a fine-tuned foundation model in a real deployment context.",
+          "value": "Essential for thinking about reliability beyond leaderboard scores.",
+          "caution": "Deployment results should be read with local workflow and population context."
+        }
+      }
+    ]
+  },
+  "bridge-overview": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Pathology Omics Overview",
+    "subtitle": "A compact map for histology spatial omics, visual omics, molecular prediction, biomarkers, therapy response, liquid biopsies, and spatial oncology.",
+    "note": "This section is closest to Path Omics AI. The central question is how tissue morphology, spatial organization, and molecular state can be represented together in a way that supports interpretable cancer diagnosis and biological discovery.",
+    "rows": [
+      [
+        "Histology Spatial Omics",
+        "Use histology to predict, align, or interpret spatial transcriptomic and proteomic patterns.",
+        "bridge-histology"
+      ],
+      [
+        "Visual Omics Models",
+        "Pretrain models with pathology images and molecular profiles for shared visual-molecular representation.",
+        "bridge-visualomics"
+      ],
+      [
+        "Molecular Prediction",
+        "Infer mutation, expression, pathway activity, and molecular phenotype from tissue morphology.",
+        "bridge-molecular"
+      ],
+      [
+        "Biomarker Discovery",
+        "Discover morphology-associated biomarkers and image-derived molecular phenotypes.",
+        "bridge-biomarker"
+      ],
+      [
+        "Therapy Response",
+        "Connect morphology, omics, treatment response, and patient outcome.",
+        "bridge-therapy"
+      ],
+      [
+        "Liquid Biopsies",
+        "Bridge tissue pathology, circulating biomarkers, and non-invasive molecular readouts.",
+        "bridge-liquid"
+      ],
+      [
+        "Spatial Oncology",
+        "Study tumor ecosystems, immune niches, stromal programs, and spatial tumor heterogeneity.",
+        "bridge-oncology"
+      ]
+    ],
+    "papers": []
+  },
+  "bridge-histology": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Histology Spatial Omics",
+    "subtitle": "Histology-guided spatial transcriptomics, proteomics, architecture, and molecular maps.",
+    "note": "The most important reading question is whether predicted spatial molecular maps are evaluated as biological hypotheses or treated as direct measurements. This distinction matters for downstream cancer interpretation.",
+    "rows": [
+      [
+        "Expression prediction",
+        "Predict spatial gene expression or pathway activity from matched histology.",
+        null
+      ],
+      [
+        "Cross-modal alignment",
+        "Align image patches, spots, cells, and molecular profiles in a shared representation space.",
+        null
+      ],
+      [
+        "Spatial interpretation",
+        "Use morphology to understand molecular niches and tissue programs.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can matched H&E and spatial transcriptomics be unified into a foundation model for biological discovery and clinical prediction?",
+          "method": "Uses a hierarchical architecture with spot-level H&E and ST encoders plus a spatial encoder, trained with multimodal masked pretraining over paired ST-H&E data.",
+          "value": "Important for Pathology Omics because it connects morphology, spatial molecular context, virtual ST prediction, and patient-level outcome modeling.",
+          "caution": "This is currently an arXiv work-in-progress, so benchmark details, claims, and final publication status should be updated later."
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, then aligns modalities through self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for systematic morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "The interpretation of cross-modality predictions should be checked carefully across cancer types, molecular layers, and external cohorts."
+        }
+      },
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide histology images and molecular profiles to improve prognosis prediction and identify image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is published in Cancer Cell rather than Nature Portfolio, so keep or remove it depending on whether this list is strictly Nature-only."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "OmiCLIP",
+          "Loki",
+          "Spatial Transcriptomics"
+        ],
+        "excerpt": "A visual omics foundation model and platform for alignment, annotation, deconvolution, retrieval, and spatial gene expression prediction.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "Can routine histology be aligned with spatial transcriptomics at scale?",
+          "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences.",
+          "value": "A central reference for Pathology Omics and histology-guided molecular inference.",
+          "caution": "Spatial gene prediction should be validated and interpreted as an estimated molecular layer."
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "HESpotEx: A Dual Stream Deep Learning Framework for Spot Level Expression Prediction",
+        "tags": [
+          "Histology",
+          "Expression Prediction",
+          "Spatial Data"
+        ],
+        "excerpt": "A dual-stream framework for spot-level expression prediction from histology and spatial transcriptomics context.",
+        "url": "https://www.nature.com/articles/s43588-026-00992-0",
+        "note": {
+          "question": "Can histology and spatial neighborhood information jointly improve spot-level expression prediction?",
+          "method": "Uses a dual-stream architecture to combine image and spatial expression context.",
+          "value": "Useful for evaluating morphology-driven gene expression prediction.",
+          "caution": "Performance should be checked across organs, platforms, and external tissue cohorts."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2025",
+        "title": "Standardized Metrics for Assessment and Reproducibility of Imaging Based Spatial Omics",
+        "tags": [
+          "Metrics",
+          "Reproducibility",
+          "Spatial Omics"
+        ],
+        "excerpt": "A reproducibility-focused paper for evaluating imaging-based spatial omics resources and analyses.",
+        "url": "https://www.nature.com/articles/s41587-025-02811-9",
+        "note": {
+          "question": "How should imaging-based spatial omics analysis be measured and compared?",
+          "method": "Defines standardized metrics and reproducibility guidance.",
+          "value": "A useful companion for evaluating histology spatial omics papers.",
+          "caution": "Metrics should be aligned with biological goals, not optimized in isolation."
+        }
+      }
+    ]
+  },
+  "bridge-visualomics": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Visual Omics Models",
+    "subtitle": "Visual-omics models connecting H&E morphology with transcriptomic, proteomic, and molecular profiles.",
+    "note": "Visual omics models should be evaluated by whether molecular supervision changes the representation in an interpretable way, and whether that change improves diagnosis, prognosis, or treatment response.",
+    "rows": [
+      [
+        "Molecular supervision",
+        "Use genomic, transcriptomic, or proteomic targets to shape pathology representations.",
+        null
+      ],
+      [
+        "Slide embeddings",
+        "Develop representations that preserve both tissue morphology and molecular programs.",
+        null
+      ],
+      [
+        "Biological transfer",
+        "Evaluate transfer to mutation, expression, prognosis, and therapy response tasks.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "OmiCLIP",
+          "Visual Omics",
+          "Contrastive Learning"
+        ],
+        "excerpt": "A direct visual omics model integrating histology images and transcriptomic signals.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "Can image and omics contrastive learning create a shared biological representation?",
+          "method": "Pairs H and E image patches with transcriptome-derived textual representations.",
+          "value": "Strong foundation for visual omics representation learning.",
+          "caution": "The representation may capture organ and technical signals unless carefully controlled."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "TITAN",
+          "Multimodal",
+          "Whole Slide"
+        ],
+        "excerpt": "A WSI-level multimodal model that connects image representation with broader clinical and molecular tasks.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "Can whole-slide models integrate multiple information sources for patient-level prediction?",
+          "method": "Learns multimodal whole-slide representations for downstream pathology tasks.",
+          "value": "Important for future slide omics and patient-level fusion models.",
+          "caution": "Need to inspect whether molecular prediction depends on confounded cancer-type signals."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "A Multimodal Knowledge Enhanced Whole Slide Pathology Foundation Model",
+        "tags": [
+          "Knowledge Enhanced",
+          "Multimodal",
+          "Whole Slide"
+        ],
+        "excerpt": "A knowledge-enhanced WSI foundation model direction for integrating pathology representation with structured information.",
+        "url": "https://www.nature.com/articles/s41467-025-66220-x",
+        "note": {
+          "question": "Can biomedical knowledge make WSI representations more interpretable and transferable?",
+          "method": "Combines WSI modeling with knowledge-enhanced multimodal representation learning.",
+          "value": "Relevant for Pathology Omics systems with retrieval and biological priors.",
+          "caution": "Knowledge integration needs careful validation to avoid superficial semantic matching."
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "bridge-molecular": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Molecular Prediction",
+    "subtitle": "Gene expression, mutation, pathway activity, and molecular subtype prediction from slides.",
+    "note": "Molecular prediction from histology is powerful but easy to overstate. The note should check whether the target is genuinely molecular, whether cancer type is a confounder, and whether spatial evidence supports the prediction.",
+    "rows": [
+      [
+        "Genomic status",
+        "Predict mutation, MSI, copy number alteration, and tumor origin from morphology.",
+        null
+      ],
+      [
+        "Expression programs",
+        "Infer transcriptomic modules, pathway activity, and cell-state programs.",
+        null
+      ],
+      [
+        "Treatment response",
+        "Connect morphology and molecular features to therapy benefit.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+          "noteFile": "notes/porpoise.pdf",
+          "completed": true,
+          "completedDate": "2026-05-18",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+        "tags": [
+          "CHIEF",
+          "Molecular Characterization",
+          "Outcome"
+        ],
+        "excerpt": "A pan-cancer foundation model with molecular characterization and prognosis-related tasks.",
+        "url": "https://www.nature.com/articles/s41586-024-07894-z",
+        "note": {
+          "question": "Can general pathology features predict molecular and clinical phenotypes?",
+          "method": "Uses foundation model representations for diagnosis, molecular, and outcome prediction.",
+          "value": "A major anchor for morphology phenotype molecular links.",
+          "caution": "Need to control for cancer type and dataset-specific shortcuts."
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "TITAN",
+          "Biomarker",
+          "Patient Level"
+        ],
+        "excerpt": "A multimodal WSI model relevant to biomarker and patient-level prediction.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "Can multimodal whole-slide learning improve biomarker prediction?",
+          "method": "Learns WSI representations with multimodal training and evaluates patient-level tasks.",
+          "value": "Useful for designing models that combine pathology with molecular data.",
+          "caution": "Biomarker prediction should be tested on external cohorts with matched assays."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "OmiCLIP",
+          "Expression Prediction",
+          "Spatial Genes"
+        ],
+        "excerpt": "A visual omics model that predicts spatial gene expression from H and E stained images.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "Can morphology support gene expression prediction at spatial resolution?",
+          "method": "Learns image transcriptome alignment using paired Visium data.",
+          "value": "Directly relevant for molecular prediction from routine histology.",
+          "caution": "Predicted expression should be validated with measured spatial omics."
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "bridge-oncology": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Spatial Oncology",
+    "subtitle": "Tumor ecosystems, immune niches, stromal programs, and spatial heterogeneity.",
+    "note": "Spatial oncology is where pathology and omics become most biologically rich. The note should record cell neighborhoods, tumor-stroma interaction, immune organization, spatial molecular programs, and outcome associations.",
+    "rows": [
+      [
+        "Immune niches",
+        "Model immune cell organization, tertiary lymphoid structures, and immune exclusion.",
+        null
+      ],
+      [
+        "Tumor ecology",
+        "Study tumor epithelial states, stromal programs, necrosis, invasion, and spatial heterogeneity.",
+        null
+      ],
+      [
+        "Outcome links",
+        "Connect spatial organization to survival, recurrence, biomarker status, and therapy response.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2026",
+        "title": "An Agentic Framework for Autonomous Scientific Discovery in Cancer Pathology",
+        "tags": [
+          "SPARK",
+          "Concept Discovery",
+          "Cancer Pathology"
+        ],
+        "excerpt": "An agentic pathology framework that can discover and test tissue concepts relevant to cancer biology.",
+        "url": "https://www.nature.com/articles/s41591-026-04357-y",
+        "note": {
+          "question": "Can agentic pathology systems discover spatial concepts that matter for cancer biology?",
+          "method": "Uses an agentic workflow to generate and operationalize pathology concepts.",
+          "value": "Relevant for discovering morphology patterns linked to tumor microenvironment programs.",
+          "caution": "Concepts require expert review and independent validation."
+        }
+      },
+      {
+        "venue": "Nature Cancer 2025",
+        "title": "SMMILe Enables Accurate Spatial Quantification in Digital Pathology",
+        "tags": [
+          "Spatial Quantification",
+          "Cancer",
+          "Digital Pathology"
+        ],
+        "excerpt": "A spatial quantification direction for linking digital pathology with microenvironment organization.",
+        "url": "https://www.nature.com/articles/s43018-025-01060-8",
+        "note": {
+          "question": "Can digital pathology quantify spatial tissue patterns relevant to cancer?",
+          "method": "Develops computational spatial quantification for pathology images.",
+          "value": "Useful for tumor microenvironment and spatial biomarker studies.",
+          "caution": "Spatial measurements need robust region definitions and external validation."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "Single Cell and Spatially Resolved Omics Reveal Disease Microenvironments",
+        "tags": [
+          "Spatial Omics",
+          "Microenvironment",
+          "Disease"
+        ],
+        "excerpt": "A spatially resolved omics study that illustrates how molecular niches and tissue structure can be connected.",
+        "url": "https://www.nature.com/articles/s41467-025-66706-8",
+        "note": {
+          "question": "How do spatial molecular neighborhoods define disease microenvironments?",
+          "method": "Combines single cell and spatial profiling for tissue ecosystem analysis.",
+          "value": "A useful biological template for Pathology Omics interpretation.",
+          "caution": "Spatial patterns can be sensitive to sampling and annotation resolution."
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "path-nuclei": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Nuclei Segmentation",
+    "subtitle": "Nuclei instance segmentation, cell classification, morphology, and microenvironment analysis.",
+    "rows": [
+      [
+        "Generalist segmentation",
+        "Segment cells and nuclei across diverse microscopy, histology, and fluorescence image types with limited task-specific engineering.",
+        null
+      ],
+      [
+        "Customization",
+        "Adapt pretrained models with small amounts of user annotation and human-in-the-loop training.",
+        null
+      ],
+      [
+        "Robustness",
+        "Handle degraded, noisy, blurred, low-resolution, and out-of-distribution biological images.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2021",
+        "title": "Cellpose: A Generalist Algorithm for Cellular Segmentation",
+        "tags": [
+          "Cellpose",
+          "Generalist Segmentation",
+          "Cells and Nuclei"
+        ],
+        "excerpt": "The original Cellpose paper introducing a generalist deep learning algorithm for cell and nuclei segmentation across diverse microscopy image types.",
+        "url": "https://www.nature.com/articles/s41592-020-01018-x",
+        "note": {
+          "question": "Can one segmentation model work across many cell and nuclei image types without retraining?",
+          "method": "Predicts spatial flows that guide pixels toward object centers, enabling instance segmentation for cells and nuclei.",
+          "value": "The foundational paper of the Cellpose family and a must-read baseline for generalist biological image segmentation.",
+          "caution": "Out-of-the-box generalization is strong, but domain-specific pathology nuclei may still require validation or fine-tuning."
+        }
+      },
+      {
+        "venue": "Nature Methods 2022",
+        "title": "Cellpose 2.0: How to Train Your Own Model",
+        "tags": [
+          "Cellpose 2.0",
+          "Human-in-the-loop",
+          "Custom Models"
+        ],
+        "excerpt": "Extends Cellpose with diverse pretrained models and a human-in-the-loop workflow for rapidly training custom segmentation models.",
+        "url": "https://www.nature.com/articles/s41592-022-01663-4",
+        "note": {
+          "question": "How can users adapt a generalist segmentation model to their own annotation style and image domain?",
+          "method": "Provides a GUI-driven annotation and retraining workflow with model zoo support for custom Cellpose models.",
+          "value": "Important for practical biological image analysis where annotation style, tissue type, and image modality vary.",
+          "caution": "Custom training quality depends on representative user annotations and careful inspection of failure cases."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "Cellpose3: One-click Image Restoration for Improved Cellular Segmentation",
+        "tags": [
+          "Cellpose3",
+          "Image Restoration",
+          "Robust Segmentation"
+        ],
+        "excerpt": "Introduces restoration models for denoising, deblurring, and upsampling biological images to improve downstream Cellpose segmentation.",
+        "url": "https://www.nature.com/articles/s41592-025-02595-5",
+        "note": {
+          "question": "Can image restoration be optimized directly for better segmentation rather than only prettier images?",
+          "method": "Trains restoration models that preserve perceptual similarity while producing images that are easier for Cellpose-style models to segment.",
+          "value": "Useful for noisy, blurry, low-resolution, and anisotropic microscopy or nuclei images.",
+          "caution": "Restored images should be treated as preprocessing outputs and checked against biological morphology."
+        }
+      },
+      {
+        "venue": "bioRxiv 2025",
+        "title": "Cellpose-SAM: Superhuman Generalization for Cellular Segmentation",
+        "tags": [
+          "Cellpose-SAM",
+          "Cellpose4",
+          "SAM Encoder"
+        ],
+        "excerpt": "The latest Cellpose generation, also referred to in the software ecosystem as Cellpose-SAM/Cellpose4, combines the Cellpose framework with a SAM-based encoder for stronger generalization.",
+        "url": "https://www.biorxiv.org/content/10.1101/2025.04.28.651001v1",
+        "note": {
+          "question": "Can a SAM-based encoder improve generalist biological segmentation across object types, image degradations, and 3D settings?",
+          "method": "Uses a high-capacity SAM-based encoder within the Cellpose ecosystem for cell and nuclei segmentation.",
+          "value": "Represents the newest Cellpose direction and should be tracked as the current frontier of the Cellpose series.",
+          "caution": "As of this update, the paper is a bioRxiv preprint, so final peer-reviewed claims and benchmarks should be checked later."
+        }
+      }
+    ]
+  },
+  "path-diagnosis": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Cancer Diagnosis",
+    "subtitle": "Cancer detection, tumor typing, grading, subtyping, and diagnostic decision support.",
+    "rows": [
+      [
+        "Diagnostic transfer",
+        "Test whether models generalize across cancer types and institutions.",
+        null
+      ],
+      [
+        "Evidence grounding",
+        "Keep diagnosis linked to tissue regions and morphological criteria.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature 2024",
+        "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+        "tags": [
+          "CHIEF",
+          "Diagnosis",
+          "Pan Cancer"
+        ],
+        "excerpt": "A pan-cancer foundation model for diagnosis and prognosis.",
+        "url": "https://www.nature.com/articles/s41586-024-07894-z",
+        "note": {
+          "question": "Can one pathology model support broad cancer diagnosis?",
+          "method": "Learns generalizable pathology image features.",
+          "value": "Central reference for diagnostic pathology AI.",
+          "caution": "Clinical labels and cohorts require careful reading."
+        }
+      }
+    ]
+  },
+  "path-prognosis": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Patient Prognosis",
+    "subtitle": "Survival, recurrence, risk stratification, treatment benefit, and patient outcome prediction.",
+    "rows": [
+      [
+        "Outcome design",
+        "Record survival endpoint, censoring, cohort structure, and treatment context.",
+        null
+      ],
+      [
+        "Slide aggregation",
+        "Study how patch features become patient-level predictions.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+          "noteFile": "notes/porpoise.pdf",
+          "completed": true,
+          "completedDate": "2026-05-18",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "TITAN",
+          "Prognosis",
+          "Patient Level"
+        ],
+        "excerpt": "A WSI-level multimodal model relevant for patient-level prediction.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "Can WSI foundation models improve patient-level prediction?",
+          "method": "Learns whole-slide and multimodal representations.",
+          "value": "Strong reference for prognosis modeling.",
+          "caution": "Treatment confounding should be inspected."
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "path-stain": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Stain Transfer",
+    "subtitle": "Stain normalization, style transfer, scanner variation, and cross-site robustness.",
+    "rows": [
+      [
+        "Stain domain shift",
+        "Measure robustness to tissue preparation, staining, scanner, and institution.",
+        null
+      ],
+      [
+        "Normalization limits",
+        "Check whether normalization preserves diagnostic morphology.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Communications 2025",
+        "title": "A Clinical Benchmark of Public Self Supervised Pathology Foundation Models",
+        "tags": [
+          "Robustness",
+          "Benchmark",
+          "External Validation"
+        ],
+        "excerpt": "A useful benchmark direction for understanding model behavior under clinical variation.",
+        "url": "https://www.nature.com/articles/s41467-025-58796-1",
+        "note": {
+          "question": "How robust are public pathology foundation models across clinical settings?",
+          "method": "Benchmarks pretrained pathology models on clinical tasks.",
+          "value": "Relevant for stain and domain robustness.",
+          "caution": "Benchmark composition affects model ranking."
+        }
+      }
+    ]
+  },
+  "path-retrieval": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "WSI Retrieval",
+    "subtitle": "Whole-slide retrieval, case search, visual similarity, and knowledge-supported navigation.",
+    "rows": [
+      [
+        "Image retrieval",
+        "Search visually or semantically similar slides and tissue regions.",
+        null
+      ],
+      [
+        "Text retrieval",
+        "Use captions, reports, and concepts to retrieve relevant pathology evidence.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2024",
+        "title": "A Visual Language Foundation Model for Computational Pathology",
+        "tags": [
+          "CONCH",
+          "Retrieval",
+          "Image Text"
+        ],
+        "excerpt": "A key reference for pathology image text retrieval.",
+        "url": "https://www.nature.com/articles/s41591-024-02856-4",
+        "note": {
+          "question": "Can image text pretraining enable pathology retrieval?",
+          "method": "Uses contrastive pretraining over histology image-caption pairs.",
+          "value": "Core paper for text-guided WSI search.",
+          "caution": "Retrieval quality depends on caption coverage."
+        }
+      }
+    ]
+  },
+  "path-biomarker": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Biomarkers",
+    "subtitle": "Morphology-based biomarker prediction, molecular status, immune phenotype, and treatment markers.",
+    "rows": [
+      [
+        "Molecular phenotype",
+        "Infer mutation, expression, protein, or immune state from morphology.",
+        null
+      ],
+      [
+        "Clinical endpoint",
+        "Connect biomarkers to outcome or treatment response.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+          "noteFile": "notes/porpoise.pdf",
+          "completed": true,
+          "completedDate": "2026-05-18",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+        "tags": [
+          "Biomarker",
+          "Molecular Prediction",
+          "CHIEF"
+        ],
+        "excerpt": "A reference for molecular characterization from histology.",
+        "url": "https://www.nature.com/articles/s41586-024-07894-z",
+        "note": {
+          "question": "Can morphology encode clinically relevant molecular states?",
+          "method": "Uses pathology foundation model representations.",
+          "value": "Relevant to biomarker prediction.",
+          "caution": "Biomarker labels need external validation."
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "path-registration": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Image Registration",
+    "subtitle": "Serial-section, multiplexed imaging, histology, and spatial molecular registration.",
+    "rows": [
+      [
+        "Serial section alignment",
+        "Align H and E, IF, IHC, and spatial assays across tissue sections.",
+        null
+      ],
+      [
+        "Registration uncertainty",
+        "Record deformation, tissue loss, and local mismatch.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "Registration",
+          "Histology",
+          "Spatial Omics"
+        ],
+        "excerpt": "A visual omics direction requiring careful correspondence between morphology and molecular signals.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "How should histology and molecular maps be aligned?",
+          "method": "Learns visual omics representations from paired image and expression data.",
+          "value": "Useful for thinking about cross-modal registration.",
+          "caution": "Spatial alignment errors affect interpretation."
+        }
+      }
+    ]
+  },
+  "path-mil": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Multiple Instance Learning",
+    "subtitle": "Weak supervision, slide aggregation, region evidence, and patient-level prediction.",
+    "rows": [
+      [
+        "Weak supervision",
+        "Train from slide or patient labels without dense annotations.",
+        null
+      ],
+      [
+        "Attention evidence",
+        "Inspect whether high-attention regions are biologically meaningful.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Biomedical Engineering 2025",
+        "title": "Benchmarking Foundation Models as Feature Extractors for Weakly Supervised Computational Pathology",
+        "tags": [
+          "MIL",
+          "Weak Supervision",
+          "Benchmark"
+        ],
+        "excerpt": "A benchmark for foundation model features in weakly supervised pathology.",
+        "url": "https://www.nature.com/articles/s41551-025-01516-3",
+        "note": {
+          "question": "Which pretrained features work in weakly supervised WSI tasks?",
+          "method": "Compares foundation models as feature extractors.",
+          "value": "Practical reference for MIL pipelines.",
+          "caution": "Feature benchmarks do not cover every dense task."
+        }
+      }
+    ]
+  },
+  "path-sam": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Promptable Segmentation",
+    "subtitle": "Promptable masks, interactive segmentation, region localization, and SAM-style adaptation.",
+    "rows": [
+      [
+        "Prompt design",
+        "Use points, boxes, text, or reasoning as segmentation prompts.",
+        null
+      ],
+      [
+        "Pathology adaptation",
+        "Adapt general segmentation to stain variation and tissue morphology.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature 2024",
+        "title": "A Multimodal Generative AI Copilot for Human Pathology",
+        "tags": [
+          "PathChat",
+          "Prompting",
+          "Evidence"
+        ],
+        "excerpt": "A pathology assistant that motivates interactive evidence and mask generation.",
+        "url": "https://www.nature.com/articles/s41586-024-07618-3",
+        "note": {
+          "question": "How can interactive models guide pathology evidence generation?",
+          "method": "Combines pathology vision with language instruction tuning.",
+          "value": "Useful for promptable reasoning segmentation.",
+          "caution": "Generated evidence needs ground-truth validation."
+        }
+      }
+    ]
+  },
+  "path-report": {
+    "family": "Computational Pathology",
+    "tone": "path",
+    "title": "Report Generation",
+    "subtitle": "Report generation, diagnostic summaries, structured findings, and clinical language support.",
+    "rows": [
+      [
+        "Report structure",
+        "Generate structured diagnosis, findings, evidence, and uncertainty.",
+        null
+      ],
+      [
+        "Grounding",
+        "Ensure generated text is linked to visual evidence and clinical facts.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature 2024",
+        "title": "A Multimodal Generative AI Copilot for Human Pathology",
+        "tags": [
+          "PathChat",
+          "Report",
+          "Language"
+        ],
+        "excerpt": "A reference for pathology visual-language interaction and diagnostic explanation.",
+        "url": "https://www.nature.com/articles/s41586-024-07618-3",
+        "note": {
+          "question": "Can pathology MLLMs support diagnostic communication?",
+          "method": "Uses a multimodal pathology language model.",
+          "value": "Relevant for report generation and explanation.",
+          "caution": "Fluent text must be checked for hallucination."
+        }
+      }
+    ]
+  },
+  "bridge-biomarker": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Pathology Biomarkers",
+    "subtitle": "Morphology-associated biomarkers, image-derived molecular phenotypes, and multimodal discovery.",
+    "rows": [
+      [
+        "Morphology biomarker",
+        "Define biomarkers visible or inferable from tissue architecture.",
+        null
+      ],
+      [
+        "Molecular association",
+        "Link image patterns with gene expression, mutation, protein, or pathway activity.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+          "noteFile": "notes/porpoise.pdf",
+          "completed": true,
+          "completedDate": "2026-05-18",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature 2024",
+        "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+        "tags": [
+          "Biomarker",
+          "Histology",
+          "Molecular"
+        ],
+        "excerpt": "A pan-cancer reference for biomarker-related prediction from pathology images.",
+        "url": "https://www.nature.com/articles/s41586-024-07894-z",
+        "note": {
+          "question": "Can histology reveal molecular biomarkers?",
+          "method": "Uses pathology foundation representations for molecular characterization.",
+          "value": "Relevant for Pathology Omics biomarkers.",
+          "caution": "Biomarker claims need external cohorts."
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "bridge-therapy": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Therapy Response",
+    "subtitle": "Treatment response, neoadjuvant therapy, immunotherapy benefit, and spatial molecular predictors.",
+    "rows": [
+      [
+        "Response phenotype",
+        "Link morphology and molecular context to treatment outcome.",
+        null
+      ],
+      [
+        "TME response",
+        "Study immune and stromal programs that affect therapy.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "Therapy Response",
+          "Multimodal",
+          "Outcome"
+        ],
+        "excerpt": "A multimodal whole-slide model relevant for treatment response and biomarker studies.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "Can multimodal WSI models support treatment-response prediction?",
+          "method": "Learns whole-slide representations with multimodal supervision.",
+          "value": "Useful for treatment-response reading.",
+          "caution": "Response studies need careful cohort design."
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "bridge-liquid": {
+    "family": "Pathology Omics",
+    "tone": "bridge",
+    "title": "Liquid Biopsies",
+    "subtitle": "Tissue pathology, circulating biomarkers, liquid biopsies, and non-invasive molecular readouts.",
+    "rows": [
+      [
+        "Tissue correspondence",
+        "Connect slide morphology with circulating molecular signals.",
+        null
+      ],
+      [
+        "Monitoring",
+        "Track disease progression and therapy response through multi-modal evidence.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Medicine 2025",
+        "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+        "tags": [
+          "Liquid Biopsy",
+          "Multimodal",
+          "Cancer Monitoring"
+        ],
+        "excerpt": "A general multimodal pathology reference that can inspire tissue liquid biopsy correspondence.",
+        "url": "https://www.nature.com/articles/s41591-025-03982-3",
+        "note": {
+          "question": "How might tissue morphology complement circulating biomarkers?",
+          "method": "Learns patient-level whole-slide representations.",
+          "value": "Useful as a bridge toward monitoring-oriented Pathology Omics.",
+          "caution": "Direct liquid biopsy modeling requires matched data."
+        }
+      }
+    ]
+  },
+  "cbio-overview": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Computational Biology Overview",
+    "subtitle": "A Zotero-style map for single-cell and spatial biology: multi-omics integration, RNA velocity, foundation models, agents, regulatory networks, causal inference, perturbation prediction, spatial omics, 3D atlases, representation learning, and pathology-omics links.",
+    "note": "This section is reorganized to make the biology part look more coherent. Each folder is centered on a biological modeling problem rather than a loose method keyword.",
+    "rows": [
+      [
+        "Multi-omics Integration",
+        "RNA, ATAC, protein, spatial and other modalities; paired, partially paired, mosaic and unpaired integration.",
+        "cbio-integration"
+      ],
+      [
+        "RNA Velocity & Dynamics",
+        "RNA velocity, chromatin-to-RNA dynamics, latent time, fate transition and trajectory modeling.",
+        "cbio-velocity"
+      ],
+      [
+        "Cell Foundation Models",
+        "Large pretrained models for gene programs, cell states, atlas transfer and perturbation reasoning.",
+        "cbio-foundation"
+      ],
+      [
+        "Single-cell Agents",
+        "LLM/agent workflows for single-cell analysis planning, annotation, code execution and biological interpretation.",
+        "cbio-agent"
+      ],
+      [
+        "Gene Regulatory Networks",
+        "Regulatory network inference, transcription factor programs and gene regulation-aware dynamics.",
+        "cbio-regulatory"
+      ],
+      [
+        "Causal Inference",
+        "Causal discovery, counterfactual inference and causal representation learning for biological systems.",
+        "cbio-causal"
+      ],
+      [
+        "Perturbation Prediction",
+        "CRISPR/Perturb-seq, drug response, counterfactual cellular response and intervention modeling.",
+        "cbio-perturbation"
+      ],
+      [
+        "Spatial Omics",
+        "Spatial transcriptomics, spatial proteomics, tissue niches and histology-informed spatial learning.",
+        "cbio-spatial"
+      ],
+      [
+        "3D Cell Atlases",
+        "Whole-organ or whole-embryo spatial atlases, tissue architecture and 3D cellular organization.",
+        "cbio-atlas"
+      ],
+      [
+        "Representation Learning",
+        "Self-supervised, contrastive and generative representation learning for cells, genes and tissues.",
+        "cbio-representation"
+      ],
+      [
+        "Pathology and Omics",
+        "Connections between histology, molecular profiling, spatial transcriptomics and cancer biology.",
+        "cbio-pathomics"
+      ],
+      [
+        "Others",
+        "Useful papers that are relevant to computational biology but do not yet form a mature folder.",
+        "cbio-others"
+      ]
+    ],
+    "papers": []
+  },
+  "cbio-integration": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Multi-omics Integration",
+    "subtitle": "Methods for aligning multiple molecular modalities while preserving shared biology, modality-specific signals and downstream interpretability.",
+    "note": "This folder focuses on high-impact Nature-family methods and a few classic benchmarks. Keep track of pairing assumptions, missing-modality design, regulatory priors and whether the integrated space helps downstream biological questions.",
+    "rows": [
+      [
+        "Shared and private signals",
+        "Separate common cell-state structure from modality-specific biological information.",
+        null
+      ],
+      [
+        "Pairing design",
+        "Track whether the method supports paired, partially paired, mosaic or unpaired observations.",
+        null
+      ],
+      [
+        "Evaluation depth",
+        "Look beyond mixing metrics: cross-modal prediction, biological conservation and temporal validity matter.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2018",
+        "title": "Deep Generative Modeling for Single-cell Transcriptomics",
+        "tags": [
+          "scVI",
+          "Generative Model",
+          "Single-cell RNA"
+        ],
+        "excerpt": "A classic deep generative framework for probabilistic single-cell representation learning and batch-aware transcriptomic analysis.",
+        "url": "https://www.nature.com/articles/s41592-018-0229-2",
+        "note": {
+          "question": "Can a probabilistic neural model learn robust latent representations for noisy single-cell RNA-seq data?",
+          "method": "Uses variational inference to model gene expression uncertainty and learn a low-dimensional latent cell representation.",
+          "value": "Classic foundation for later scvi-tools models, including totalVI and MultiVI.",
+          "caution": "It is not a multi-omics integrator by itself, but it is essential background for modern generative integration."
+        }
+      },
+      {
+        "venue": "Nature Methods 2019",
+        "title": "Fast, Sensitive and Accurate Integration of Single-cell Data with Harmony",
+        "tags": [
+          "Harmony",
+          "Batch Correction",
+          "Classic"
+        ],
+        "excerpt": "A widely used integration method for removing batch effects and aligning single-cell datasets in a shared embedding.",
+        "url": "https://www.nature.com/articles/s41592-019-0619-0",
+        "note": {
+          "question": "Can diverse single-cell datasets be harmonized without erasing biological variation?",
+          "method": "Iteratively adjusts cell embeddings to reduce dataset-specific effects while preserving cluster structure.",
+          "value": "Classic baseline for integration and batch correction, even beyond strict Nature-subjournal multi-omics papers.",
+          "caution": "Batch mixing does not guarantee modality-aware or mechanistically interpretable integration."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2021",
+        "title": "Single-cell Transcriptomic and Chromatin Accessibility Profiling Redefine Cellular Heterogeneity in the Adult Human Kidney",
+        "tags": [
+          "Multiome Atlas",
+          "RNA ATAC",
+          "Kidney"
+        ],
+        "excerpt": "A paired transcriptome and chromatin accessibility atlas that is useful as a biological reference for multimodal integration.",
+        "url": "https://www.nature.com/articles/s41467-021-22368-w",
+        "note": {
+          "question": "How can paired RNA and ATAC profiling refine tissue cell states and regulatory programs?",
+          "method": "Profiles transcriptomic and chromatin accessibility landscapes at single-cell resolution.",
+          "value": "Useful biological case study for evaluating whether integration preserves regulatory cell-state information.",
+          "caution": "This is an application atlas rather than a general integration algorithm."
+        }
+      },
+      {
+        "venue": "Nature Methods 2021",
+        "title": "Joint Probabilistic Modeling of Single-cell Multi-omic Data with TotalVI",
+        "tags": [
+          "totalVI",
+          "RNA Protein",
+          "Generative Model"
+        ],
+        "excerpt": "A probabilistic model for joint RNA and protein analysis in CITE-seq and related multimodal datasets.",
+        "url": "https://www.nature.com/articles/s41592-020-01050-x",
+        "note": {
+          "question": "Can RNA and protein modalities be jointly modeled while accounting for technical noise?",
+          "method": "Uses a deep generative model to represent RNA counts and protein abundance in a shared latent space.",
+          "value": "Classic reference for RNA-protein multimodal integration and protein prediction.",
+          "caution": "Best suited to jointly measured RNA-protein data rather than fully unpaired modality alignment."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2022",
+        "title": "Multi-omics Single-cell Data Integration and Regulatory Inference with GLUE",
+        "tags": [
+          "GLUE",
+          "Unpaired Data",
+          "Regulatory Graph"
+        ],
+        "excerpt": "Graph-linked integration for unpaired single-cell multi-omics and regulatory inference.",
+        "url": "https://www.nature.com/articles/s41587-022-01284-4",
+        "note": {
+          "question": "Can unpaired modalities be integrated while retaining regulatory interpretability?",
+          "method": "Links omics-specific feature spaces through a prior guidance graph and joint embedding.",
+          "value": "Strong baseline for unpaired RNA and ATAC integration with regulatory interpretation.",
+          "caution": "Good alignment does not necessarily imply good temporal or causal modeling."
+        }
+      },
+      {
+        "venue": "Nature Methods 2023",
+        "title": "MultiVI: Deep Generative Model for the Integration of Multimodal Data",
+        "tags": [
+          "MultiVI",
+          "VAE",
+          "Mosaic Data"
+        ],
+        "excerpt": "Probabilistic integration of multimodal single-cell data with missing modalities and mosaic measurement designs.",
+        "url": "https://www.nature.com/articles/s41592-023-01909-9",
+        "note": {
+          "question": "How should a model represent cells when some modalities are missing?",
+          "method": "Uses a deep generative model with modality-specific and joint latent representations.",
+          "value": "Important for realistic single-cell datasets where not every modality is measured everywhere.",
+          "caution": "Imputation quality should be evaluated separately from visual embedding quality."
+        }
+      },
+      {
+        "venue": "Nature Communications 2023",
+        "title": "Histopathology Images Predict Multi-omics Aberrations and Prognoses in Colorectal Cancer Patients",
+        "tags": [
+          "Pathology Omics",
+          "Molecular Prediction",
+          "Cancer"
+        ],
+        "excerpt": "A representative image-to-omics study linking histology with molecular aberrations and clinical outcomes.",
+        "url": "https://www.nature.com/articles/s41467-023-37179-4",
+        "note": {
+          "question": "Can routine histopathology images predict molecular alterations and prognosis?",
+          "method": "Trains deep learning models on pathology images and connects predictions to genomic and transcriptomic features.",
+          "value": "Useful bridge paper between multi-omics integration and computational pathology.",
+          "caution": "Prediction from morphology needs careful external validation and cancer-type-specific interpretation."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2024",
+        "title": "Dictionary Learning for Integrative, Multimodal and Scalable Single-cell Analysis",
+        "tags": [
+          "Seurat v5",
+          "Bridge Integration",
+          "Reference Mapping"
+        ],
+        "excerpt": "A scalable dictionary-learning and bridge-integration strategy for mapping diverse single-cell modalities.",
+        "url": "https://www.nature.com/articles/s41587-023-01767-y",
+        "note": {
+          "question": "Can a multiomic reference bridge datasets measured with different technologies?",
+          "method": "Learns shared dictionaries and uses bridge datasets to transfer structure across modalities.",
+          "value": "Important practical reference for atlas-scale multimodal integration.",
+          "caution": "Performance depends on the quality and coverage of the bridge reference."
+        }
+      },
+      {
+        "venue": "Nature Methods 2024",
+        "title": "Benchmarking Algorithms for Single-cell Multi-omics Prediction and Integration",
+        "tags": [
+          "Benchmark",
+          "Prediction",
+          "Integration"
+        ],
+        "excerpt": "A systematic benchmark of prediction and integration algorithms across single-cell multi-omics datasets.",
+        "url": "https://www.nature.com/articles/s41592-024-02429-w",
+        "note": {
+          "question": "Which integration and modality-prediction methods work best across tasks and datasets?",
+          "method": "Benchmarks many algorithms on multi-omics prediction and integration tasks.",
+          "value": "Useful for choosing baselines and understanding method limitations.",
+          "caution": "Benchmark rankings can change with preprocessing, metric choice and task definition."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "Multitask Benchmarking of Single-cell Multimodal Omics Integration Methods",
+        "tags": [
+          "scMultiBench",
+          "Benchmark",
+          "Multitask"
+        ],
+        "excerpt": "A recent multitask benchmark covering dimension reduction, batch correction, classification, clustering, imputation, feature selection and spatial registration.",
+        "url": "https://www.nature.com/articles/s41592-025-02856-3",
+        "note": {
+          "question": "How should researchers choose multimodal integration methods for different downstream tasks?",
+          "method": "Systematically categorizes and benchmarks multimodal omics integration methods across multiple task families.",
+          "value": "Strong current reference for fair comparison and task-specific method selection.",
+          "caution": "Use the benchmark as guidance, not a substitute for dataset-specific validation."
+        }
+      }
+    ]
+  },
+  "cbio-velocity": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "RNA Velocity & Cell Dynamics",
+    "subtitle": "RNA velocity, multimodal velocity, latent time, trajectory inference, fate landscapes and transition modeling from static or time-resolved single-cell data.",
+    "note": "This folder merges RNA velocity, trajectory inference, fate mapping, optimal transport and neural differential equation models.",
+    "rows": [
+      [
+        "Velocity",
+        "Infer transition direction using spliced/unspliced RNA, chromatin accessibility or multimodal kinetic assumptions.",
+        null
+      ],
+      [
+        "Latent time",
+        "Order asynchronous cells along biological progression and branch structures.",
+        null
+      ],
+      [
+        "Fate landscape",
+        "Model terminal states, lineage commitment and future-state prediction.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature 2018",
+        "title": "RNA Velocity of Single Cells",
+        "tags": [
+          "velocyto",
+          "RNA Velocity",
+          "Splicing Kinetics"
+        ],
+        "excerpt": "The original RNA velocity framework that estimates the future transcriptional state of individual cells from the balance between unspliced and spliced mRNA.",
+        "url": "https://www.nature.com/articles/s41586-018-0414-6",
+        "note": {
+          "question": "Can a static single-cell RNA-seq snapshot reveal the direction and speed of future cell-state changes?",
+          "method": "Estimates gene-wise RNA velocity from unspliced and spliced transcript abundances under a steady-state kinetic model.",
+          "value": "The foundational paper that introduced RNA velocity and established unspliced-to-spliced dynamics as a source of directional information.",
+          "caution": "The original formulation relies on steady-state and shared-kinetics assumptions that can be violated in transient or heterogeneous systems."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2020",
+        "title": "Generalizing RNA Velocity to Transient Cell States through Dynamical Modeling",
+        "tags": [
+          "scVelo",
+          "RNA Velocity",
+          "Latent Time"
+        ],
+        "excerpt": "A foundational dynamical RNA velocity model that handles transient cell states and recovers latent time.",
+        "url": "https://www.nature.com/articles/s41587-020-0591-3",
+        "note": {
+          "question": "How can RNA velocity be extended beyond steady-state assumptions?",
+          "method": "Solves full transcriptional dynamics of splicing kinetics using a likelihood-based dynamical model.",
+          "value": "Essential starting point for modern RNA velocity and latent-time modeling.",
+          "caution": "Velocity still depends on kinetic assumptions and data preprocessing choices."
+        }
+      },
+      {
+        "venue": "Nature Communications 2022",
+        "title": "UniTVelo: Temporally Unified RNA Velocity Reinforces Single-cell Trajectory Inference",
+        "tags": [
+          "UniTVelo",
+          "RNA Velocity",
+          "Temporal Regularization"
+        ],
+        "excerpt": "A temporally unified RNA velocity framework that improves trajectory inference with flexible transcription activities.",
+        "url": "https://www.nature.com/articles/s41467-022-34188-7",
+        "note": {
+          "question": "Can temporal regularization make RNA velocity more robust?",
+          "method": "Models spliced and unspliced RNA dynamics with flexible transcription activities and updated cell time.",
+          "value": "Good comparison point for methods that stabilize velocity directions.",
+          "caution": "Direction inference can still be sensitive to trajectory structure and preprocessing."
+        }
+      },
+      {
+        "venue": "ICML 2022",
+        "title": "Variational Mixtures of ODEs for Inferring Cellular Gene Expression Dynamics",
+        "tags": [
+          "VeloVAE",
+          "ODE",
+          "Latent Time"
+        ],
+        "excerpt": "A variational mixture of ODEs for jointly inferring cell time and gene expression dynamics from single-cell data.",
+        "url": "https://proceedings.mlr.press/v162/gu22a.html",
+        "note": {
+          "question": "Can latent time and future gene expression be inferred when observation times are unknown?",
+          "method": "Uses a deep generative model constrained by ODE-based gene expression dynamics.",
+          "value": "Classic non-Nature method worth keeping because it is closely related to MultiVeloVAE and dynamic state prediction.",
+          "caution": "ODE assumptions and branching design should be compared with more recent multiomic models."
+        }
+      },
+      {
+        "venue": "Nature Methods 2022",
+        "title": "CellRank for Directed Single-cell Fate Mapping",
+        "tags": [
+          "CellRank",
+          "Fate Mapping",
+          "Markov Model"
+        ],
+        "excerpt": "A directed single-cell fate-mapping framework that combines RNA velocity-informed transition kernels with Markov state modeling to identify terminal states and compute fate probabilities.",
+        "url": "https://www.nature.com/articles/s41592-021-01346-6",
+        "note": {
+          "question": "How can transition directions be converted into terminal states and probabilistic cell-fate decisions?",
+          "method": "Builds transition kernels on a cell-cell graph and uses Markov modeling to estimate terminal states and fate probabilities.",
+          "value": "A core paper for moving from RNA velocity vectors to interpretable fate mapping.",
+          "caution": "Terminal-state identification, root-state choice, and kernel design require biological checking.",
+          "noteFile": "notes/CellRank.pdf",
+          "completed": true,
+          "completedDate": "2026-06-03",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "arXiv 2022",
+        "title": "Pyro-Velocity: Probabilistic RNA Velocity Inference from Single-cell Data",
+        "tags": [
+          "Pyro-Velocity",
+          "Bayesian",
+          "Uncertainty"
+        ],
+        "excerpt": "A Bayesian generative RNA velocity model for uncertainty-aware future-state estimation.",
+        "url": "https://doi.org/10.1101/2022.09.12.507691",
+        "note": {
+          "question": "Can RNA velocity quantify uncertainty in cell future states?",
+          "method": "Uses probabilistic generative modeling to estimate RNA velocity and future-state uncertainty.",
+          "value": "Useful for reading velocity predictions as distributions rather than deterministic arrows.",
+          "caution": "Preprint status and benchmark coverage should be checked before treating it as a standard baseline."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2023",
+        "title": "Multi-omic Single-cell Velocity Models Epigenome-transcriptome Interactions and Improves Cell Fate Prediction",
+        "tags": [
+          "MultiVelo",
+          "Chromatin Velocity",
+          "Epigenome Transcriptome"
+        ],
+        "excerpt": "A mechanistic model extending RNA velocity to chromatin accessibility and transcriptome dynamics.",
+        "url": "https://www.nature.com/articles/s41587-022-01476-y",
+        "note": {
+          "question": "Can chromatin accessibility improve cell fate prediction beyond RNA-only velocity?",
+          "method": "Couples chromatin and RNA kinetics on a shared temporal model.",
+          "value": "Key multimodal velocity paper for ATAC-to-RNA temporal relationships.",
+          "caution": "Requires assumptions about regulatory ordering and paired multiome data quality."
+        }
+      },
+      {
+        "venue": "Nature Communications 2024",
+        "title": "GraphVelo Allows Accurate Inference of Multimodal Velocities and Molecular Mechanisms for Single Cells",
+        "tags": [
+          "GraphVelo",
+          "Multimodal Velocity",
+          "Mechanism"
+        ],
+        "excerpt": "A graph-based approach for multimodal velocity and molecular mechanism inference.",
+        "url": "https://www.nature.com/articles/s41467-025-62784-w",
+        "note": {
+          "question": "Can graph structure improve velocity estimation and molecular mechanism discovery?",
+          "method": "Uses graph-theoretical representations of velocity and dynamical systems constraints.",
+          "value": "Useful for comparing dynamic graph models with latent-time approaches.",
+          "caution": "Graph construction can strongly affect inferred direction and downstream interpretation."
+        }
+      },
+      {
+        "venue": "Genome Biology 2024",
+        "title": "DeepVelo: Deep Learning Extends RNA Velocity to Multi-lineage Systems with Cell-specific Kinetics",
+        "tags": [
+          "DeepVelo",
+          "Graph Neural Network",
+          "Cell-specific Kinetics"
+        ],
+        "excerpt": "A graph neural network approach for RNA velocity in multi-lineage systems with time-dependent kinetics.",
+        "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-03148-9",
+        "note": {
+          "question": "Can velocity be modeled with cell-specific rather than global kinetic rates?",
+          "method": "Uses graph convolution networks to infer time-varying kinetic rates and dynamic driver genes.",
+          "value": "Useful for complex multi-lineage systems where fixed kinetics are unrealistic.",
+          "caution": "Deep learning flexibility can improve fit but may complicate mechanistic interpretation."
+        }
+      },
+      {
+        "venue": "Nature Methods 2024",
+        "title": "Deep Generative Modeling of Transcriptional Dynamics for RNA Velocity Analysis in Single Cells",
+        "tags": [
+          "veloVI",
+          "Deep Generative Model",
+          "RNA Velocity"
+        ],
+        "excerpt": "A variational inference framework for RNA velocity that shares information across cells and genes while learning kinetic parameters and latent time.",
+        "url": "https://www.nature.com/articles/s41592-023-01994-w",
+        "note": {
+          "question": "Can variational inference make RNA velocity more scalable and uncertainty-aware?",
+          "method": "Reformulates RNA velocity inference as a deep generative model in the scvi-tools ecosystem.",
+          "value": "Important modern baseline for probabilistic RNA velocity.",
+          "caution": "Interpretation should consider model assumptions and uncertainty estimates."
+        }
+      },
+      {
+        "venue": "Nature Biotechnology 2024",
+        "title": "A Relay Velocity Model Infers Cell-dependent RNA Velocity",
+        "tags": [
+          "cellDancer",
+          "Relay Velocity",
+          "Cell-dependent Kinetics"
+        ],
+        "excerpt": "A cell-dependent RNA velocity model designed for multi-stage and multi-lineage transitions.",
+        "url": "https://www.nature.com/articles/s41587-023-01728-5",
+        "note": {
+          "question": "Can cell-dependent kinetic rates improve velocity in heterogeneous transitions?",
+          "method": "Learns relay-style velocity dynamics with cell-dependent parameters.",
+          "value": "Strong reference for moving beyond global kinetic assumptions.",
+          "caution": "Model flexibility should be balanced against overfitting and interpretability."
+        }
+      },
+      {
+        "venue": "Nature Communications 2024",
+        "title": "Multivariate Stochastic Modeling for Transcriptional Dynamics with Cell-specific Latent Time Using SDEvelo",
+        "tags": [
+          "SDEvelo",
+          "Stochastic Differential Equation",
+          "Latent Time"
+        ],
+        "excerpt": "A generative RNA velocity framework that models multigene transcriptional dynamics with stochastic differential equations and cell-specific latent time.",
+        "url": "https://www.nature.com/articles/s41467-024-55146-5",
+        "note": {
+          "question": "Can stochastic multivariate dynamics better represent transcriptional variation than independent deterministic ODEs?",
+          "method": "Models unspliced and spliced RNA jointly with multivariate stochastic differential equations while inferring cell-specific latent time.",
+          "value": "Important for comparing deterministic ODE velocity models with explicitly stochastic dynamical formulations.",
+          "caution": "The inferred stochastic dynamics remain dependent on latent-time estimation and model specification."
+        }
+      },
+      {
+        "venue": "Nature Methods 2024",
+        "title": "CellRank 2: Unified Fate Mapping in Multiview Single-cell Data",
+        "tags": [
+          "CellRank 2",
+          "Fate Mapping",
+          "Multiview"
+        ],
+        "excerpt": "A unified and scalable fate-mapping framework that integrates multiple directional views such as pseudotime, RNA velocity, experimental time and metabolic labeling.",
+        "url": "https://www.nature.com/articles/s41592-024-02303-9",
+        "note": {
+          "question": "How can fate mapping combine multiple directional signals instead of relying on RNA velocity alone?",
+          "method": "Combines multiple kernels in a unified Markov-state modeling framework to infer terminal states and fate probabilities.",
+          "value": "Important for understanding modern multiview cell-state dynamics and fate prediction.",
+          "caution": "The chosen view or kernel can strongly shape inferred fate probabilities and should be validated biologically.",
+          "noteFile": "notes/CellRank2.pdf",
+          "completed": true,
+          "completedDate": "2026-06-03",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "TIVelo: RNA Velocity Estimation Leveraging Cluster-level Trajectory Inference",
+        "tags": [
+          "TIVelo",
+          "Trajectory Inference",
+          "RNA Velocity"
+        ],
+        "excerpt": "A velocity method that first determines direction at the cell-cluster level and then estimates cell-level velocity.",
+        "url": "https://www.nature.com/articles/s41467-025-61628-x",
+        "note": {
+          "question": "Can cluster-level trajectory information stabilize RNA velocity direction?",
+          "method": "Determines velocity direction at cluster level before estimating individual-cell velocities.",
+          "value": "Useful for comparing local kinetic models with trajectory-guided velocity.",
+          "caution": "Cluster granularity and trajectory inference quality can influence final velocity."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "Multi-omic Relay Velocity Modeling Uncovers Dynamic Chromatin-transcription Regulation across Cell States",
+        "tags": [
+          "MoFlow",
+          "Relay Velocity",
+          "Multi-omics"
+        ],
+        "excerpt": "A multi-omic relay velocity framework that integrates chromatin accessibility and RNA to infer locally adaptive, cell-specific regulatory kinetics.",
+        "url": "https://www.nature.com/articles/s41467-025-67259-6",
+        "note": {
+          "question": "Can chromatin and RNA be modeled with cell-specific relay kinetics without assigning a global latent time?",
+          "method": "Uses a deep neural network to infer cell-specific chromatin, transcription, splicing and degradation rates and aligns cells to likely future neighbors.",
+          "value": "Especially relevant for asynchronous chromatin-to-transcription regulation and local regulatory lag modeling.",
+          "caution": "Relay-neighbor selection and inferred kinetic parameters require careful biological validation."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "STORIES: Learning Cell Fate Landscapes from Spatial Transcriptomics Using Optimal Transport",
+        "tags": [
+          "STORIES",
+          "Optimal Transport",
+          "Spatial Dynamics"
+        ],
+        "excerpt": "An optimal-transport method for learning spatially informed differentiation potentials and fate landscapes.",
+        "url": "https://www.nature.com/articles/s41592-025-02855-4",
+        "note": {
+          "question": "Can spatial transcriptomics time series reveal cell fate landscapes?",
+          "method": "Extends optimal transport to learn a spatially informed potential over differentiation.",
+          "value": "Important for connecting trajectory inference with spatial tissue context.",
+          "caution": "Requires careful interpretation of spatial transport and time-point design."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "Inferring Differential Dynamics from Multi-lineage, Multi-omic, and Multi-sample Single-cell Data with MultiVeloVAE",
+        "tags": [
+          "MultiVeloVAE",
+          "Velocity",
+          "Multiomics"
+        ],
+        "excerpt": "A probabilistic framework for multi-sample and multiomic velocity inference across lineages and partially overlapping modalities.",
+        "url": "https://www.nature.com/articles/s41467-025-66287-6",
+        "note": {
+          "question": "Can velocity models compare dynamic parameters across lineages, samples and modalities?",
+          "method": "Uses variational Bayesian inference to place chromatin and RNA dynamics on a shared time scale.",
+          "value": "Highly relevant for ATLAS-style lag and temporal modeling.",
+          "caution": "Velocity depends on kinetic assumptions and needs careful lineage and root interpretation."
+        }
+      },
+      {
+        "venue": "Nature Machine Intelligence 2025",
+        "title": "Learning Cell Dynamics with Neural Differential Equations",
+        "tags": [
+          "scDiffEq",
+          "Neural SDE",
+          "Cell Dynamics"
+        ],
+        "excerpt": "A neural differential equation framework for modeling deterministic and stochastic components of cell-state dynamics.",
+        "url": "https://www.nature.com/articles/s42256-025-01150-3",
+        "note": {
+          "question": "Can neural differential equations model stochastic cell-state dynamics from snapshot measurements?",
+          "method": "Uses neural stochastic differential equations to learn drift-diffusion dynamics in single-cell state space.",
+          "value": "Important bridge between RNA velocity, optimal transport and generative dynamical systems.",
+          "caution": "Model outputs require validation against lineage, time-course or perturbation evidence."
+        }
+      },
+      {
+        "venue": "Entropy 2025",
+        "title": "Integrating Dynamical Systems Modeling with Spatiotemporal scRNA-Seq Data Analysis",
+        "tags": [
+          "Dynamical Systems",
+          "Spatiotemporal scRNA-seq",
+          "Review"
+        ],
+        "excerpt": "A review of dynamical-systems approaches for snapshot, temporal and spatial single-cell data, covering Markov models, ODEs, SDEs, PDEs, optimal transport and Schrödinger bridges.",
+        "url": "https://doi.org/10.3390/e27050453",
+        "note": {
+          "question": "How can dynamical-systems frameworks be organized across static, temporal and spatial single-cell measurements?",
+          "method": "Reviews discrete and continuous dynamical models together with modern generative approaches for reconstructing cellular trajectories.",
+          "value": "A useful overview for positioning RNA velocity within the broader landscape of spatiotemporal dynamical modeling.",
+          "caution": "This is a review and conceptual synthesis rather than a new velocity inference method."
+        }
+      },
+      {
+        "venue": "bioRxiv 2026",
+        "title": "TMO: Asymmetric Cross-Modal Attention for Learning Cell-State-Dependent Regulatory Lags from Single-Cell Multiomic Data",
+        "tags": [
+          "TMO",
+          "Regulatory Lag",
+          "Cross-modal Attention"
+        ],
+        "excerpt": "A lag-aware multi-omic framework that uses asymmetric cross-modal attention to learn cell-state-dependent timing relationships between chromatin accessibility and transcription.",
+        "url": "https://doi.org/10.64898/2026.06.08.730880",
+        "note": {
+          "question": "Can regulatory lag between ATAC and RNA be learned as a cell-state-dependent quantity rather than a single global delay?",
+          "method": "Uses asymmetric cross-modal attention with a lag prior derived from cross-correlation to learn signed regulatory delays between modalities.",
+          "value": "Directly relevant to asynchronous cross-omics regulation and adaptive lag modeling.",
+          "caution": "This is a recent bioRxiv preprint and its claims should be reassessed as peer review and independent benchmarks appear."
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "stVCR: Spatiotemporal Dynamics of Single Cells",
+        "tags": [
+          "stVCR",
+          "Spatiotemporal Dynamics",
+          "Spatial Transcriptomics"
+        ],
+        "excerpt": "A framework for reconstructing differentiation, proliferation, migration and spatial coordinates from time-series spatial transcriptomics.",
+        "url": "https://www.nature.com/articles/s41592-026-03010-3",
+        "note": {
+          "question": "Can time-series spatial transcriptomics reconstruct continuous spatiotemporal cellular dynamics?",
+          "method": "Models differentiation, proliferation and migration jointly from spatial transcriptomic snapshots.",
+          "value": "Very useful for extending dynamic inference from cell-state space to physical tissue space.",
+          "caution": "Spatial sampling design and tissue registration assumptions should be checked carefully."
+        }
+      },
+      {
+        "venue": "Cell 2026",
+        "title": "RegVelo: Gene-regulatory-informed Dynamics of Single Cells",
+        "tags": [
+          "RegVelo",
+          "RNA Velocity",
+          "Gene Regulation"
+        ],
+        "excerpt": "A gene-regulatory-informed generative framework that jointly models splicing kinetics, GRN structure, cell-state dynamics, fate prediction, and in silico regulatory perturbation.",
+        "url": "https://doi.org/10.1016/j.cell.2026.04.022",
+        "note": {
+          "question": "Can gene regulatory information improve the inference of single-cell dynamics and cell fate decisions?",
+          "method": "Couples RNA velocity-style splicing dynamics with a GRN-informed neural network to model transcription as a regulated and time-dependent process.",
+          "value": "Important for connecting RNA velocity, regulatory networks, CellRank-based fate mapping, and perturbation-guided discovery of lineage regulators.",
+          "caution": "The inferred dynamics depend on the quality of GRN priors, kinetic assumptions, and biological validation of predicted perturbation effects.",
+          "noteFile": "notes/RegVelo.pdf",
+          "completed": true,
+          "completedDate": "2026-06-03",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "cbio-foundation": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Cell Foundation Models",
+    "subtitle": "Pretrained biological models that learn reusable representations of cells, genes, perturbations and tissue context from large-scale atlases.",
+    "note": "Compare how each model defines tokens, what pretraining objective it uses, and whether transfer is evaluated on genuinely unseen tissues, cell types, disease states or perturbations.",
+    "rows": [
+      [
+        "Biological tokens",
+        "Genes, expression ranks, cells, neighborhoods and metadata tokens define what the model can reason about.",
+        null
+      ],
+      [
+        "Pretraining objective",
+        "Masked prediction, autoregression, reconstruction, contrastive learning and task-aware transfer shape the learned biology.",
+        null
+      ],
+      [
+        "Transfer evidence",
+        "The key question is whether pretraining improves difficult settings rather than only in-distribution annotation.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2024",
+        "title": "scGPT: Toward Building a Foundation Model for Single-cell Multiomics Using Generative AI",
+        "tags": [
+          "scGPT",
+          "Generative AI",
+          "Single Cell"
+        ],
+        "excerpt": "A generative foundation model pretrained on large single-cell profiles for transfer across annotation, perturbation and multiomic tasks.",
+        "url": "https://www.nature.com/articles/s41592-024-02201-0",
+        "note": {
+          "question": "Can a language-model style framework learn reusable cell and gene representations from large-scale single-cell profiles?",
+          "method": "Treats gene expression as a tokenized sequence and pretrains a transformer using generative objectives.",
+          "value": "Useful as a reference point for single-cell foundation modeling and transfer learning.",
+          "caution": "Need to check how much gain comes from pretraining scale versus task-specific fine tuning."
+        }
+      },
+      {
+        "venue": "Nature 2023",
+        "title": "Transfer Learning Enables Predictions in Network Biology",
+        "tags": [
+          "Geneformer",
+          "Network Biology",
+          "Transfer"
+        ],
+        "excerpt": "A context-aware transformer pretrained on single-cell transcriptomes to predict gene network behavior under limited data settings.",
+        "url": "https://www.nature.com/articles/s41586-023-06139-9",
+        "note": {
+          "question": "Can a model pretrained on transcriptomes predict network regulators and disease-relevant gene programs?",
+          "method": "Uses attention-based transfer learning over ranked gene expression information.",
+          "value": "Important for connecting foundation models with regulatory biology rather than simple cell labeling.",
+          "caution": "Network interpretation should be checked against perturbation and external biological evidence."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "Nicheformer: A Foundation Model for Single-cell and Spatial Omics",
+        "tags": [
+          "Nicheformer",
+          "Spatial Context",
+          "Foundation Model"
+        ],
+        "excerpt": "A foundation model trained on dissociated and spatially resolved cells to represent tissue niches and local cellular microenvironments.",
+        "url": "https://www.nature.com/articles/s41592-025-02814-z",
+        "note": {
+          "question": "How can cell foundation models encode spatial context instead of treating cells as isolated observations?",
+          "method": "Pretrains a transformer on large single-cell and targeted spatial transcriptomics collections.",
+          "value": "Especially relevant for bridging single-cell atlases with spatial tissue organization.",
+          "caution": "The most important evaluation is transfer across platforms, organs and tissue architectures."
+        }
+      },
+      {
+        "venue": "Nature Communications 2025",
+        "title": "scPRINT: Pretraining on 50 Million Cells Allows Robust Cell Representation Learning",
+        "tags": [
+          "scPRINT",
+          "Cell Model",
+          "Atlas"
+        ],
+        "excerpt": "A large-scale cell model for robust cell representation learning and downstream biological prediction.",
+        "url": "https://www.nature.com/articles/s41467-025-58699-1",
+        "note": {
+          "question": "Does scaling the number of cells improve robustness and biological transfer?",
+          "method": "Pretrains over a very large cell collection and evaluates representation quality across tasks.",
+          "value": "Useful for understanding scaling behavior in single-cell representation learning.",
+          "caution": "Robustness should be separated from dataset overlap and annotation consistency."
+        }
+      }
+    ]
+  },
+  "cbio-agent": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Single-cell Agents",
+    "subtitle": "LLM and agentic systems for single-cell analysis planning, tool use, annotation, code generation, workflow automation and biological interpretation.",
+    "note": "This is a new forward-looking folder. It is useful for papers or notes that combine biological databases, code execution, single-cell pipelines and LLM reasoning.",
+    "rows": [
+      [
+        "Analysis planning",
+        "Automatically choose preprocessing, integration, annotation and downstream analysis steps.",
+        null
+      ],
+      [
+        "Tool use",
+        "Call Scanpy, scvi-tools, enrichment analysis, plotting tools and literature retrieval in a controlled workflow.",
+        null
+      ],
+      [
+        "Biological reasoning",
+        "Turn statistical outputs into cautious, evidence-grounded biological hypotheses.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Topic Note",
+        "title": "Single-cell Agent Systems for Automated Omics Analysis",
+        "tags": [
+          "Agent",
+          "Single Cell",
+          "Workflow"
+        ],
+        "excerpt": "A placeholder synthesis note for agentic single-cell analysis: planning, coding, running tools and summarizing biological results.",
+        "url": "#topic-summary",
+        "note": {
+          "question": "How can LLM agents assist single-cell analysis without replacing careful biological validation?",
+          "method": "Organize agent workflows around tool calling, provenance tracking, code review and human confirmation.",
+          "value": "Good folder for collecting emerging agent papers and your own workflow notes.",
+          "caution": "Agent outputs need strict checking because hallucinated biological interpretation is risky."
+        }
+      }
+    ]
+  },
+  "cbio-regulatory": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Gene Regulatory Networks",
+    "subtitle": "Regulatory network inference, transcription factor programs, cis-regulatory logic and gene regulation-aware dynamic modeling.",
+    "note": "This folder should keep papers that explain why cell states change, not just how cells cluster.",
+    "rows": [
+      [
+        "Regulatory programs",
+        "Identify TFs, target genes and modules that define cell identity or state transition.",
+        null
+      ],
+      [
+        "Multi-omics evidence",
+        "Use RNA, ATAC, motif, enhancer and protein evidence to support regulatory hypotheses.",
+        null
+      ],
+      [
+        "Dynamic regulation",
+        "Connect regulatory programs to velocity, pseudotime, perturbation and fate changes.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Biotechnology 2022",
+        "title": "Multi-omics Single-cell Data Integration and Regulatory Inference with GLUE",
+        "tags": [
+          "GLUE",
+          "Regulatory Graph",
+          "RNA ATAC"
+        ],
+        "excerpt": "Graph-linked multi-omics integration with regulatory interpretation.",
+        "url": "https://www.nature.com/articles/s41587-022-01284-4",
+        "note": {
+          "question": "Can integration and regulatory inference be learned in the same framework?",
+          "method": "Uses a guidance graph to connect features across modalities.",
+          "value": "A useful reference for RNA-ATAC regulatory interpretation.",
+          "caution": "Inferred edges should be validated with perturbation or external regulatory evidence."
+        }
+      },
+      {
+        "venue": "Nature 2023",
+        "title": "Transfer Learning Enables Predictions in Network Biology",
+        "tags": [
+          "Geneformer",
+          "Network Biology",
+          "Regulators"
+        ],
+        "excerpt": "Transformer-based transfer learning for network biology and candidate regulator discovery.",
+        "url": "https://www.nature.com/articles/s41586-023-06139-9",
+        "note": {
+          "question": "Can pretrained single-cell models identify disease-relevant regulators?",
+          "method": "Fine-tunes pretrained representations for network biology tasks.",
+          "value": "Connects foundation models with regulatory hypotheses.",
+          "caution": "Predicted regulators require experimental validation."
+        }
+      },
+      {
+        "venue": "Cell 2026",
+        "title": "RegVelo: Gene-regulatory-informed Dynamics of Single Cells",
+        "tags": [
+          "RegVelo",
+          "RNA Velocity",
+          "Gene Regulation"
+        ],
+        "excerpt": "A gene-regulatory-informed generative framework that jointly models splicing kinetics, GRN structure, cell-state dynamics, fate prediction, and in silico regulatory perturbation.",
+        "url": "https://doi.org/10.1016/j.cell.2026.04.022",
+        "note": {
+          "question": "Can gene regulatory information improve the inference of single-cell dynamics and cell fate decisions?",
+          "method": "Couples RNA velocity-style splicing dynamics with a GRN-informed neural network to model transcription as a regulated and time-dependent process.",
+          "value": "Important for connecting RNA velocity, regulatory networks, CellRank-based fate mapping, and perturbation-guided discovery of lineage regulators.",
+          "caution": "The inferred dynamics depend on the quality of GRN priors, kinetic assumptions, and biological validation of predicted perturbation effects.",
+          "noteFile": "notes/RegVelo.pdf",
+          "completed": true,
+          "completedDate": "2026-06-03",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "cbio-causal": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Causal Inference",
+    "subtitle": "Causal discovery, counterfactual prediction, intervention modeling and causally meaningful representations for biological systems.",
+    "note": "Keep this folder for papers that move beyond association: perturbation design, counterfactual responses, causal graphs or explicit intervention assumptions.",
+    "rows": [
+      [
+        "Causal assumptions",
+        "Record what is assumed about interventions, confounders, batches, time and hidden variables.",
+        null
+      ],
+      [
+        "Counterfactual prediction",
+        "Ask whether the model predicts what would happen under an unobserved intervention.",
+        null
+      ],
+      [
+        "Validation",
+        "Prefer perturbation, randomized or held-out intervention evidence over purely correlational claims.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2025",
+        "title": "Deep Learning-based Gene Perturbation Effect Prediction Using Single-cell Data",
+        "tags": [
+          "Perturbation",
+          "Counterfactual",
+          "Prediction"
+        ],
+        "excerpt": "A practical reference for reading perturbation response as counterfactual cellular prediction.",
+        "url": "https://www.nature.com/articles/s41592-025-02772-6",
+        "note": {
+          "question": "Can models predict the molecular consequence of unseen interventions?",
+          "method": "Learns perturbation identity and cellular context to predict response profiles.",
+          "value": "Useful for causal-style evaluation through held-out perturbations.",
+          "caution": "Split design is critical; otherwise the task can become interpolation rather than causal generalization."
+        }
+      }
+    ]
+  },
+  "cbio-perturbation": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Perturbation Prediction",
+    "subtitle": "Models that learn cellular responses to CRISPR perturbation, drug treatment, environmental change and regulatory intervention.",
+    "note": "Perturbation papers are most useful when they separate correlation, prediction and mechanism. Record experimental design, control cells, unseen perturbation settings and biological validation.",
+    "rows": [
+      [
+        "Gene perturbation",
+        "Predict effects of CRISPR knockout/knockdown/activation at single-cell resolution.",
+        null
+      ],
+      [
+        "Drug response",
+        "Model dose, cell-type context and treatment-specific state changes.",
+        null
+      ],
+      [
+        "Combination generalization",
+        "Predict unseen genes, unseen combinations or unseen cell contexts.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Methods 2025",
+        "title": "Deep Learning-based Gene Perturbation Effect Prediction Using Single-cell Data",
+        "tags": [
+          "Perturbation",
+          "Single Cell",
+          "Prediction"
+        ],
+        "excerpt": "A method-focused paper for predicting gene perturbation effects from single-cell measurements.",
+        "url": "https://www.nature.com/articles/s41592-025-02772-6",
+        "note": {
+          "question": "Can single-cell models predict the molecular consequence of unseen perturbations?",
+          "method": "Uses deep learning to map perturbation identity and cellular context to response profiles.",
+          "value": "A practical reference for perturbation response prediction and benchmark design.",
+          "caution": "Need to check split design carefully to avoid overly easy gene or cell-type leakage."
+        }
+      },
+      {
+        "venue": "Nature 2023",
+        "title": "Transfer Learning Enables Predictions in Network Biology",
+        "tags": [
+          "Geneformer",
+          "Regulatory Network",
+          "Target"
+        ],
+        "excerpt": "A foundation model paper that uses transfer learning for network biology and candidate regulator discovery.",
+        "url": "https://www.nature.com/articles/s41586-023-06139-9",
+        "note": {
+          "question": "Can pretrained single-cell models help discover gene regulators and therapeutic targets?",
+          "method": "Fine-tunes a pretrained transformer for network biology tasks with limited data.",
+          "value": "Connects perturbation-style reasoning with large-scale pretraining.",
+          "caution": "Predicted regulators require experimental or external biological validation."
+        }
+      }
+    ]
+  },
+  "cbio-spatial": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Spatial Omics",
+    "subtitle": "Spatial transcriptomics, spatial proteomics, tissue neighborhoods, molecular niches and image-informed spatial learning.",
+    "note": "Read spatial omics papers through three lenses: spatial resolution, molecular coverage and whether the method captures tissue organization rather than only local smoothing.",
+    "rows": [
+      [
+        "Spatial reconstruction",
+        "Recover gene expression, cell composition and tissue architecture from spatial assays.",
+        null
+      ],
+      [
+        "Image guidance",
+        "Use histology to refine expression prediction, spot deconvolution and spatial annotation.",
+        null
+      ],
+      [
+        "Tissue niches",
+        "Model multicellular organization in immune, stromal, epithelial and tumor compartments.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Biotechnology 2025",
+        "title": "Standardized Metrics for Assessment and Reproducibility of Imaging-based Spatial Omics",
+        "tags": [
+          "Benchmark",
+          "Spatial Omics",
+          "Reproducibility"
+        ],
+        "excerpt": "Benchmarking and best-practice direction for evaluating imaging-based spatial omics data and computational methods.",
+        "url": "https://www.nature.com/articles/s41587-025-02811-9",
+        "note": {
+          "question": "How should spatial omics datasets and computational analyses be evaluated reproducibly?",
+          "method": "Defines standardized metrics and comparisons for imaging-based spatial omics resources.",
+          "value": "Useful as an evaluation checklist for spatial omics and histology-omics methods.",
+          "caution": "Metrics need to be matched to biological questions and platform resolution."
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "OmiCLIP",
+          "Loki",
+          "Spatial Transcriptomics"
+        ],
+        "excerpt": "A visual-omics foundation model and Loki platform that align H&E histology with spatial transcriptomics for tissue alignment, annotation, deconvolution, retrieval, and spatial gene-expression prediction.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "Can routine H&E histology be aligned with spatial transcriptomics at scale?",
+          "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences from large-scale spatial transcriptomics data.",
+          "value": "A central reference for Pathology Omics, histology-guided molecular inference, and visual-omics foundation modeling.",
+          "caution": "Predicted spatial molecular maps should be interpreted as model-estimated molecular layers and validated against measured assays.",
+          "noteFile": "notes/OmiCLIP.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "cbio-atlas": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "3D Cell Atlases",
+    "subtitle": "Whole-organ, whole-embryo and tissue-scale atlases that preserve spatial structure, cell neighborhoods and 3D organization.",
+    "note": "This folder is for atlas papers where spatial organization is part of the biological question, especially 3D reconstruction and whole-tissue cellular maps.",
+    "rows": [
+      [
+        "Atlas construction",
+        "Large-scale cell typing, registration, segmentation and spatial coordinate systems.",
+        null
+      ],
+      [
+        "3D organization",
+        "Reconstruct tissue architecture and spatial relationships across sections or volumes.",
+        null
+      ],
+      [
+        "Biological discovery",
+        "Use atlas structure to discover niches, gradients, development routes or disease microenvironments.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Topic Note",
+        "title": "3D Cell Atlases and Spatially Resolved Tissue Architecture",
+        "tags": [
+          "3D Atlas",
+          "Spatial Biology",
+          "Tissue"
+        ],
+        "excerpt": "A synthesis folder for whole-organ and tissue-scale 3D cellular maps.",
+        "url": "#topic-summary",
+        "note": {
+          "question": "How can single-cell and spatial omics move from 2D sections to 3D tissue organization?",
+          "method": "Collect atlas papers involving registration, reconstruction, spatial coordinate mapping and cell-type annotation.",
+          "value": "Useful for connecting spatial omics with tissue architecture and developmental biology.",
+          "caution": "3D atlas quality depends heavily on registration, sampling density and annotation consistency."
+        }
+      }
+    ]
+  },
+  "cbio-representation": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Representation Learning",
+    "subtitle": "Self-supervised, contrastive, generative and graph representation learning for cells, genes, spatial niches and multimodal biology.",
+    "note": "This folder collects general representation learning papers that support multiple biological tasks rather than only one fixed application.",
+    "rows": [
+      [
+        "Cell embeddings",
+        "Represent cells in a way that preserves identity, state, perturbation and biological continuum.",
+        null
+      ],
+      [
+        "Gene representations",
+        "Learn gene programs, co-expression, regulation and functional similarity.",
+        null
+      ],
+      [
+        "Multimodal embeddings",
+        "Align different assays or biological views into a shared space.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Nature Communications 2025",
+        "title": "scPRINT: Pretraining on 50 Million Cells Allows Robust Cell Representation Learning",
+        "tags": [
+          "scPRINT",
+          "Representation",
+          "Pretraining"
+        ],
+        "excerpt": "Large-scale pretraining for robust cell representation learning.",
+        "url": "https://www.nature.com/articles/s41467-025-58699-1",
+        "note": {
+          "question": "Does scaling single-cell pretraining improve robust cell representations?",
+          "method": "Pretrains over a very large cell collection and evaluates across downstream tasks.",
+          "value": "A useful reference for scaling behavior in representation learning.",
+          "caution": "Need to distinguish robustness from dataset overlap and annotation consistency."
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "OmiCLIP",
+          "Loki",
+          "Spatial Transcriptomics"
+        ],
+        "excerpt": "A visual-omics foundation model and Loki platform that align H&E histology with spatial transcriptomics for tissue alignment, annotation, deconvolution, retrieval, and spatial gene-expression prediction.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "Can routine H&E histology be aligned with spatial transcriptomics at scale?",
+          "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences from large-scale spatial transcriptomics data.",
+          "value": "A central reference for Pathology Omics, histology-guided molecular inference, and visual-omics foundation modeling.",
+          "caution": "Predicted spatial molecular maps should be interpreted as model-estimated molecular layers and validated against measured assays.",
+          "noteFile": "notes/OmiCLIP.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "cbio-pathomics": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Pathology and Omics",
+    "subtitle": "Papers that connect tissue morphology, molecular profiling, spatial transcriptomics and cancer biology.",
+    "note": "This folder makes the bridge between computational biology and pathology-omics visible inside the biology directory, while the dedicated Pathology Omics section keeps the deeper image-omics reading map.",
+    "rows": [
+      [
+        "Histology-to-omics",
+        "Predict or align molecular profiles from tissue images.",
+        null
+      ],
+      [
+        "Spatial molecular maps",
+        "Use histology and spatial transcriptomics to reveal tissue organization.",
+        null
+      ],
+      [
+        "Cancer biology",
+        "Connect morphology, microenvironment, molecular subtype and clinical outcome.",
+        null
+      ]
+    ],
+    "papers": [
+      {
+        "venue": "Cancer Cell 2022",
+        "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+        "tags": [
+          "PORPOISE",
+          "Histology Genomics",
+          "Prognosis"
+        ],
+        "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+        "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+        "note": {
+          "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+          "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+          "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+          "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+          "noteFile": "notes/porpoise.pdf",
+          "completed": true,
+          "completedDate": "2026-05-18",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2025",
+        "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+        "tags": [
+          "OmiCLIP",
+          "Loki",
+          "Spatial Transcriptomics"
+        ],
+        "excerpt": "A visual-omics foundation model and Loki platform that align H&E histology with spatial transcriptomics for tissue alignment, annotation, deconvolution, retrieval, and spatial gene-expression prediction.",
+        "url": "https://www.nature.com/articles/s41592-025-02707-1",
+        "note": {
+          "question": "Can routine H&E histology be aligned with spatial transcriptomics at scale?",
+          "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences from large-scale spatial transcriptomics data.",
+          "value": "A central reference for Pathology Omics, histology-guided molecular inference, and visual-omics foundation modeling.",
+          "caution": "Predicted spatial molecular maps should be interpreted as model-estimated molecular layers and validated against measured assays.",
+          "noteFile": "notes/OmiCLIP.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "arXiv 2026",
+        "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+        "tags": [
+          "STORM",
+          "Spatial Transcriptomics",
+          "Histology"
+        ],
+        "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+        "url": "https://arxiv.org/abs/2604.03630",
+        "note": {
+          "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+          "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+          "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+          "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+          "noteFile": "notes/STORM.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      },
+      {
+        "venue": "Nature Methods 2026",
+        "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+        "tags": [
+          "Multi-Embed",
+          "Multimodal Embedding",
+          "Pathology Omics"
+        ],
+        "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+        "url": "https://www.nature.com/articles/s41592-026-03070-5",
+        "note": {
+          "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+          "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+          "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+          "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+          "noteFile": "notes/MultiEmbed.pdf",
+          "completed": true,
+          "completedDate": "2026-05-19",
+          "completedLabel": "PDF note"
+        }
+      }
+    ]
+  },
+  "cbio-others": {
+    "family": "Computational Biology",
+    "tone": "bio",
+    "title": "Others",
+    "subtitle": "Useful computational biology papers that are worth reading but do not yet form a mature subfolder.",
+    "note": "Use this as a temporary inbox. Once several papers accumulate around the same theme, move them into a named topic folder.",
+    "rows": [
+      [
+        "Inbox rule",
+        "Keep only papers that are genuinely biology-facing and move them into a stable folder when the theme becomes clear.",
+        null
+      ],
+      [
+        "Possible future folders",
+        "Metabolism, immune repertoire, microbial genomics, protein design, systems biology and clinical omics.",
+        null
+      ]
+    ],
+    "papers": []
+  }
+}

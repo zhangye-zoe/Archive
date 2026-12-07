@@ -1,0 +1,1982 @@
+[
+  {
+    "id": "towardsageneralpurposefoundationmodelforcomputationalpathology",
+    "title": "Towards a General Purpose Foundation Model for Computational Pathology",
+    "venue": "Nature Medicine 2024",
+    "year": 2024,
+    "tags": [
+      "UNI",
+      "Self Supervision",
+      "Transfer"
+    ],
+    "excerpt": "A general-purpose pathology foundation model evaluated across a broad range of diagnostic and biological tasks.",
+    "url": "https://www.nature.com/articles/s41591-024-02857-3",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {
+      "question": "Can one self-supervised pathology encoder transfer across many tissue and disease tasks?",
+      "method": "Pretrains a vision transformer on very large histology patch collections.",
+      "value": "A core baseline for feature extraction and pathology representation learning.",
+      "caution": "Downstream performance depends heavily on aggregation and task-specific evaluation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "awholeslidefoundationmodelfordigitalpathologyfromrealworlddata",
+    "title": "A Whole Slide Foundation Model for Digital Pathology from Real World Data",
+    "venue": "Nature 2024",
+    "year": 2024,
+    "tags": [
+      "Prov GigaPath",
+      "Whole Slide",
+      "Real World Data"
+    ],
+    "excerpt": "A whole-slide foundation model trained from real-world digital pathology data with slide-scale representation learning.",
+    "url": "https://www.nature.com/articles/s41586-024-07441-w",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {
+      "question": "How much does whole-slide scale and real-world data improve pathology representation learning?",
+      "method": "Uses large-scale pretraining over real-world slides and learns slide-level representations.",
+      "value": "Important for moving beyond isolated patch encoders toward WSI-level modeling.",
+      "caution": "Real-world scale is powerful but requires careful assessment of cohort and site bias."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "afoundationmodelforclinicalgradecomputationalpathologyandrarecancersdetection",
+    "title": "A Foundation Model for Clinical Grade Computational Pathology and Rare Cancers Detection",
+    "venue": "Nature Medicine 2024",
+    "year": 2024,
+    "tags": [
+      "Virchow",
+      "Clinical Grade",
+      "Rare Cancer",
+      "Clinical"
+    ],
+    "excerpt": "A clinical-grade pathology foundation model trained on a very large WSI collection and tested for rare cancer detection.",
+    "url": "https://www.nature.com/articles/s41591-024-03141-0",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ],
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ]
+    ],
+    "note": {
+      "question": "Can pathology foundation models improve rare cancer detection and clinical-grade downstream tasks?",
+      "method": "Scales self-supervised pathology pretraining over large clinical slide collections.",
+      "value": "A key reference for clinical transfer and rare disease performance.",
+      "caution": "Rare cancer evaluation should be examined for prevalence, annotation quality, and external validation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "apathologyfoundationmodelforcancerdiagnosisandprognosisprediction",
+    "title": "A Pathology Foundation Model for Cancer Diagnosis and Prognosis Prediction",
+    "venue": "Nature 2024",
+    "year": 2024,
+    "tags": [
+      "CHIEF",
+      "Diagnosis",
+      "Prognosis",
+      "Cancer",
+      "Outcome",
+      "Molecular Characterization",
+      "Pan Cancer",
+      "Biomarker",
+      "Molecular Prediction",
+      "Histology",
+      "Molecular"
+    ],
+    "excerpt": "A pan-cancer pathology foundation model for diagnosis, molecular characterization, and prognosis prediction.",
+    "url": "https://www.nature.com/articles/s41586-024-07894-z",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ],
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ],
+      [
+        "Pathology Omics",
+        "Molecular Prediction"
+      ],
+      [
+        "Computational Pathology",
+        "Cancer Diagnosis"
+      ],
+      [
+        "Computational Pathology",
+        "Biomarkers"
+      ],
+      [
+        "Pathology Omics",
+        "Pathology Biomarkers"
+      ]
+    ],
+    "note": {
+      "question": "Can one pathology foundation model support cancer diagnosis, molecular prediction, and prognosis?",
+      "method": "Learns generalizable pathology image features and evaluates across multiple cancer tasks.",
+      "value": "Very relevant for linking morphology with phenotype and clinical outcome.",
+      "caution": "Need to separate representation strength from task-specific clinical label quality."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "amultimodalwholeslidefoundationmodelforpathology",
+    "title": "A Multimodal Whole Slide Foundation Model for Pathology",
+    "venue": "Nature Medicine 2025",
+    "year": 2025,
+    "tags": [
+      "TITAN",
+      "Multimodal",
+      "Whole Slide",
+      "Biomarker",
+      "Patient Level",
+      "Prognosis",
+      "Therapy Response",
+      "Outcome",
+      "Liquid Biopsy",
+      "Cancer Monitoring"
+    ],
+    "excerpt": "A multimodal WSI foundation model for diagnosis, prognosis, and biomarker-related pathology tasks.",
+    "url": "https://www.nature.com/articles/s41591-025-03982-3",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ],
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ],
+      [
+        "Pathology Omics",
+        "Visual Omics Models"
+      ],
+      [
+        "Pathology Omics",
+        "Molecular Prediction"
+      ],
+      [
+        "Computational Pathology",
+        "Patient Prognosis"
+      ],
+      [
+        "Pathology Omics",
+        "Therapy Response"
+      ],
+      [
+        "Pathology Omics",
+        "Liquid Biopsies"
+      ]
+    ],
+    "note": {
+      "question": "Can multimodal pretraining improve WSI-level pathology representations?",
+      "method": "Combines whole-slide modeling with multimodal supervision and patient-level prediction.",
+      "value": "Important for future Pathology Omics systems that fuse images, text, and molecular signals.",
+      "caution": "Need to check which modality contributes to each downstream gain."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "avisuallanguagefoundationmodelforcomputationalpathology",
+    "title": "A Visual Language Foundation Model for Computational Pathology",
+    "venue": "Nature Medicine 2024",
+    "year": 2024,
+    "tags": [
+      "CONCH",
+      "Image Text",
+      "Retrieval",
+      "Evidence",
+      "Localization"
+    ],
+    "excerpt": "A contrastive visual-language foundation model trained from diverse histopathology image caption pairs.",
+    "url": "https://www.nature.com/articles/s41591-024-02856-4",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "WSI Retrieval"
+      ]
+    ],
+    "note": {
+      "question": "Can paired histology images and captions produce transferable pathology semantics?",
+      "method": "Uses contrastive image text pretraining over large pathology image-caption collections.",
+      "value": "A key baseline for retrieval, zero-shot learning, and language-grounded pathology.",
+      "caution": "Caption quality and concept coverage shape the boundaries of zero-shot behavior."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "amultimodalgenerativeaicopilotforhumanpathology",
+    "title": "A Multimodal Generative AI Copilot for Human Pathology",
+    "venue": "Nature 2024",
+    "year": 2024,
+    "tags": [
+      "PathChat",
+      "Copilot",
+      "Question Answering",
+      "Interactive AI",
+      "Visual Reasoning",
+      "Evidence",
+      "Prompting",
+      "Report",
+      "Language"
+    ],
+    "excerpt": "A pathology copilot that combines a pathology vision encoder with a large language model for interactive visual-language tasks.",
+    "url": "https://www.nature.com/articles/s41586-024-07618-3",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Pathology Agents"
+      ],
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Promptable Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Report Generation"
+      ]
+    ],
+    "note": {
+      "question": "Can a multimodal language model assist users with diverse pathology visual reasoning tasks?",
+      "method": "Adapts a pathology vision encoder and fine tunes with large visual-language instruction data.",
+      "value": "Highly relevant for reasoning segmentation and pathology assistant design.",
+      "caution": "Clinical use requires strong evidence grounding, uncertainty handling, and expert oversight."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "avisuallanguagefoundationmodelforpathologyimageanalysisusingmedicaltwitter",
+    "title": "A Visual Language Foundation Model for Pathology Image Analysis Using Medical Twitter",
+    "venue": "Nature Medicine 2023",
+    "year": 2023,
+    "tags": [
+      "PLIP",
+      "Social Data",
+      "Zero Shot"
+    ],
+    "excerpt": "An early pathology image text model using public social-media image text pairs for pathology analysis.",
+    "url": "https://www.nature.com/articles/s41591-023-02504-3",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ]
+    ],
+    "note": {
+      "question": "Can public image text pairs teach pathology visual concepts?",
+      "method": "Trains a vision-language model with pathology image text data from social media.",
+      "value": "Useful historical reference for pathology VLM pretraining data design.",
+      "caution": "Social-media data may be noisy and biased toward educational examples."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "anagenticframeworkforautonomousscientificdiscoveryincancerpathology",
+    "title": "An Agentic Framework for Autonomous Scientific Discovery in Cancer Pathology",
+    "venue": "Nature Medicine 2026",
+    "year": 2026,
+    "tags": [
+      "SPARK",
+      "Agent",
+      "Discovery",
+      "Concept Discovery",
+      "Cancer Pathology"
+    ],
+    "excerpt": "An agentic framework for pathology concept discovery and autonomous scientific analysis in cancer pathology.",
+    "url": "https://www.nature.com/articles/s41591-026-04357-y",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Agents"
+      ],
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ]
+    ],
+    "note": {
+      "question": "Can an agent discover and operationalize meaningful pathology concepts for cancer research?",
+      "method": "Combines foundation models, language-guided concept generation, and tool-based analysis.",
+      "value": "A key reference for agentic pathology and future AI research assistants.",
+      "caution": "Generated concepts need human verification and robust reproducibility testing."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "amultimodalknowledgeenhancedwholeslidepathologyfoundationmodel",
+    "title": "A Multimodal Knowledge Enhanced Whole Slide Pathology Foundation Model",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "Knowledge Enhanced",
+      "Whole Slide",
+      "Reasoning",
+      "Multimodal"
+    ],
+    "excerpt": "A knowledge-enhanced direction for WSI modeling that supports more structured pathology reasoning.",
+    "url": "https://www.nature.com/articles/s41467-025-66220-x",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Agents"
+      ],
+      [
+        "Pathology Omics",
+        "Visual Omics Models"
+      ]
+    ],
+    "note": {
+      "question": "Can external knowledge improve WSI representation and reasoning?",
+      "method": "Integrates knowledge-enhanced modeling with whole-slide pathology representation.",
+      "value": "Relevant for agent systems that need retrieval and structured biomedical knowledge.",
+      "caution": "Knowledge quality, update mechanisms, and hallucination control are critical."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "benchmarkingfoundationmodelsasfeatureextractorsforweaklysupervisedcomputationalpathology",
+    "title": "Benchmarking Foundation Models as Feature Extractors for Weakly Supervised Computational Pathology",
+    "venue": "Nature Biomedical Engineering 2025",
+    "year": 2025,
+    "tags": [
+      "Benchmark",
+      "Weak Supervision",
+      "Feature Extraction",
+      "Reliability",
+      "External Evaluation",
+      "MIL"
+    ],
+    "excerpt": "A benchmark for foundation model features that is useful for region-level and weakly supervised pathology pipelines.",
+    "url": "https://www.nature.com/articles/s41551-025-01516-3",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Reliable Pathology AI"
+      ],
+      [
+        "Computational Pathology",
+        "Multiple Instance Learning"
+      ]
+    ],
+    "note": {
+      "question": "Which pretrained pathology features work reliably in weakly supervised WSI tasks?",
+      "method": "Benchmarks foundation models as feature extractors under weak supervision.",
+      "value": "Useful for selecting encoders before segmentation or MIL evidence modeling.",
+      "caution": "Feature extractor benchmarks may not predict performance in dense mask tasks."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "pancancerintegrativehistologygenomicanalysisviamultimodaldeeplearning",
+    "title": "Pan-Cancer Integrative Histology-Genomic Analysis via Multimodal Deep Learning",
+    "venue": "Cancer Cell 2022",
+    "year": 2022,
+    "tags": [
+      "PORPOISE",
+      "Histology Genomics",
+      "Prognosis"
+    ],
+    "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
+    "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ],
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Pathology Omics",
+        "Molecular Prediction"
+      ],
+      [
+        "Computational Pathology",
+        "Patient Prognosis"
+      ],
+      [
+        "Computational Pathology",
+        "Biomarkers"
+      ],
+      [
+        "Pathology Omics",
+        "Pathology Biomarkers"
+      ],
+      [
+        "Computational Biology",
+        "Pathology and Omics"
+      ]
+    ],
+    "note": {
+      "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+      "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+      "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+      "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+      "noteFile": "notes/porpoise.pdf",
+      "completed": true,
+      "completedDate": "2026-05-18",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "realworlddeploymentofafinetunedpathologyfoundationmodel",
+    "title": "Real World Deployment of a Fine Tuned Pathology Foundation Model",
+    "venue": "Nature Medicine 2025",
+    "year": 2025,
+    "tags": [
+      "Deployment",
+      "Real World",
+      "Validation",
+      "Clinical Workflow"
+    ],
+    "excerpt": "A deployment-focused study for evaluating pathology models in real clinical workflows.",
+    "url": "https://www.nature.com/articles/s41591-025-03780-x",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ],
+      [
+        "Computational Pathology",
+        "Reliable Pathology AI"
+      ]
+    ],
+    "note": {
+      "question": "How does a pathology foundation model behave in a real-world deployment environment?",
+      "method": "Fine tunes and evaluates a pathology model under practical clinical workflow constraints.",
+      "value": "Useful for understanding the gap between benchmark performance and deployment value.",
+      "caution": "Deployment success depends on workflow integration and prospective evaluation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "aclinicalbenchmarkofpublicselfsupervisedpathologyfoundationmodels",
+    "title": "A Clinical Benchmark of Public Self Supervised Pathology Foundation Models",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "Clinical Benchmark",
+      "Self Supervision",
+      "External Validation",
+      "Robustness",
+      "Benchmark"
+    ],
+    "excerpt": "A clinical benchmark for public self-supervised pathology foundation models.",
+    "url": "https://www.nature.com/articles/s41467-025-58796-1",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Reliable Pathology AI"
+      ],
+      [
+        "Computational Pathology",
+        "Stain Transfer"
+      ]
+    ],
+    "note": {
+      "question": "How do public pathology foundation models perform under clinical benchmark settings?",
+      "method": "Evaluates self-supervised models across clinically relevant tasks.",
+      "value": "Important for model selection and reproducible comparison.",
+      "caution": "Benchmark composition can strongly affect model ranking."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "amultimodalfoundationmodelofspatialtranscriptomicsandhistologyforbiologicaldiscoveryandclinicalprediction",
+    "title": "A Multimodal Foundation Model of Spatial Transcriptomics and Histology for Biological Discovery and Clinical Prediction",
+    "venue": "arXiv 2026",
+    "year": 2026,
+    "tags": [
+      "STORM",
+      "Spatial Transcriptomics",
+      "Histology"
+    ],
+    "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
+    "url": "https://arxiv.org/abs/2604.03630",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Pathology Omics",
+        "Visual Omics Models"
+      ],
+      [
+        "Pathology Omics",
+        "Molecular Prediction"
+      ],
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ],
+      [
+        "Computational Pathology",
+        "Patient Prognosis"
+      ],
+      [
+        "Pathology Omics",
+        "Therapy Response"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Pathology and Omics"
+      ]
+    ],
+    "note": {
+      "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+      "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+      "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+      "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+      "noteFile": "notes/STORM.pdf",
+      "completed": true,
+      "completedDate": "2026-05-19",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "systematicallydecodingpathologicalmorphologiesandmolecularprofileswithunifiedmultimodalembedding",
+    "title": "Systematically Decoding Pathological Morphologies and Molecular Profiles with Unified Multimodal Embedding",
+    "venue": "Nature Methods 2026",
+    "year": 2026,
+    "tags": [
+      "Multi-Embed",
+      "Multimodal Embedding",
+      "Pathology Omics"
+    ],
+    "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
+    "url": "https://www.nature.com/articles/s41592-026-03070-5",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Pathology Omics",
+        "Visual Omics Models"
+      ],
+      [
+        "Pathology Omics",
+        "Molecular Prediction"
+      ],
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ],
+      [
+        "Computational Pathology",
+        "Patient Prognosis"
+      ],
+      [
+        "Computational Pathology",
+        "Biomarkers"
+      ],
+      [
+        "Pathology Omics",
+        "Pathology Biomarkers"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ],
+      [
+        "Computational Biology",
+        "Pathology and Omics"
+      ]
+    ],
+    "note": {
+      "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+      "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+      "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+      "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+      "noteFile": "notes/MultiEmbed.pdf",
+      "completed": true,
+      "completedDate": "2026-05-19",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "avisualomicsfoundationmodeltobridgehistopathologywithspatialtranscriptomics",
+    "title": "A Visual Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics",
+    "venue": "Nature Methods 2025",
+    "year": 2025,
+    "tags": [
+      "OmiCLIP",
+      "Loki",
+      "Spatial Transcriptomics",
+      "Visual Omics",
+      "Contrastive Learning",
+      "Expression Prediction",
+      "Spatial Genes",
+      "Registration",
+      "Histology",
+      "Spatial Omics"
+    ],
+    "excerpt": "A visual omics foundation model and platform for alignment, annotation, deconvolution, retrieval, and spatial gene expression prediction.",
+    "url": "https://www.nature.com/articles/s41592-025-02707-1",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Pathology Omics",
+        "Visual Omics Models"
+      ],
+      [
+        "Pathology Omics",
+        "Molecular Prediction"
+      ],
+      [
+        "Computational Pathology",
+        "Image Registration"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ],
+      [
+        "Computational Biology",
+        "Pathology and Omics"
+      ]
+    ],
+    "note": {
+      "question": "Can routine H&E histology be aligned with spatial transcriptomics at scale?",
+      "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences from large-scale spatial transcriptomics data.",
+      "value": "A central reference for Pathology Omics, histology-guided molecular inference, and visual-omics foundation modeling.",
+      "caution": "Predicted spatial molecular maps should be interpreted as model-estimated molecular layers and validated against measured assays.",
+      "noteFile": "notes/OmiCLIP.pdf",
+      "completed": true,
+      "completedDate": "2026-05-19",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "hespotexadualstreamdeeplearningframeworkforspotlevelexpressionprediction",
+    "title": "HESpotEx: A Dual Stream Deep Learning Framework for Spot Level Expression Prediction",
+    "venue": "Nature Methods 2026",
+    "year": 2026,
+    "tags": [
+      "Histology",
+      "Expression Prediction",
+      "Spatial Data"
+    ],
+    "excerpt": "A dual-stream framework for spot-level expression prediction from histology and spatial transcriptomics context.",
+    "url": "https://www.nature.com/articles/s43588-026-00992-0",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ]
+    ],
+    "note": {
+      "question": "Can histology and spatial neighborhood information jointly improve spot-level expression prediction?",
+      "method": "Uses a dual-stream architecture to combine image and spatial expression context.",
+      "value": "Useful for evaluating morphology-driven gene expression prediction.",
+      "caution": "Performance should be checked across organs, platforms, and external tissue cohorts."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "standardizedmetricsforassessmentandreproducibilityofimagingbasedspatialomics",
+    "title": "Standardized Metrics for Assessment and Reproducibility of Imaging Based Spatial Omics",
+    "venue": "Nature Biotechnology 2025",
+    "year": 2025,
+    "tags": [
+      "Metrics",
+      "Reproducibility",
+      "Spatial Omics",
+      "Benchmark"
+    ],
+    "excerpt": "A reproducibility-focused paper for evaluating imaging-based spatial omics resources and analyses.",
+    "url": "https://www.nature.com/articles/s41587-025-02811-9",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ]
+    ],
+    "note": {
+      "question": "How should imaging-based spatial omics analysis be measured and compared?",
+      "method": "Defines standardized metrics and reproducibility guidance.",
+      "value": "A useful companion for evaluating histology spatial omics papers.",
+      "caution": "Metrics should be aligned with biological goals, not optimized in isolation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "smmileenablesaccuratespatialquantificationindigitalpathology",
+    "title": "SMMILe Enables Accurate Spatial Quantification in Digital Pathology",
+    "venue": "Nature Cancer 2025",
+    "year": 2025,
+    "tags": [
+      "Spatial Quantification",
+      "Cancer",
+      "Digital Pathology"
+    ],
+    "excerpt": "A spatial quantification direction for linking digital pathology with microenvironment organization.",
+    "url": "https://www.nature.com/articles/s43018-025-01060-8",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ]
+    ],
+    "note": {
+      "question": "Can digital pathology quantify spatial tissue patterns relevant to cancer?",
+      "method": "Develops computational spatial quantification for pathology images.",
+      "value": "Useful for tumor microenvironment and spatial biomarker studies.",
+      "caution": "Spatial measurements need robust region definitions and external validation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "singlecellandspatiallyresolvedomicsrevealdiseasemicroenvironments",
+    "title": "Single Cell and Spatially Resolved Omics Reveal Disease Microenvironments",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "Spatial Omics",
+      "Microenvironment",
+      "Disease"
+    ],
+    "excerpt": "A spatially resolved omics study that illustrates how molecular niches and tissue structure can be connected.",
+    "url": "https://www.nature.com/articles/s41467-025-66706-8",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ]
+    ],
+    "note": {
+      "question": "How do spatial molecular neighborhoods define disease microenvironments?",
+      "method": "Combines single cell and spatial profiling for tissue ecosystem analysis.",
+      "value": "A useful biological template for Pathology Omics interpretation.",
+      "caution": "Spatial patterns can be sensitive to sampling and annotation resolution."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "cellposeageneralistalgorithmforcellularsegmentation",
+    "title": "Cellpose: A Generalist Algorithm for Cellular Segmentation",
+    "venue": "Nature Methods 2021",
+    "year": 2021,
+    "tags": [
+      "Cellpose",
+      "Generalist Segmentation",
+      "Cells and Nuclei"
+    ],
+    "excerpt": "The original Cellpose paper introducing a generalist deep learning algorithm for cell and nuclei segmentation across diverse microscopy image types.",
+    "url": "https://www.nature.com/articles/s41592-020-01018-x",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {
+      "question": "Can one segmentation model work across many cell and nuclei image types without retraining?",
+      "method": "Predicts spatial flows that guide pixels toward object centers, enabling instance segmentation for cells and nuclei.",
+      "value": "The foundational paper of the Cellpose family and a must-read baseline for generalist biological image segmentation.",
+      "caution": "Out-of-the-box generalization is strong, but domain-specific pathology nuclei may still require validation or fine-tuning."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "cellpose20howtotrainyourownmodel",
+    "title": "Cellpose 2.0: How to Train Your Own Model",
+    "venue": "Nature Methods 2022",
+    "year": 2022,
+    "tags": [
+      "Cellpose 2.0",
+      "Human-in-the-loop",
+      "Custom Models"
+    ],
+    "excerpt": "Extends Cellpose with diverse pretrained models and a human-in-the-loop workflow for rapidly training custom segmentation models.",
+    "url": "https://www.nature.com/articles/s41592-022-01663-4",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {
+      "question": "How can users adapt a generalist segmentation model to their own annotation style and image domain?",
+      "method": "Provides a GUI-driven annotation and retraining workflow with model zoo support for custom Cellpose models.",
+      "value": "Important for practical biological image analysis where annotation style, tissue type, and image modality vary.",
+      "caution": "Custom training quality depends on representative user annotations and careful inspection of failure cases."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "cellpose3oneclickimagerestorationforimprovedcellularsegmentation",
+    "title": "Cellpose3: One-click Image Restoration for Improved Cellular Segmentation",
+    "venue": "Nature Methods 2025",
+    "year": 2025,
+    "tags": [
+      "Cellpose3",
+      "Image Restoration",
+      "Robust Segmentation"
+    ],
+    "excerpt": "Introduces restoration models for denoising, deblurring, and upsampling biological images to improve downstream Cellpose segmentation.",
+    "url": "https://www.nature.com/articles/s41592-025-02595-5",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {
+      "question": "Can image restoration be optimized directly for better segmentation rather than only prettier images?",
+      "method": "Trains restoration models that preserve perceptual similarity while producing images that are easier for Cellpose-style models to segment.",
+      "value": "Useful for noisy, blurry, low-resolution, and anisotropic microscopy or nuclei images.",
+      "caution": "Restored images should be treated as preprocessing outputs and checked against biological morphology."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "cellposesamsuperhumangeneralizationforcellularsegmentation",
+    "title": "Cellpose-SAM: Superhuman Generalization for Cellular Segmentation",
+    "venue": "bioRxiv 2025",
+    "year": 2025,
+    "tags": [
+      "Cellpose-SAM",
+      "Cellpose4",
+      "SAM Encoder"
+    ],
+    "excerpt": "The latest Cellpose generation, also referred to in the software ecosystem as Cellpose-SAM/Cellpose4, combines the Cellpose framework with a SAM-based encoder for stronger generalization.",
+    "url": "https://www.biorxiv.org/content/10.1101/2025.04.28.651001v1",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {
+      "question": "Can a SAM-based encoder improve generalist biological segmentation across object types, image degradations, and 3D settings?",
+      "method": "Uses a high-capacity SAM-based encoder within the Cellpose ecosystem for cell and nuclei segmentation.",
+      "value": "Represents the newest Cellpose direction and should be tracked as the current frontier of the Cellpose series.",
+      "caution": "As of this update, the paper is a bioRxiv preprint, so final peer-reviewed claims and benchmarks should be checked later."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "deepgenerativemodelingforsinglecelltranscriptomics",
+    "title": "Deep Generative Modeling for Single-cell Transcriptomics",
+    "venue": "Nature Methods 2018",
+    "year": 2018,
+    "tags": [
+      "scVI",
+      "Generative Model",
+      "Single-cell RNA"
+    ],
+    "excerpt": "A classic deep generative framework for probabilistic single-cell representation learning and batch-aware transcriptomic analysis.",
+    "url": "https://www.nature.com/articles/s41592-018-0229-2",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can a probabilistic neural model learn robust latent representations for noisy single-cell RNA-seq data?",
+      "method": "Uses variational inference to model gene expression uncertainty and learn a low-dimensional latent cell representation.",
+      "value": "Classic foundation for later scvi-tools models, including totalVI and MultiVI.",
+      "caution": "It is not a multi-omics integrator by itself, but it is essential background for modern generative integration."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "fastsensitiveandaccurateintegrationofsinglecelldatawithharmony",
+    "title": "Fast, Sensitive and Accurate Integration of Single-cell Data with Harmony",
+    "venue": "Nature Methods 2019",
+    "year": 2019,
+    "tags": [
+      "Harmony",
+      "Batch Correction",
+      "Classic"
+    ],
+    "excerpt": "A widely used integration method for removing batch effects and aligning single-cell datasets in a shared embedding.",
+    "url": "https://www.nature.com/articles/s41592-019-0619-0",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can diverse single-cell datasets be harmonized without erasing biological variation?",
+      "method": "Iteratively adjusts cell embeddings to reduce dataset-specific effects while preserving cluster structure.",
+      "value": "Classic baseline for integration and batch correction, even beyond strict Nature-subjournal multi-omics papers.",
+      "caution": "Batch mixing does not guarantee modality-aware or mechanistically interpretable integration."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "singlecelltranscriptomicandchromatinaccessibilityprofilingredefinecellularheterogeneityintheadulthumankidney",
+    "title": "Single-cell Transcriptomic and Chromatin Accessibility Profiling Redefine Cellular Heterogeneity in the Adult Human Kidney",
+    "venue": "Nature Biotechnology 2021",
+    "year": 2021,
+    "tags": [
+      "Multiome Atlas",
+      "RNA ATAC",
+      "Kidney"
+    ],
+    "excerpt": "A paired transcriptome and chromatin accessibility atlas that is useful as a biological reference for multimodal integration.",
+    "url": "https://www.nature.com/articles/s41467-021-22368-w",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "How can paired RNA and ATAC profiling refine tissue cell states and regulatory programs?",
+      "method": "Profiles transcriptomic and chromatin accessibility landscapes at single-cell resolution.",
+      "value": "Useful biological case study for evaluating whether integration preserves regulatory cell-state information.",
+      "caution": "This is an application atlas rather than a general integration algorithm."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "jointprobabilisticmodelingofsinglecellmultiomicdatawithtotalvi",
+    "title": "Joint Probabilistic Modeling of Single-cell Multi-omic Data with TotalVI",
+    "venue": "Nature Methods 2021",
+    "year": 2021,
+    "tags": [
+      "totalVI",
+      "RNA Protein",
+      "Generative Model"
+    ],
+    "excerpt": "A probabilistic model for joint RNA and protein analysis in CITE-seq and related multimodal datasets.",
+    "url": "https://www.nature.com/articles/s41592-020-01050-x",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can RNA and protein modalities be jointly modeled while accounting for technical noise?",
+      "method": "Uses a deep generative model to represent RNA counts and protein abundance in a shared latent space.",
+      "value": "Classic reference for RNA-protein multimodal integration and protein prediction.",
+      "caution": "Best suited to jointly measured RNA-protein data rather than fully unpaired modality alignment."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "multiomicssinglecelldataintegrationandregulatoryinferencewithglue",
+    "title": "Multi-omics Single-cell Data Integration and Regulatory Inference with GLUE",
+    "venue": "Nature Biotechnology 2022",
+    "year": 2022,
+    "tags": [
+      "GLUE",
+      "Unpaired Data",
+      "Regulatory Graph",
+      "RNA ATAC"
+    ],
+    "excerpt": "Graph-linked integration for unpaired single-cell multi-omics and regulatory inference.",
+    "url": "https://www.nature.com/articles/s41587-022-01284-4",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ],
+      [
+        "Computational Biology",
+        "Gene Regulatory Networks"
+      ]
+    ],
+    "note": {
+      "question": "Can unpaired modalities be integrated while retaining regulatory interpretability?",
+      "method": "Links omics-specific feature spaces through a prior guidance graph and joint embedding.",
+      "value": "Strong baseline for unpaired RNA and ATAC integration with regulatory interpretation.",
+      "caution": "Good alignment does not necessarily imply good temporal or causal modeling."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "multivideepgenerativemodelfortheintegrationofmultimodaldata",
+    "title": "MultiVI: Deep Generative Model for the Integration of Multimodal Data",
+    "venue": "Nature Methods 2023",
+    "year": 2023,
+    "tags": [
+      "MultiVI",
+      "VAE",
+      "Mosaic Data"
+    ],
+    "excerpt": "Probabilistic integration of multimodal single-cell data with missing modalities and mosaic measurement designs.",
+    "url": "https://www.nature.com/articles/s41592-023-01909-9",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "How should a model represent cells when some modalities are missing?",
+      "method": "Uses a deep generative model with modality-specific and joint latent representations.",
+      "value": "Important for realistic single-cell datasets where not every modality is measured everywhere.",
+      "caution": "Imputation quality should be evaluated separately from visual embedding quality."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "histopathologyimagespredictmultiomicsaberrationsandprognosesincolorectalcancerpatients",
+    "title": "Histopathology Images Predict Multi-omics Aberrations and Prognoses in Colorectal Cancer Patients",
+    "venue": "Nature Communications 2023",
+    "year": 2023,
+    "tags": [
+      "Pathology Omics",
+      "Molecular Prediction",
+      "Cancer"
+    ],
+    "excerpt": "A representative image-to-omics study linking histology with molecular aberrations and clinical outcomes.",
+    "url": "https://www.nature.com/articles/s41467-023-37179-4",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can routine histopathology images predict molecular alterations and prognosis?",
+      "method": "Trains deep learning models on pathology images and connects predictions to genomic and transcriptomic features.",
+      "value": "Useful bridge paper between multi-omics integration and computational pathology.",
+      "caution": "Prediction from morphology needs careful external validation and cancer-type-specific interpretation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "dictionarylearningforintegrativemultimodalandscalablesinglecellanalysis",
+    "title": "Dictionary Learning for Integrative, Multimodal and Scalable Single-cell Analysis",
+    "venue": "Nature Biotechnology 2024",
+    "year": 2024,
+    "tags": [
+      "Seurat v5",
+      "Bridge Integration",
+      "Reference Mapping"
+    ],
+    "excerpt": "A scalable dictionary-learning and bridge-integration strategy for mapping diverse single-cell modalities.",
+    "url": "https://www.nature.com/articles/s41587-023-01767-y",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can a multiomic reference bridge datasets measured with different technologies?",
+      "method": "Learns shared dictionaries and uses bridge datasets to transfer structure across modalities.",
+      "value": "Important practical reference for atlas-scale multimodal integration.",
+      "caution": "Performance depends on the quality and coverage of the bridge reference."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "benchmarkingalgorithmsforsinglecellmultiomicspredictionandintegration",
+    "title": "Benchmarking Algorithms for Single-cell Multi-omics Prediction and Integration",
+    "venue": "Nature Methods 2024",
+    "year": 2024,
+    "tags": [
+      "Benchmark",
+      "Prediction",
+      "Integration"
+    ],
+    "excerpt": "A systematic benchmark of prediction and integration algorithms across single-cell multi-omics datasets.",
+    "url": "https://www.nature.com/articles/s41592-024-02429-w",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Which integration and modality-prediction methods work best across tasks and datasets?",
+      "method": "Benchmarks many algorithms on multi-omics prediction and integration tasks.",
+      "value": "Useful for choosing baselines and understanding method limitations.",
+      "caution": "Benchmark rankings can change with preprocessing, metric choice and task definition."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "multitaskbenchmarkingofsinglecellmultimodalomicsintegrationmethods",
+    "title": "Multitask Benchmarking of Single-cell Multimodal Omics Integration Methods",
+    "venue": "Nature Methods 2025",
+    "year": 2025,
+    "tags": [
+      "scMultiBench",
+      "Benchmark",
+      "Multitask"
+    ],
+    "excerpt": "A recent multitask benchmark covering dimension reduction, batch correction, classification, clustering, imputation, feature selection and spatial registration.",
+    "url": "https://www.nature.com/articles/s41592-025-02856-3",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "How should researchers choose multimodal integration methods for different downstream tasks?",
+      "method": "Systematically categorizes and benchmarks multimodal omics integration methods across multiple task families.",
+      "value": "Strong current reference for fair comparison and task-specific method selection.",
+      "caution": "Use the benchmark as guidance, not a substitute for dataset-specific validation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "rnavelocityofsinglecells",
+    "title": "RNA Velocity of Single Cells",
+    "venue": "Nature 2018",
+    "year": 2018,
+    "tags": [
+      "velocyto",
+      "RNA Velocity",
+      "Splicing Kinetics"
+    ],
+    "excerpt": "The original RNA velocity framework that estimates the future transcriptional state of individual cells from the balance between unspliced and spliced mRNA.",
+    "url": "https://www.nature.com/articles/s41586-018-0414-6",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can a static single-cell RNA-seq snapshot reveal the direction and speed of future cell-state changes?",
+      "method": "Estimates gene-wise RNA velocity from unspliced and spliced transcript abundances under a steady-state kinetic model.",
+      "value": "The foundational paper that introduced RNA velocity and established unspliced-to-spliced dynamics as a source of directional information.",
+      "caution": "The original formulation relies on steady-state and shared-kinetics assumptions that can be violated in transient or heterogeneous systems."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "generalizingrnavelocitytotransientcellstatesthroughdynamicalmodeling",
+    "title": "Generalizing RNA Velocity to Transient Cell States through Dynamical Modeling",
+    "venue": "Nature Biotechnology 2020",
+    "year": 2020,
+    "tags": [
+      "scVelo",
+      "RNA Velocity",
+      "Latent Time"
+    ],
+    "excerpt": "A foundational dynamical RNA velocity model that handles transient cell states and recovers latent time.",
+    "url": "https://www.nature.com/articles/s41587-020-0591-3",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "How can RNA velocity be extended beyond steady-state assumptions?",
+      "method": "Solves full transcriptional dynamics of splicing kinetics using a likelihood-based dynamical model.",
+      "value": "Essential starting point for modern RNA velocity and latent-time modeling.",
+      "caution": "Velocity still depends on kinetic assumptions and data preprocessing choices."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "unitvelotemporallyunifiedrnavelocityreinforcessinglecelltrajectoryinference",
+    "title": "UniTVelo: Temporally Unified RNA Velocity Reinforces Single-cell Trajectory Inference",
+    "venue": "Nature Communications 2022",
+    "year": 2022,
+    "tags": [
+      "UniTVelo",
+      "RNA Velocity",
+      "Temporal Regularization"
+    ],
+    "excerpt": "A temporally unified RNA velocity framework that improves trajectory inference with flexible transcription activities.",
+    "url": "https://www.nature.com/articles/s41467-022-34188-7",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can temporal regularization make RNA velocity more robust?",
+      "method": "Models spliced and unspliced RNA dynamics with flexible transcription activities and updated cell time.",
+      "value": "Good comparison point for methods that stabilize velocity directions.",
+      "caution": "Direction inference can still be sensitive to trajectory structure and preprocessing."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "variationalmixturesofodesforinferringcellulargeneexpressiondynamics",
+    "title": "Variational Mixtures of ODEs for Inferring Cellular Gene Expression Dynamics",
+    "venue": "ICML 2022",
+    "year": 2022,
+    "tags": [
+      "VeloVAE",
+      "ODE",
+      "Latent Time"
+    ],
+    "excerpt": "A variational mixture of ODEs for jointly inferring cell time and gene expression dynamics from single-cell data.",
+    "url": "https://proceedings.mlr.press/v162/gu22a.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can latent time and future gene expression be inferred when observation times are unknown?",
+      "method": "Uses a deep generative model constrained by ODE-based gene expression dynamics.",
+      "value": "Classic non-Nature method worth keeping because it is closely related to MultiVeloVAE and dynamic state prediction.",
+      "caution": "ODE assumptions and branching design should be compared with more recent multiomic models."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "cellrankfordirectedsinglecellfatemapping",
+    "title": "CellRank for Directed Single-cell Fate Mapping",
+    "venue": "Nature Methods 2022",
+    "year": 2022,
+    "tags": [
+      "CellRank",
+      "Fate Mapping",
+      "Markov Model"
+    ],
+    "excerpt": "A directed single-cell fate-mapping framework that combines RNA velocity-informed transition kernels with Markov state modeling to identify terminal states and compute fate probabilities.",
+    "url": "https://www.nature.com/articles/s41592-021-01346-6",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "How can transition directions be converted into terminal states and probabilistic cell-fate decisions?",
+      "method": "Builds transition kernels on a cell-cell graph and uses Markov modeling to estimate terminal states and fate probabilities.",
+      "value": "A core paper for moving from RNA velocity vectors to interpretable fate mapping.",
+      "caution": "Terminal-state identification, root-state choice, and kernel design require biological checking.",
+      "noteFile": "notes/CellRank.pdf",
+      "completed": true,
+      "completedDate": "2026-06-03",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "pyrovelocityprobabilisticrnavelocityinferencefromsinglecelldata",
+    "title": "Pyro-Velocity: Probabilistic RNA Velocity Inference from Single-cell Data",
+    "venue": "arXiv 2022",
+    "year": 2022,
+    "tags": [
+      "Pyro-Velocity",
+      "Bayesian",
+      "Uncertainty"
+    ],
+    "excerpt": "A Bayesian generative RNA velocity model for uncertainty-aware future-state estimation.",
+    "url": "https://doi.org/10.1101/2022.09.12.507691",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can RNA velocity quantify uncertainty in cell future states?",
+      "method": "Uses probabilistic generative modeling to estimate RNA velocity and future-state uncertainty.",
+      "value": "Useful for reading velocity predictions as distributions rather than deterministic arrows.",
+      "caution": "Preprint status and benchmark coverage should be checked before treating it as a standard baseline."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "multiomicsinglecellvelocitymodelsepigenometranscriptomeinteractionsandimprovescellfateprediction",
+    "title": "Multi-omic Single-cell Velocity Models Epigenome-transcriptome Interactions and Improves Cell Fate Prediction",
+    "venue": "Nature Biotechnology 2023",
+    "year": 2023,
+    "tags": [
+      "MultiVelo",
+      "Chromatin Velocity",
+      "Epigenome Transcriptome"
+    ],
+    "excerpt": "A mechanistic model extending RNA velocity to chromatin accessibility and transcriptome dynamics.",
+    "url": "https://www.nature.com/articles/s41587-022-01476-y",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can chromatin accessibility improve cell fate prediction beyond RNA-only velocity?",
+      "method": "Couples chromatin and RNA kinetics on a shared temporal model.",
+      "value": "Key multimodal velocity paper for ATAC-to-RNA temporal relationships.",
+      "caution": "Requires assumptions about regulatory ordering and paired multiome data quality."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "graphveloallowsaccurateinferenceofmultimodalvelocitiesandmolecularmechanismsforsinglecells",
+    "title": "GraphVelo Allows Accurate Inference of Multimodal Velocities and Molecular Mechanisms for Single Cells",
+    "venue": "Nature Communications 2024",
+    "year": 2024,
+    "tags": [
+      "GraphVelo",
+      "Multimodal Velocity",
+      "Mechanism"
+    ],
+    "excerpt": "A graph-based approach for multimodal velocity and molecular mechanism inference.",
+    "url": "https://www.nature.com/articles/s41467-025-62784-w",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can graph structure improve velocity estimation and molecular mechanism discovery?",
+      "method": "Uses graph-theoretical representations of velocity and dynamical systems constraints.",
+      "value": "Useful for comparing dynamic graph models with latent-time approaches.",
+      "caution": "Graph construction can strongly affect inferred direction and downstream interpretation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "deepvelodeeplearningextendsrnavelocitytomultilineagesystemswithcellspecifickinetics",
+    "title": "DeepVelo: Deep Learning Extends RNA Velocity to Multi-lineage Systems with Cell-specific Kinetics",
+    "venue": "Genome Biology 2024",
+    "year": 2024,
+    "tags": [
+      "DeepVelo",
+      "Graph Neural Network",
+      "Cell-specific Kinetics"
+    ],
+    "excerpt": "A graph neural network approach for RNA velocity in multi-lineage systems with time-dependent kinetics.",
+    "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-03148-9",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can velocity be modeled with cell-specific rather than global kinetic rates?",
+      "method": "Uses graph convolution networks to infer time-varying kinetic rates and dynamic driver genes.",
+      "value": "Useful for complex multi-lineage systems where fixed kinetics are unrealistic.",
+      "caution": "Deep learning flexibility can improve fit but may complicate mechanistic interpretation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "deepgenerativemodelingoftranscriptionaldynamicsforrnavelocityanalysisinsinglecells",
+    "title": "Deep Generative Modeling of Transcriptional Dynamics for RNA Velocity Analysis in Single Cells",
+    "venue": "Nature Methods 2024",
+    "year": 2024,
+    "tags": [
+      "veloVI",
+      "Deep Generative Model",
+      "RNA Velocity"
+    ],
+    "excerpt": "A variational inference framework for RNA velocity that shares information across cells and genes while learning kinetic parameters and latent time.",
+    "url": "https://www.nature.com/articles/s41592-023-01994-w",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can variational inference make RNA velocity more scalable and uncertainty-aware?",
+      "method": "Reformulates RNA velocity inference as a deep generative model in the scvi-tools ecosystem.",
+      "value": "Important modern baseline for probabilistic RNA velocity.",
+      "caution": "Interpretation should consider model assumptions and uncertainty estimates."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "arelayvelocitymodelinferscelldependentrnavelocity",
+    "title": "A Relay Velocity Model Infers Cell-dependent RNA Velocity",
+    "venue": "Nature Biotechnology 2024",
+    "year": 2024,
+    "tags": [
+      "cellDancer",
+      "Relay Velocity",
+      "Cell-dependent Kinetics"
+    ],
+    "excerpt": "A cell-dependent RNA velocity model designed for multi-stage and multi-lineage transitions.",
+    "url": "https://www.nature.com/articles/s41587-023-01728-5",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can cell-dependent kinetic rates improve velocity in heterogeneous transitions?",
+      "method": "Learns relay-style velocity dynamics with cell-dependent parameters.",
+      "value": "Strong reference for moving beyond global kinetic assumptions.",
+      "caution": "Model flexibility should be balanced against overfitting and interpretability."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "multivariatestochasticmodelingfortranscriptionaldynamicswithcellspecificlatenttimeusingsdevelo",
+    "title": "Multivariate Stochastic Modeling for Transcriptional Dynamics with Cell-specific Latent Time Using SDEvelo",
+    "venue": "Nature Communications 2024",
+    "year": 2024,
+    "tags": [
+      "SDEvelo",
+      "Stochastic Differential Equation",
+      "Latent Time"
+    ],
+    "excerpt": "A generative RNA velocity framework that models multigene transcriptional dynamics with stochastic differential equations and cell-specific latent time.",
+    "url": "https://www.nature.com/articles/s41467-024-55146-5",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can stochastic multivariate dynamics better represent transcriptional variation than independent deterministic ODEs?",
+      "method": "Models unspliced and spliced RNA jointly with multivariate stochastic differential equations while inferring cell-specific latent time.",
+      "value": "Important for comparing deterministic ODE velocity models with explicitly stochastic dynamical formulations.",
+      "caution": "The inferred stochastic dynamics remain dependent on latent-time estimation and model specification."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "cellrank2unifiedfatemappinginmultiviewsinglecelldata",
+    "title": "CellRank 2: Unified Fate Mapping in Multiview Single-cell Data",
+    "venue": "Nature Methods 2024",
+    "year": 2024,
+    "tags": [
+      "CellRank 2",
+      "Fate Mapping",
+      "Multiview"
+    ],
+    "excerpt": "A unified and scalable fate-mapping framework that integrates multiple directional views such as pseudotime, RNA velocity, experimental time and metabolic labeling.",
+    "url": "https://www.nature.com/articles/s41592-024-02303-9",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "How can fate mapping combine multiple directional signals instead of relying on RNA velocity alone?",
+      "method": "Combines multiple kernels in a unified Markov-state modeling framework to infer terminal states and fate probabilities.",
+      "value": "Important for understanding modern multiview cell-state dynamics and fate prediction.",
+      "caution": "The chosen view or kernel can strongly shape inferred fate probabilities and should be validated biologically.",
+      "noteFile": "notes/CellRank2.pdf",
+      "completed": true,
+      "completedDate": "2026-06-03",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "tivelornavelocityestimationleveragingclusterleveltrajectoryinference",
+    "title": "TIVelo: RNA Velocity Estimation Leveraging Cluster-level Trajectory Inference",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "TIVelo",
+      "Trajectory Inference",
+      "RNA Velocity"
+    ],
+    "excerpt": "A velocity method that first determines direction at the cell-cluster level and then estimates cell-level velocity.",
+    "url": "https://www.nature.com/articles/s41467-025-61628-x",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can cluster-level trajectory information stabilize RNA velocity direction?",
+      "method": "Determines velocity direction at cluster level before estimating individual-cell velocities.",
+      "value": "Useful for comparing local kinetic models with trajectory-guided velocity.",
+      "caution": "Cluster granularity and trajectory inference quality can influence final velocity."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "multiomicrelayvelocitymodelinguncoversdynamicchromatintranscriptionregulationacrosscellstates",
+    "title": "Multi-omic Relay Velocity Modeling Uncovers Dynamic Chromatin-transcription Regulation across Cell States",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "MoFlow",
+      "Relay Velocity",
+      "Multi-omics"
+    ],
+    "excerpt": "A multi-omic relay velocity framework that integrates chromatin accessibility and RNA to infer locally adaptive, cell-specific regulatory kinetics.",
+    "url": "https://www.nature.com/articles/s41467-025-67259-6",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can chromatin and RNA be modeled with cell-specific relay kinetics without assigning a global latent time?",
+      "method": "Uses a deep neural network to infer cell-specific chromatin, transcription, splicing and degradation rates and aligns cells to likely future neighbors.",
+      "value": "Especially relevant for asynchronous chromatin-to-transcription regulation and local regulatory lag modeling.",
+      "caution": "Relay-neighbor selection and inferred kinetic parameters require careful biological validation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "storieslearningcellfatelandscapesfromspatialtranscriptomicsusingoptimaltransport",
+    "title": "STORIES: Learning Cell Fate Landscapes from Spatial Transcriptomics Using Optimal Transport",
+    "venue": "Nature Methods 2025",
+    "year": 2025,
+    "tags": [
+      "STORIES",
+      "Optimal Transport",
+      "Spatial Dynamics"
+    ],
+    "excerpt": "An optimal-transport method for learning spatially informed differentiation potentials and fate landscapes.",
+    "url": "https://www.nature.com/articles/s41592-025-02855-4",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can spatial transcriptomics time series reveal cell fate landscapes?",
+      "method": "Extends optimal transport to learn a spatially informed potential over differentiation.",
+      "value": "Important for connecting trajectory inference with spatial tissue context.",
+      "caution": "Requires careful interpretation of spatial transport and time-point design."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "inferringdifferentialdynamicsfrommultilineagemultiomicandmultisamplesinglecelldatawithmultivelovae",
+    "title": "Inferring Differential Dynamics from Multi-lineage, Multi-omic, and Multi-sample Single-cell Data with MultiVeloVAE",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "MultiVeloVAE",
+      "Velocity",
+      "Multiomics"
+    ],
+    "excerpt": "A probabilistic framework for multi-sample and multiomic velocity inference across lineages and partially overlapping modalities.",
+    "url": "https://www.nature.com/articles/s41467-025-66287-6",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can velocity models compare dynamic parameters across lineages, samples and modalities?",
+      "method": "Uses variational Bayesian inference to place chromatin and RNA dynamics on a shared time scale.",
+      "value": "Highly relevant for ATLAS-style lag and temporal modeling.",
+      "caution": "Velocity depends on kinetic assumptions and needs careful lineage and root interpretation."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "learningcelldynamicswithneuraldifferentialequations",
+    "title": "Learning Cell Dynamics with Neural Differential Equations",
+    "venue": "Nature Machine Intelligence 2025",
+    "year": 2025,
+    "tags": [
+      "scDiffEq",
+      "Neural SDE",
+      "Cell Dynamics"
+    ],
+    "excerpt": "A neural differential equation framework for modeling deterministic and stochastic components of cell-state dynamics.",
+    "url": "https://www.nature.com/articles/s42256-025-01150-3",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can neural differential equations model stochastic cell-state dynamics from snapshot measurements?",
+      "method": "Uses neural stochastic differential equations to learn drift-diffusion dynamics in single-cell state space.",
+      "value": "Important bridge between RNA velocity, optimal transport and generative dynamical systems.",
+      "caution": "Model outputs require validation against lineage, time-course or perturbation evidence."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "integratingdynamicalsystemsmodelingwithspatiotemporalscrnaseqdataanalysis",
+    "title": "Integrating Dynamical Systems Modeling with Spatiotemporal scRNA-Seq Data Analysis",
+    "venue": "Entropy 2025",
+    "year": 2025,
+    "tags": [
+      "Dynamical Systems",
+      "Spatiotemporal scRNA-seq",
+      "Review"
+    ],
+    "excerpt": "A review of dynamical-systems approaches for snapshot, temporal and spatial single-cell data, covering Markov models, ODEs, SDEs, PDEs, optimal transport and Schrödinger bridges.",
+    "url": "https://doi.org/10.3390/e27050453",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "How can dynamical-systems frameworks be organized across static, temporal and spatial single-cell measurements?",
+      "method": "Reviews discrete and continuous dynamical models together with modern generative approaches for reconstructing cellular trajectories.",
+      "value": "A useful overview for positioning RNA velocity within the broader landscape of spatiotemporal dynamical modeling.",
+      "caution": "This is a review and conceptual synthesis rather than a new velocity inference method."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "tmoasymmetriccrossmodalattentionforlearningcellstatedependentregulatorylagsfromsinglecellmultiomicdata",
+    "title": "TMO: Asymmetric Cross-Modal Attention for Learning Cell-State-Dependent Regulatory Lags from Single-Cell Multiomic Data",
+    "venue": "bioRxiv 2026",
+    "year": 2026,
+    "tags": [
+      "TMO",
+      "Regulatory Lag",
+      "Cross-modal Attention"
+    ],
+    "excerpt": "A lag-aware multi-omic framework that uses asymmetric cross-modal attention to learn cell-state-dependent timing relationships between chromatin accessibility and transcription.",
+    "url": "https://doi.org/10.64898/2026.06.08.730880",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can regulatory lag between ATAC and RNA be learned as a cell-state-dependent quantity rather than a single global delay?",
+      "method": "Uses asymmetric cross-modal attention with a lag prior derived from cross-correlation to learn signed regulatory delays between modalities.",
+      "value": "Directly relevant to asynchronous cross-omics regulation and adaptive lag modeling.",
+      "caution": "This is a recent bioRxiv preprint and its claims should be reassessed as peer review and independent benchmarks appear."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "stvcrspatiotemporaldynamicsofsinglecells",
+    "title": "stVCR: Spatiotemporal Dynamics of Single Cells",
+    "venue": "Nature Methods 2026",
+    "year": 2026,
+    "tags": [
+      "stVCR",
+      "Spatiotemporal Dynamics",
+      "Spatial Transcriptomics"
+    ],
+    "excerpt": "A framework for reconstructing differentiation, proliferation, migration and spatial coordinates from time-series spatial transcriptomics.",
+    "url": "https://www.nature.com/articles/s41592-026-03010-3",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ],
+    "note": {
+      "question": "Can time-series spatial transcriptomics reconstruct continuous spatiotemporal cellular dynamics?",
+      "method": "Models differentiation, proliferation and migration jointly from spatial transcriptomic snapshots.",
+      "value": "Very useful for extending dynamic inference from cell-state space to physical tissue space.",
+      "caution": "Spatial sampling design and tissue registration assumptions should be checked carefully."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "regvelogeneregulatoryinformeddynamicsofsinglecells",
+    "title": "RegVelo: Gene-regulatory-informed Dynamics of Single Cells",
+    "venue": "Cell 2026",
+    "year": 2026,
+    "tags": [
+      "RegVelo",
+      "RNA Velocity",
+      "Gene Regulation"
+    ],
+    "excerpt": "A gene-regulatory-informed generative framework that jointly models splicing kinetics, GRN structure, cell-state dynamics, fate prediction, and in silico regulatory perturbation.",
+    "url": "https://doi.org/10.1016/j.cell.2026.04.022",
+    "collections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ],
+      [
+        "Computational Biology",
+        "Gene Regulatory Networks"
+      ]
+    ],
+    "note": {
+      "question": "Can gene regulatory information improve the inference of single-cell dynamics and cell fate decisions?",
+      "method": "Couples RNA velocity-style splicing dynamics with a GRN-informed neural network to model transcription as a regulated and time-dependent process.",
+      "value": "Important for connecting RNA velocity, regulatory networks, CellRank-based fate mapping, and perturbation-guided discovery of lineage regulators.",
+      "caution": "The inferred dynamics depend on the quality of GRN priors, kinetic assumptions, and biological validation of predicted perturbation effects.",
+      "noteFile": "notes/RegVelo.pdf",
+      "completed": true,
+      "completedDate": "2026-06-03",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed"
+  },
+  {
+    "id": "scgpttowardbuildingafoundationmodelforsinglecellmultiomicsusinggenerativeai",
+    "title": "scGPT: Toward Building a Foundation Model for Single-cell Multiomics Using Generative AI",
+    "venue": "Nature Methods 2024",
+    "year": 2024,
+    "tags": [
+      "scGPT",
+      "Generative AI",
+      "Single Cell"
+    ],
+    "excerpt": "A generative foundation model pretrained on large single-cell profiles for transfer across annotation, perturbation and multiomic tasks.",
+    "url": "https://www.nature.com/articles/s41592-024-02201-0",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ]
+    ],
+    "note": {
+      "question": "Can a language-model style framework learn reusable cell and gene representations from large-scale single-cell profiles?",
+      "method": "Treats gene expression as a tokenized sequence and pretrains a transformer using generative objectives.",
+      "value": "Useful as a reference point for single-cell foundation modeling and transfer learning.",
+      "caution": "Need to check how much gain comes from pretraining scale versus task-specific fine tuning."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "transferlearningenablespredictionsinnetworkbiology",
+    "title": "Transfer Learning Enables Predictions in Network Biology",
+    "venue": "Nature 2023",
+    "year": 2023,
+    "tags": [
+      "Geneformer",
+      "Network Biology",
+      "Transfer",
+      "Regulators",
+      "Regulatory Network",
+      "Target"
+    ],
+    "excerpt": "A context-aware transformer pretrained on single-cell transcriptomes to predict gene network behavior under limited data settings.",
+    "url": "https://www.nature.com/articles/s41586-023-06139-9",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Gene Regulatory Networks"
+      ],
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ],
+    "note": {
+      "question": "Can a model pretrained on transcriptomes predict network regulators and disease-relevant gene programs?",
+      "method": "Uses attention-based transfer learning over ranked gene expression information.",
+      "value": "Important for connecting foundation models with regulatory biology rather than simple cell labeling.",
+      "caution": "Network interpretation should be checked against perturbation and external biological evidence."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "nicheformerafoundationmodelforsinglecellandspatialomics",
+    "title": "Nicheformer: A Foundation Model for Single-cell and Spatial Omics",
+    "venue": "Nature Methods 2025",
+    "year": 2025,
+    "tags": [
+      "Nicheformer",
+      "Spatial Context",
+      "Foundation Model"
+    ],
+    "excerpt": "A foundation model trained on dissociated and spatially resolved cells to represent tissue niches and local cellular microenvironments.",
+    "url": "https://www.nature.com/articles/s41592-025-02814-z",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ]
+    ],
+    "note": {
+      "question": "How can cell foundation models encode spatial context instead of treating cells as isolated observations?",
+      "method": "Pretrains a transformer on large single-cell and targeted spatial transcriptomics collections.",
+      "value": "Especially relevant for bridging single-cell atlases with spatial tissue organization.",
+      "caution": "The most important evaluation is transfer across platforms, organs and tissue architectures."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "scprintpretrainingon50millioncellsallowsrobustcellrepresentationlearning",
+    "title": "scPRINT: Pretraining on 50 Million Cells Allows Robust Cell Representation Learning",
+    "venue": "Nature Communications 2025",
+    "year": 2025,
+    "tags": [
+      "scPRINT",
+      "Cell Model",
+      "Atlas",
+      "Representation",
+      "Pretraining"
+    ],
+    "excerpt": "A large-scale cell model for robust cell representation learning and downstream biological prediction.",
+    "url": "https://www.nature.com/articles/s41467-025-58699-1",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {
+      "question": "Does scaling the number of cells improve robustness and biological transfer?",
+      "method": "Pretrains over a very large cell collection and evaluates representation quality across tasks.",
+      "value": "Useful for understanding scaling behavior in single-cell representation learning.",
+      "caution": "Robustness should be separated from dataset overlap and annotation consistency."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "singlecellagentsystemsforautomatedomicsanalysis",
+    "title": "Single-cell Agent Systems for Automated Omics Analysis",
+    "venue": "Topic Note",
+    "year": null,
+    "tags": [
+      "Agent",
+      "Single Cell",
+      "Workflow"
+    ],
+    "excerpt": "A placeholder synthesis note for agentic single-cell analysis: planning, coding, running tools and summarizing biological results.",
+    "url": "#topic-summary",
+    "collections": [
+      [
+        "Computational Biology",
+        "Single-cell Agents"
+      ]
+    ],
+    "note": {
+      "question": "How can LLM agents assist single-cell analysis without replacing careful biological validation?",
+      "method": "Organize agent workflows around tool calling, provenance tracking, code review and human confirmation.",
+      "value": "Good folder for collecting emerging agent papers and your own workflow notes.",
+      "caution": "Agent outputs need strict checking because hallucinated biological interpretation is risky."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "deeplearningbasedgeneperturbationeffectpredictionusingsinglecelldata",
+    "title": "Deep Learning-based Gene Perturbation Effect Prediction Using Single-cell Data",
+    "venue": "Nature Methods 2025",
+    "year": 2025,
+    "tags": [
+      "Perturbation",
+      "Counterfactual",
+      "Prediction",
+      "Single Cell"
+    ],
+    "excerpt": "A practical reference for reading perturbation response as counterfactual cellular prediction.",
+    "url": "https://www.nature.com/articles/s41592-025-02772-6",
+    "collections": [
+      [
+        "Computational Biology",
+        "Causal Inference"
+      ],
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ],
+    "note": {
+      "question": "Can models predict the molecular consequence of unseen interventions?",
+      "method": "Learns perturbation identity and cellular context to predict response profiles.",
+      "value": "Useful for causal-style evaluation through held-out perturbations.",
+      "caution": "Split design is critical; otherwise the task can become interpolation rather than causal generalization."
+    },
+    "status": "To read"
+  },
+  {
+    "id": "3dcellatlasesandspatiallyresolvedtissuearchitecture",
+    "title": "3D Cell Atlases and Spatially Resolved Tissue Architecture",
+    "venue": "Topic Note",
+    "year": null,
+    "tags": [
+      "3D Atlas",
+      "Spatial Biology",
+      "Tissue"
+    ],
+    "excerpt": "A synthesis folder for whole-organ and tissue-scale 3D cellular maps.",
+    "url": "#topic-summary",
+    "collections": [
+      [
+        "Computational Biology",
+        "3D Cell Atlases"
+      ]
+    ],
+    "note": {
+      "question": "How can single-cell and spatial omics move from 2D sections to 3D tissue organization?",
+      "method": "Collect atlas papers involving registration, reconstruction, spatial coordinate mapping and cell-type annotation.",
+      "value": "Useful for connecting spatial omics with tissue architecture and developmental biology.",
+      "caution": "3D atlas quality depends heavily on registration, sampling density and annotation consistency."
+    },
+    "status": "To read"
+  }
+]
