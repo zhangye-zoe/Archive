@@ -1,6 +1,6 @@
 # Archive · Ye Zhang
 
-第一版：Astro 静态网站，日间天蓝、夜间藏蓝，10 个内容模块、Zotero 式文献浏览、主题/年份/状态筛选和详情面板。
+第一版：Astro 静态网站，日间天蓝、夜间藏蓝，6 个主栏目、Zotero 式文献浏览、主题/年份/状态筛选和详情面板。
 
 ## 本地运行
 
@@ -23,7 +23,7 @@ npm run dev
 
 ## 添加内容
 
-`public/data/entries.json` 是文章数据数组。每条记录包含 module、category、title、date、summary、body；module 为 literature/cancer/knowledge/lexicon/research/insights/toolkit/gallery/life/collections 之一（论文记录请直接写 papers.json）。目前正文以纯文本显示，Markdown/MDX 独立文章页是下一阶段。见 templates/。
+`public/data/entries.json` 是文章数据数组。每条记录包含 module、category、title、date、summary、body；module 为 literature/cancer/knowledge/lexicon/research/insights/toolkit/gallery/life/collections 之一（论文记录请直接写 papers.json）。正文支持纯文本、可选 tags（字符串数组）、refs（label/url 对象数组）、organ（词汇所属器官）。research 与 collections 并入 knowledge，gallery 并入 insights；Life 移出导航，历史内容保留。乳腺专题维护于 src/scripts/breast-atlas.js；切片使用来源链接及本地普通图像预览（非 SVS/DICOM 查看器）。见 templates/。
 
 ## 部署
 
@@ -31,4 +31,4 @@ npm run dev
 
 ## 当前范围
 
-已实现静态浏览、检索、分类、详情和主题偏好本地保存；未实现在线编辑、Zotero 文件导入、跨设备同步、全站全文索引、闪卡、知识图谱。实际完整文献数据需本地迁移，初始数据为空。不自动发布、不修改旧 GitHub 仓库。
+已实现静态浏览、检索、分类、详情和主题偏好本地保存；未实现在线编辑、Zotero 文件导入、跨设备同步、全站全文索引、闪卡、知识图谱。已保留现有迁移文献和知识数据。不修改旧 Literature 或个人主页仓库。
