@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Breast pathology · Evidence-first diagnostic workflow",
+    "date": "2026-12-09",
+    "summary": "乳腺病理诊断：从低倍结构到形态学证据整合。",
+    "body": "1. Low power (5×): survey representative viable tissue and identify ducts, lobules, stroma and the dominant growth pattern.\n低倍：观察导管、小叶、间质与主要生长结构。\n\n2. Intermediate power (10×–20×): assess the epithelial–stromal interface, invasive arrangement and subtype-specific morphology.\n中倍：检查上皮与间质交界，观察侵犯及亚型特征。\n\n3. Higher power (20×–40×): assess nuclear atypia, mitotic activity and other relevant cellular features.\n高倍：观察核异型性、有丝分裂及其他细胞特征。\n\n4. Integrate evidence for a provisional diagnosis; separately assess applicable grade and associated findings. If the relevant interface or tissue is missing, mark the observation not assessable rather than absent.\n综合证据后给出初步形态学诊断，另行评估适用的分级与伴随病变。缺少相关组织时，不应将无法评估解释为阴性。\n\nReference: CAP breast invasive carcinoma and DCIS protocols; WHO Classification of Tumours, Breast Tumours, 5th edition. HistoTrace diagnostic graphs are research representations, not exhaustive clinical decision rules."
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Invasive breast carcinoma NST and lobular carcinoma",
+    "date": "2026-12-09",
+    "summary": "非特殊型浸润性乳腺癌与浸润性小叶癌的形态鉴别。",
+    "body": "Invasive breast carcinoma of no special type (NST) — 非特殊型浸润性乳腺癌：irregular glands, tubules or solid nests infiltrating stroma, often with desmoplastic response. These findings support invasion but are not individually specific.\n\nInvasive lobular carcinoma (ILC) — 浸润性小叶癌：discohesive cells, single-file or targetoid infiltration. Some variants lack a classic single-file arrangement. E-cadherin and other ancillary findings may help resolve difficult cases.\n\nHistoTrace: glandular/nested architecture → assess stromal invasion; discohesive architecture → investigate single-file infiltration and invasion. Morphological features are evidence, not a guaranteed subtype label."
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Ductal carcinoma in situ (DCIS)",
+    "date": "2026-12-09",
+    "summary": "导管原位癌：导管内增殖、结构模式、坏死与浸润鉴别。",
+    "body": "DCIS is a neoplastic epithelial proliferation confined to the duct–lobular system, without established stromal invasion. Patterns include solid (实性), cribriform (筛状), papillary (乳头状) and micropapillary (微乳头状). Comedo-type necrosis (粉刺样坏死) may occur.\n\nAssess the duct–stroma interface to distinguish in situ disease from invasion. A single slide with no visible invasion does not exclude invasion elsewhere. Myoepithelial immunostains may be needed in equivocal cases.\n\nHistoTrace: duct-confined proliferation → intraductal pattern → assess stromal invasion; if an in situ component is identified, assess intraductal necrosis."
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Special morphological patterns in breast carcinoma",
+    "date": "2026-12-09",
+    "summary": "黏液性、化生性和髓样形态的观察线索。",
+    "body": "Mucinous carcinoma — 黏液癌：clusters of neoplastic epithelial cells within abundant extracellular mucin. Assess extent and other components before assigning a subtype.\n\nMetaplastic carcinoma — 化生性癌：may contain spindle-cell or squamous differentiation; morphology is heterogeneous and ancillary studies may be needed to establish epithelial lineage.\n\nCarcinoma with medullary pattern — 伴髓样形态的癌：syncytial sheets, prominent lymphocytic infiltrate and high-grade nuclei. Historical reports may use medullary carcinoma; current classification treats this as a morphological pattern rather than assuming a separate special type.\n\nHistoTrace branches use these features as provisional morphological clues; report diagnosis alone does not establish their presence on a particular WSI."
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Nottingham histological grading",
+    "date": "2026-12-09",
+    "summary": "Nottingham 组织学分级：腺管形成、核多形性与有丝分裂。",
+    "body": "For applicable invasive breast carcinomas, three components are scored 1–3: tubule formation (腺管形成), nuclear pleomorphism (核多形性), and mitotic count (有丝分裂计数).\n\nTubules: >75% = 1; 10–75% = 2; <10% = 3. Nuclear score reflects variation in nuclear size and appearance. Mitotic thresholds depend on calibrated field area and representative sampling; magnification alone is insufficient.\n\nTotal 3–5: grade 1; 6–7: grade 2; 8–9: grade 3. Do not calculate a grade when required scores are missing. Grade is not the same as stage or molecular subtype.\n\nReference: CAP invasive breast carcinoma protocol (Nottingham Histologic Score)."
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Invasion, associated components and evidence limitations",
+    "date": "2026-12-09",
+    "summary": "间质侵犯、原位癌成分、脉管侵犯及切片证据的边界。",
+    "body": "Stromal invasion (间质侵犯): malignant epithelial cells extend into surrounding stroma; assess architecture and the epithelial–stromal interface. Desmoplasia is supportive but not required.\n\nLymphovascular invasion (脉管侵犯): tumor cells in endothelial-lined lymphatic or vascular spaces. Retraction artifacts can mimic LVI; uncertain findings may require ancillary assessment.\n\nDCIS may coexist with invasive carcinoma. Tumor size, margins, lymph node status and biomarkers such as ER, PR and HER2 may require other specimens, measurements or ancillary tests. Do not infer them from H&E alone.\n\nA case-level report is candidate supervision until the relevant WSI/ROI correspondence is established. Missing report information is not a negative observation."
+  },
+  {
+    "module": "lexicon",
+    "category": "Histopathology",
+    "title": "Breast pathology · Tissue architecture & growth patterns | 组织结构与生长模式",
+    "date": "2026-12-09",
+    "summary": "12 English–Chinese terms · 乳腺病理专业词汇",
+    "body": "Tissue architecture — 组织结构\nTumor nest — 肿瘤细胞巢\nGlandular structure — 腺体结构\nTubule formation — 腺管形成\nDesmoplastic stroma — 促纤维化反应性间质\nDiscohesive cells — 黏附性差的细胞\nSingle-file infiltration — 单列细胞浸润\nSyncytial sheets — 合胞体样片状结构\nPushing border — 推压性边界\nExtracellular mucin pool — 细胞外黏液池\nSpindle-cell morphology — 梭形细胞形态\nSquamoid morphology — 鳞状细胞样形态"
+  },
+  {
+    "module": "lexicon",
+    "category": "Histopathology",
+    "title": "Breast pathology · In situ & invasive lesions | 原位与浸润性病变",
+    "date": "2026-12-09",
+    "summary": "10 English–Chinese terms · 乳腺病理专业词汇",
+    "body": "Ductal carcinoma in situ (DCIS) — 导管原位癌\nIntraductal proliferation — 导管内增殖\nCribriform pattern — 筛状结构\nSolid pattern — 实性结构\nPapillary pattern — 乳头状结构\nMicropapillary pattern — 微乳头状结构\nComedo necrosis — 粉刺样坏死\nMyoepithelial cell — 肌上皮细胞\nBasement membrane — 基底膜\nStromal invasion — 间质侵犯"
+  },
+  {
+    "module": "lexicon",
+    "category": "Histopathology",
+    "title": "Breast pathology · Cytology & histological grading | 细胞形态与组织学分级",
+    "date": "2026-12-09",
+    "summary": "9 English–Chinese terms · 乳腺病理专业词汇",
+    "body": "Nuclear atypia — 核异型性\nNuclear pleomorphism — 核多形性\nMitotic figure — 有丝分裂象\nMitotic activity — 有丝分裂活性\nMitotic count — 有丝分裂计数\nNottingham grade — Nottingham组织学分级\nHistological grade — 组织学分级\nDifferentiation — 分化程度\nCalibrated field area — 校准视野面积"
+  },
+  {
+    "module": "lexicon",
+    "category": "Histopathology",
+    "title": "Breast pathology · Breast carcinoma subtypes | 乳腺癌组织学类型",
+    "date": "2026-12-09",
+    "summary": "7 English–Chinese terms · 乳腺病理专业词汇",
+    "body": "Invasive breast carcinoma NST — 非特殊型浸润性乳腺癌\nInvasive lobular carcinoma — 浸润性小叶癌\nMucinous carcinoma — 黏液癌\nMetaplastic carcinoma — 化生性癌\nCarcinoma with medullary pattern — 伴髓样形态的癌\nLymphocytic infiltration — 淋巴细胞浸润\nHistological subtype — 组织学亚型"
+  },
+  {
+    "module": "lexicon",
+    "category": "Histopathology",
+    "title": "Breast pathology · Invasion & pathological assessment | 侵犯及病理评估",
+    "date": "2026-12-09",
+    "summary": "10 English–Chinese terms · 乳腺病理专业词汇",
+    "body": "Lymphovascular invasion (LVI) — 脉管侵犯（淋巴管及血管侵犯）\nRetraction artifact — 收缩伪影\nEndothelial-lined space — 内皮细胞衬覆的腔隙\nSurgical margin — 手术切缘\nUninvolved margin — 阴性切缘\nLymph node metastasis — 淋巴结转移\nPathological stage — 病理分期\nAncillary testing — 辅助检测\nIndeterminate — 不确定\nNot assessable — 无法评估"
+  }
+]
