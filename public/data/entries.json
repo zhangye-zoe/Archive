@@ -53,7 +53,8 @@
     "title": "Breast pathology · Tissue architecture & growth patterns | 组织结构与生长模式",
     "date": "2026-12-09",
     "summary": "12 English–Chinese terms · 乳腺病理专业词汇",
-    "body": "Tissue architecture — 组织结构\nTumor nest — 肿瘤细胞巢\nGlandular structure — 腺体结构\nTubule formation — 腺管形成\nDesmoplastic stroma — 促纤维化反应性间质\nDiscohesive cells — 黏附性差的细胞\nSingle-file infiltration — 单列细胞浸润\nSyncytial sheets — 合胞体样片状结构\nPushing border — 推压性边界\nExtracellular mucin pool — 细胞外黏液池\nSpindle-cell morphology — 梭形细胞形态\nSquamoid morphology — 鳞状细胞样形态"
+    "body": "Tissue architecture — 组织结构\nTumor nest — 肿瘤细胞巢\nGlandular structure — 腺体结构\nTubule formation — 腺管形成\nDesmoplastic stroma — 促纤维化反应性间质\nDiscohesive cells — 黏附性差的细胞\nSingle-file infiltration — 单列细胞浸润\nSyncytial sheets — 合胞体样片状结构\nPushing border — 推压性边界\nExtracellular mucin pool — 细胞外黏液池\nSpindle-cell morphology — 梭形细胞形态\nSquamoid morphology — 鳞状细胞样形态",
+    "organ": "Breast"
   },
   {
     "module": "lexicon",
@@ -61,7 +62,8 @@
     "title": "Breast pathology · In situ & invasive lesions | 原位与浸润性病变",
     "date": "2026-12-09",
     "summary": "10 English–Chinese terms · 乳腺病理专业词汇",
-    "body": "Ductal carcinoma in situ (DCIS) — 导管原位癌\nIntraductal proliferation — 导管内增殖\nCribriform pattern — 筛状结构\nSolid pattern — 实性结构\nPapillary pattern — 乳头状结构\nMicropapillary pattern — 微乳头状结构\nComedo necrosis — 粉刺样坏死\nMyoepithelial cell — 肌上皮细胞\nBasement membrane — 基底膜\nStromal invasion — 间质侵犯"
+    "body": "Ductal carcinoma in situ (DCIS) — 导管原位癌\nIntraductal proliferation — 导管内增殖\nCribriform pattern — 筛状结构\nSolid pattern — 实性结构\nPapillary pattern — 乳头状结构\nMicropapillary pattern — 微乳头状结构\nComedo necrosis — 粉刺样坏死\nMyoepithelial cell — 肌上皮细胞\nBasement membrane — 基底膜\nStromal invasion — 间质侵犯",
+    "organ": "Breast"
   },
   {
     "module": "lexicon",
@@ -69,7 +71,8 @@
     "title": "Breast pathology · Cytology & histological grading | 细胞形态与组织学分级",
     "date": "2026-12-09",
     "summary": "9 English–Chinese terms · 乳腺病理专业词汇",
-    "body": "Nuclear atypia — 核异型性\nNuclear pleomorphism — 核多形性\nMitotic figure — 有丝分裂象\nMitotic activity — 有丝分裂活性\nMitotic count — 有丝分裂计数\nNottingham grade — Nottingham组织学分级\nHistological grade — 组织学分级\nDifferentiation — 分化程度\nCalibrated field area — 校准视野面积"
+    "body": "Nuclear atypia — 核异型性\nNuclear pleomorphism — 核多形性\nMitotic figure — 有丝分裂象\nMitotic activity — 有丝分裂活性\nMitotic count — 有丝分裂计数\nNottingham grade — Nottingham组织学分级\nHistological grade — 组织学分级\nDifferentiation — 分化程度\nCalibrated field area — 校准视野面积",
+    "organ": "Breast"
   },
   {
     "module": "lexicon",
@@ -77,7 +80,8 @@
     "title": "Breast pathology · Breast carcinoma subtypes | 乳腺癌组织学类型",
     "date": "2026-12-09",
     "summary": "7 English–Chinese terms · 乳腺病理专业词汇",
-    "body": "Invasive breast carcinoma NST — 非特殊型浸润性乳腺癌\nInvasive lobular carcinoma — 浸润性小叶癌\nMucinous carcinoma — 黏液癌\nMetaplastic carcinoma — 化生性癌\nCarcinoma with medullary pattern — 伴髓样形态的癌\nLymphocytic infiltration — 淋巴细胞浸润\nHistological subtype — 组织学亚型"
+    "body": "Invasive breast carcinoma NST — 非特殊型浸润性乳腺癌\nInvasive lobular carcinoma — 浸润性小叶癌\nMucinous carcinoma — 黏液癌\nMetaplastic carcinoma — 化生性癌\nCarcinoma with medullary pattern — 伴髓样形态的癌\nLymphocytic infiltration — 淋巴细胞浸润\nHistological subtype — 组织学亚型",
+    "organ": "Breast"
   },
   {
     "module": "lexicon",
@@ -85,6 +89,196 @@
     "title": "Breast pathology · Invasion & pathological assessment | 侵犯及病理评估",
     "date": "2026-12-09",
     "summary": "10 English–Chinese terms · 乳腺病理专业词汇",
-    "body": "Lymphovascular invasion (LVI) — 脉管侵犯（淋巴管及血管侵犯）\nRetraction artifact — 收缩伪影\nEndothelial-lined space — 内皮细胞衬覆的腔隙\nSurgical margin — 手术切缘\nUninvolved margin — 阴性切缘\nLymph node metastasis — 淋巴结转移\nPathological stage — 病理分期\nAncillary testing — 辅助检测\nIndeterminate — 不确定\nNot assessable — 无法评估"
+    "body": "Lymphovascular invasion (LVI) — 脉管侵犯（淋巴管及血管侵犯）\nRetraction artifact — 收缩伪影\nEndothelial-lined space — 内皮细胞衬覆的腔隙\nSurgical margin — 手术切缘\nUninvolved margin — 阴性切缘\nLymph node metastasis — 淋巴结转移\nPathological stage — 病理分期\nAncillary testing — 辅助检测\nIndeterminate — 不确定\nNot assessable — 无法评估",
+    "organ": "Breast"
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Normal breast anatomy & TDLU | 正常乳腺结构",
+    "summary": "乳腺叶、导管、小叶、腺泡与双层上皮。",
+    "body": "Lobe (lobus) 乳腺叶：宏观腺体单位；lobule 小叶：腺泡簇；acinus 腺泡：分泌单位；duct 导管：输送乳汁。终末导管小叶单位 TDLU 包含终末导管及其相关小叶，是许多乳腺肿瘤发生的部位。\n\n由内向外：管腔 → 腔面上皮 → 肌上皮 → 基底膜 → 间质。基底膜是细胞外基质而非细胞层。导管常呈环形或长条形，小叶常由多枚相邻小腺泡组成。单个腺泡与小导管横切面可能相似，需要扩大视野。",
+    "tags": [
+      "Anatomy",
+      "TDLU",
+      "H&E"
+    ],
+    "date": "2026-12-09",
+    "refs": [
+      {
+        "label": "Myoepithelial cells in normal breast and cancer",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20235044/"
+      },
+      {
+        "label": "WHO 2026 classification overview",
+        "url": "https://doi.org/10.1111/his.70149"
+      }
+    ]
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Sectioning geometry & core needle biopsy | 切面与活检",
+    "summary": "从三维组织到二维 H&E 切片。",
+    "body": "横切常呈环形，纵切呈长形管腔，斜切呈椭圆形，切向切面可能只切到上皮而看不到管腔。一根弯曲分支的导管可能出现多个不相连截面。\n\n粗针活检以代表性病变为目标，不要求沿导管轴线。组织固定、石蜡包埋、切片、H&E 染色后观察。疑难时可增加深层或连续切片，结合 IHC。没有被切到的结构无法从二维 WSI 唯一恢复。多尺度可缓解局部歧义，但未见不能等同不存在。",
+    "tags": [
+      "Sampling",
+      "3D–2D",
+      "WSI"
+    ],
+    "date": "2026-12-09",
+    "refs": [
+      {
+        "label": "NCI diagnosis",
+        "url": "https://www.cancer.gov/types/breast/diagnosis"
+      }
+    ]
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Myoepithelial cells | 肌上皮细胞",
+    "summary": "排乳、组织稳态与浸润鉴别。",
+    "body": "肌上皮位于腔面上皮与基底膜之间，催产素刺激其收缩并推动乳汁进入导管。它们参与维持基底膜、细胞极性与组织稳态；对肿瘤侵袭的调节具有情境依赖性。\n\n原位病变外围通常保留肌上皮，浸润性癌巢外围通常缺失。H&E 中肌上皮核可呈扁平或梭形，但难以可靠确认。p63（核）、SMMHC、calponin、α-SMA（胞质）可联合检测。部分良性及原位病变也会出现肌上皮缺失或标志物表达减弱，不能单凭阴性诊断浸润。",
+    "tags": [
+      "Cell biology",
+      "Invasion",
+      "IHC"
+    ],
+    "date": "2026-12-09",
+    "refs": [
+      {
+        "label": "Myoepithelial cells in normal breast and cancer",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20235044/"
+      },
+      {
+        "label": "Myoepithelial marker pitfalls",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40784414/"
+      },
+      {
+        "label": "WHO 2026 classification overview",
+        "url": "https://doi.org/10.1111/his.70149"
+      }
+    ]
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "DCIS · LCIS · NST · ILC | 四类形态对照",
+    "summary": "组织边界、细胞黏附及生长模式。",
+    "body": "DCIS：异常上皮增殖局限在原有导管小叶系统，可形成筛状、实性等结构；筛孔并非多个独立正常导管。\n\n经典 LCIS：黏附性较弱的异常细胞充填及扩张腺泡，是风险标志与非必然进展的前驱病变，通常不归入 0 期癌。\n\nIBC-NST（旧称 IDC）：不规则细胞巢、腺管或实性团块浸润间质，可伴促纤维增生。ILC：常呈单列、散在、靶样浸润，常伴 CDH1/E-cadherin 异常，但有例外。导管型和小叶型并非单纯依据解剖起源命名。",
+    "tags": [
+      "DCIS",
+      "LCIS",
+      "NST",
+      "ILC"
+    ],
+    "date": "2026-12-09",
+    "refs": [
+      {
+        "label": "WHO 2026 classification overview",
+        "url": "https://doi.org/10.1111/his.70149"
+      },
+      {
+        "label": "CAP breast pathology and Nottingham grading",
+        "url": "https://www.cap.org/pathology-case-challenge/breast/"
+      },
+      {
+        "label": "Myoepithelial marker pitfalls",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40784414/"
+      }
+    ]
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "Clinical classification | 乳腺癌临床分类",
+    "summary": "组织学类型、分级、分期、受体与基因表达分型。",
+    "body": "组织学类型：DCIS；浸润性癌 NST、ILC、管状癌、黏液癌、微乳头状癌、化生性癌等。经典 LCIS 属小叶肿瘤性病变。\n\nNottingham 分级（适用浸润性癌）：腺管形成 >75% = 1，10–75% = 2，<10% = 3；核多形性与核分裂计数各 1–3 分（核分裂阈值按校准面积）。3–5 G1；6–7 G2；8–9 G3。DCIS 核级别另行评估。\n\nTNM：T 肿瘤范围、N 区域淋巴结、M 远处转移；解剖分期 0–IV，预后分期还考虑分级与生物标志物。\n\n受体分组：HR+/HER2−、HR+/HER2+、HR−/HER2+、TNBC。ER、PR、HER2 需专门检测，Ki-67 反映增殖。基因表达内在分型 Luminal A/B、HER2-enriched、Basal-like 与临床受体分组并非完全等价；Basal-like 不代表确定起源于肌上皮。\n\n虚构病例：NST、G2、23 mm、ER 90%、PR 70%、HER2 0、Ki-67 15%、0/3 淋巴结、pT2 pN0；M 未评估时不推断完整分期。",
+    "tags": [
+      "Classification",
+      "Nottingham",
+      "TNM",
+      "Biomarkers"
+    ],
+    "date": "2026-12-09",
+    "refs": [
+      {
+        "label": "WHO 2026 classification overview",
+        "url": "https://doi.org/10.1111/his.70149"
+      },
+      {
+        "label": "CAP breast pathology and Nottingham grading",
+        "url": "https://www.cap.org/pathology-case-challenge/breast/"
+      },
+      {
+        "label": "NCI diagnosis",
+        "url": "https://www.cancer.gov/types/breast/diagnosis"
+      },
+      {
+        "label": "NCI biomarkers",
+        "url": "https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests"
+      }
+    ]
+  },
+  {
+    "module": "cancer",
+    "category": "Breast Cancer",
+    "title": "From morphology to mechanisms | 形态与癌症生物学",
+    "summary": "CDH1、黏附、肌上皮、ECM 与空间组学。",
+    "body": "非典型导管增生（ADH）→ DCIS → 浸润性癌是一种可能的演进路径，并非必然。普通导管增生也不是必经阶段。\n\nCDH1/E-cadherin 异常可改变细胞黏附与排列，提供小叶型癌单列浸润的机制线索。肌上皮、成纤维细胞、免疫细胞、ECM 共同参与微环境。\n\n研究问题：能否在配准的 H&E 和空间转录组中识别浸润边界附近的肌上皮状态、黏附和 ECM 重塑程序？关联不等于因果，需独立验证。",
+    "tags": [
+      "CDH1",
+      "TME",
+      "Spatial omics"
+    ],
+    "date": "2026-12-09",
+    "refs": [
+      {
+        "label": "WHO 2026 classification overview",
+        "url": "https://doi.org/10.1111/his.70149"
+      },
+      {
+        "label": "Myoepithelial cells in normal breast and cancer",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20235044/"
+      }
+    ]
+  },
+  {
+    "module": "lexicon",
+    "category": "Histopathology",
+    "organ": "Breast",
+    "title": "Breast anatomy | 乳腺解剖与切面",
+    "summary": "English–Chinese vocabulary",
+    "body": "Lobe (lobus) — 乳腺叶\nLobule — 乳腺小叶\nAcinus (acini) — 腺泡\nDuct — 导管\nTerminal duct — 终末导管\nTerminal duct lobular unit (TDLU) — 终末导管小叶单位\nLumen — 管腔\nLuminal epithelium — 腔面上皮\nMyoepithelium — 肌上皮\nStroma — 间质\nCollagen bundle — 胶原束\nTransverse section — 横切面\nLongitudinal section — 纵切面\nOblique section — 斜切面\nTangential section — 切向切面\nCore needle biopsy — 粗针穿刺活检\nSerial sections — 连续切片\nDeeper levels — 深层切片",
+    "date": "2026-12-09",
+    "tags": [
+      "Anatomy",
+      "Sampling"
+    ]
+  },
+  {
+    "module": "lexicon",
+    "category": "Molecular Biology",
+    "organ": "Breast",
+    "title": "Breast biomarkers | 乳腺癌生物标志物",
+    "summary": "English–Chinese vocabulary",
+    "body": "Estrogen receptor (ER) — 雌激素受体\nProgesterone receptor (PR) — 孕激素受体\nHER2 — 人表皮生长因子受体2\nKi-67 — 增殖标志物\nE-cadherin — E-钙黏蛋白\nCDH1 — E-钙黏蛋白编码基因\np63 — 肌上皮核标志物之一\nSMMHC — 平滑肌肌球蛋白重链\nCalponin — 钙结合蛋白（肌动蛋白结合蛋白）\nOxytocin — 催产素\nTriple-negative breast cancer (TNBC) — 三阴性乳腺癌\nBasal-like — 基底样型\nLuminal A/B — 管腔 A/B 型\nHER2-enriched — HER2 富集型",
+    "date": "2026-12-09",
+    "tags": [
+      "Biomarkers"
+    ]
+  },
+  {
+    "module": "lexicon",
+    "category": "Cancer Biology",
+    "organ": "Breast",
+    "title": "Breast clinical classification | 乳腺癌临床分类",
+    "summary": "English–Chinese vocabulary",
+    "body": "Lobular carcinoma in situ (LCIS) — 小叶原位癌\nAtypical ductal hyperplasia (ADH) — 非典型导管增生\nTubular carcinoma — 管状癌\nInvasive micropapillary carcinoma — 浸润性微乳头状癌\nHistological type — 组织学类型\nHistological grade — 组织学分级\nAnatomical stage — 解剖分期\nPrognostic stage — 预后分期\nHormone receptor (HR) — 激素受体\nRegional lymph node — 区域淋巴结\nDistant metastasis — 远处转移",
+    "date": "2026-12-09",
+    "tags": [
+      "Classification"
+    ]
   }
 ]
