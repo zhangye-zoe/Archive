@@ -4,15 +4,15 @@
     "category": "Breast Cancer",
     "title": "Breast pathology · Evidence-first diagnostic workflow",
     "date": "2026-12-09",
-    "summary": "乳腺病理诊断：从低倍结构到形态学证据整合。",
-    "body": "1. Low power (5×): survey representative viable tissue and identify ducts, lobules, stroma and the dominant growth pattern.\n低倍：观察导管、小叶、间质与主要生长结构。\n\n2. Intermediate power (10×–20×): assess the epithelial–stromal interface, invasive arrangement and subtype-specific morphology.\n中倍：检查上皮与间质交界，观察侵犯及亚型特征。\n\n3. Higher power (20×–40×): assess nuclear atypia, mitotic activity and other relevant cellular features.\n高倍：观察核异型性、有丝分裂及其他细胞特征。\n\n4. Integrate evidence for a provisional diagnosis; separately assess applicable grade and associated findings. If the relevant interface or tissue is missing, mark the observation not assessable rather than absent.\n综合证据后给出初步形态学诊断，另行评估适用的分级与伴随病变。缺少相关组织时，不应将无法评估解释为阴性。\n\nReference: CAP breast invasive carcinoma and DCIS protocols; WHO Classification of Tumours, Breast Tumours, 5th edition. HistoTrace diagnostic graphs are research representations, not exhaustive clinical decision rules."
+    "summary": "An evidence-first workflow from low-power architecture to cellular morphology.",
+    "body": "1. Low power (5×): survey representative viable tissue and identify ducts (导管), lobules (小叶), stroma (间质) and the dominant growth pattern.\n\n2. Intermediate power (10×–20×): assess the epithelial–stromal interface (上皮–间质交界), invasive arrangement and subtype-specific morphology.\n\n3. Higher power (20×–40×): assess nuclear atypia (核异型性), mitotic activity (有丝分裂活性) and other relevant cellular features.\n\n4. Integrate evidence for a provisional diagnosis; separately assess applicable grade and associated findings. If the relevant interface or tissue is missing, mark the observation not assessable (无法评估) rather than absent.\n\nReference: CAP breast invasive carcinoma and DCIS protocols; WHO Classification of Tumours, Breast Tumours, 5th edition. HistoTrace diagnostic graphs are research representations, not exhaustive clinical decision rules."
   },
   {
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "Invasive breast carcinoma NST and lobular carcinoma",
     "date": "2026-12-09",
-    "summary": "非特殊型浸润性乳腺癌与浸润性小叶癌的形态鉴别。",
+    "summary": "Morphological distinction between invasive breast carcinoma of no special type (NST) and invasive lobular carcinoma (ILC).",
     "body": "Invasive breast carcinoma of no special type (NST) — 非特殊型浸润性乳腺癌：irregular glands, tubules or solid nests infiltrating stroma, often with desmoplastic response. These findings support invasion but are not individually specific.\n\nInvasive lobular carcinoma (ILC) — 浸润性小叶癌：discohesive cells, single-file or targetoid infiltration. Some variants lack a classic single-file arrangement. E-cadherin and other ancillary findings may help resolve difficult cases.\n\nHistoTrace: glandular/nested architecture → assess stromal invasion; discohesive architecture → investigate single-file infiltration and invasion. Morphological features are evidence, not a guaranteed subtype label."
   },
   {
@@ -20,7 +20,7 @@
     "category": "Breast Cancer",
     "title": "Ductal carcinoma in situ (DCIS)",
     "date": "2026-12-09",
-    "summary": "导管原位癌：导管内增殖、结构模式、坏死与浸润鉴别。",
+    "summary": "Intraductal proliferation, architectural patterns, necrosis and assessment of invasion.",
     "body": "DCIS is a neoplastic epithelial proliferation confined to the duct–lobular system, without established stromal invasion. Patterns include solid (实性), cribriform (筛状), papillary (乳头状) and micropapillary (微乳头状). Comedo-type necrosis (粉刺样坏死) may occur.\n\nAssess the duct–stroma interface to distinguish in situ disease from invasion. A single slide with no visible invasion does not exclude invasion elsewhere. Myoepithelial immunostains may be needed in equivocal cases.\n\nHistoTrace: duct-confined proliferation → intraductal pattern → assess stromal invasion; if an in situ component is identified, assess intraductal necrosis."
   },
   {
@@ -28,7 +28,7 @@
     "category": "Breast Cancer",
     "title": "Special morphological patterns in breast carcinoma",
     "date": "2026-12-09",
-    "summary": "黏液性、化生性和髓样形态的观察线索。",
+    "summary": "Recognition of mucinous, metaplastic and medullary-pattern morphology.",
     "body": "Mucinous carcinoma — 黏液癌：clusters of neoplastic epithelial cells within abundant extracellular mucin. Assess extent and other components before assigning a subtype.\n\nMetaplastic carcinoma — 化生性癌：may contain spindle-cell or squamous differentiation; morphology is heterogeneous and ancillary studies may be needed to establish epithelial lineage.\n\nCarcinoma with medullary pattern — 伴髓样形态的癌：syncytial sheets, prominent lymphocytic infiltrate and high-grade nuclei. Historical reports may use medullary carcinoma; current classification treats this as a morphological pattern rather than assuming a separate special type.\n\nHistoTrace branches use these features as provisional morphological clues; report diagnosis alone does not establish their presence on a particular WSI."
   },
   {
@@ -36,7 +36,7 @@
     "category": "Breast Cancer",
     "title": "Nottingham histological grading",
     "date": "2026-12-09",
-    "summary": "Nottingham 组织学分级：腺管形成、核多形性与有丝分裂。",
+    "summary": "Nottingham grade: tubule formation, nuclear pleomorphism and mitotic count.",
     "body": "For applicable invasive breast carcinomas, three components are scored 1–3: tubule formation (腺管形成), nuclear pleomorphism (核多形性), and mitotic count (有丝分裂计数).\n\nTubules: >75% = 1; 10–75% = 2; <10% = 3. Nuclear score reflects variation in nuclear size and appearance. Mitotic thresholds depend on calibrated field area and representative sampling; magnification alone is insufficient.\n\nTotal 3–5: grade 1; 6–7: grade 2; 8–9: grade 3. Do not calculate a grade when required scores are missing. Grade is not the same as stage or molecular subtype.\n\nReference: CAP invasive breast carcinoma protocol (Nottingham Histologic Score)."
   },
   {
@@ -44,7 +44,7 @@
     "category": "Breast Cancer",
     "title": "Invasion, associated components and evidence limitations",
     "date": "2026-12-09",
-    "summary": "间质侵犯、原位癌成分、脉管侵犯及切片证据的边界。",
+    "summary": "Stromal invasion, associated in situ disease, lymphovascular invasion and the limits of slide-level evidence.",
     "body": "Stromal invasion (间质侵犯): malignant epithelial cells extend into surrounding stroma; assess architecture and the epithelial–stromal interface. Desmoplasia is supportive but not required.\n\nLymphovascular invasion (脉管侵犯): tumor cells in endothelial-lined lymphatic or vascular spaces. Retraction artifacts can mimic LVI; uncertain findings may require ancillary assessment.\n\nDCIS may coexist with invasive carcinoma. Tumor size, margins, lymph node status and biomarkers such as ER, PR and HER2 may require other specimens, measurements or ancillary tests. Do not infer them from H&E alone.\n\nA case-level report is candidate supervision until the relevant WSI/ROI correspondence is established. Missing report information is not a negative observation."
   },
   {
@@ -96,8 +96,8 @@
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "Normal breast anatomy & TDLU | 正常乳腺结构",
-    "summary": "乳腺叶、导管、小叶、腺泡与双层上皮。",
-    "body": "Lobe (lobus) 乳腺叶：宏观腺体单位；lobule 小叶：腺泡簇；acinus 腺泡：分泌单位；duct 导管：输送乳汁。终末导管小叶单位 TDLU 包含终末导管及其相关小叶，是许多乳腺肿瘤发生的部位。\n\n由内向外：管腔 → 腔面上皮 → 肌上皮 → 基底膜 → 间质。基底膜是细胞外基质而非细胞层。导管常呈环形或长条形，小叶常由多枚相邻小腺泡组成。单个腺泡与小导管横切面可能相似，需要扩大视野。",
+    "summary": "Breast lobes, ducts, lobules, acini and the bilayered epithelium.",
+    "body": "A breast lobe (乳腺叶; Latin: lobus) is a macroscopic glandular unit. A lobule (乳腺小叶) consists of a cluster of acini (腺泡), which are secretory units. Ducts (导管) carry milk. The terminal duct lobular unit (TDLU; 终末导管小叶单位) comprises a terminal duct and its associated lobule and is the site of origin of many breast neoplasms.\n\nFrom the lumen (管腔) outward, the normal arrangement is luminal epithelium (腔面上皮), myoepithelium (肌上皮), basement membrane (基底膜) and surrounding stroma (间质). The basement membrane is specialized extracellular matrix, not a layer of cells.\n\nOn H&E, ducts may appear as rings or elongated tubular profiles, whereas lobules often contain clusters of adjacent acini. A single acinar profile may resemble a small duct in cross-section; a broader field of view is therefore essential.",
     "tags": [
       "Anatomy",
       "TDLU",
@@ -119,8 +119,8 @@
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "Sectioning geometry & core needle biopsy | 切面与活检",
-    "summary": "从三维组织到二维 H&E 切片。",
-    "body": "横切常呈环形，纵切呈长形管腔，斜切呈椭圆形，切向切面可能只切到上皮而看不到管腔。一根弯曲分支的导管可能出现多个不相连截面。\n\n粗针活检以代表性病变为目标，不要求沿导管轴线。组织固定、石蜡包埋、切片、H&E 染色后观察。疑难时可增加深层或连续切片，结合 IHC。没有被切到的结构无法从二维 WSI 唯一恢复。多尺度可缓解局部歧义，但未见不能等同不存在。",
+    "summary": "How three-dimensional tissue architecture appears in two-dimensional H&E sections.",
+    "body": "A transverse section (横切面) through a duct often appears circular; a longitudinal section (纵切面) shows an elongated lumen, and an oblique section (斜切面) may appear elliptical. A tangential section (切向切面) may sample only the epithelial wall without revealing the lumen. A curved or branching duct can produce several apparently disconnected profiles in a single section.\n\nCore needle biopsy (粗针穿刺活检) targets representative lesional tissue rather than the longitudinal axis of a duct. Tissue is fixed, embedded in paraffin, sectioned and stained with H&E. Deeper levels (深层切片), serial sections (连续切片) and immunohistochemistry (IHC; 免疫组化) may help resolve ambiguous findings.\n\nStructures that are not sampled cannot be uniquely recovered from a two-dimensional whole-slide image (WSI). Multiscale context helps resolve local ambiguity, but an unobserved feature should not automatically be classified as absent.",
     "tags": [
       "Sampling",
       "3D–2D",
@@ -138,8 +138,8 @@
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "Myoepithelial cells | 肌上皮细胞",
-    "summary": "排乳、组织稳态与浸润鉴别。",
-    "body": "肌上皮位于腔面上皮与基底膜之间，催产素刺激其收缩并推动乳汁进入导管。它们参与维持基底膜、细胞极性与组织稳态；对肿瘤侵袭的调节具有情境依赖性。\n\n原位病变外围通常保留肌上皮，浸润性癌巢外围通常缺失。H&E 中肌上皮核可呈扁平或梭形，但难以可靠确认。p63（核）、SMMHC、calponin、α-SMA（胞质）可联合检测。部分良性及原位病变也会出现肌上皮缺失或标志物表达减弱，不能单凭阴性诊断浸润。",
+    "summary": "Milk ejection, tissue homeostasis and the assessment of stromal invasion.",
+    "body": "Myoepithelial cells (肌上皮细胞) lie between the luminal epithelium and the basement membrane. Oxytocin (催产素) induces their contraction, promoting milk ejection from acini into ducts. They also help maintain epithelial polarity (上皮极性), basement membrane integrity and tissue homeostasis (组织稳态). Their influence on tumor invasion is context-dependent.\n\nIn situ lesions generally retain peripheral myoepithelial cells, whereas invasive carcinoma nests typically lack a surrounding myoepithelial layer. On H&E, myoepithelial nuclei can appear flattened or spindle-shaped, but reliable identification may be difficult. Nuclear p63 and cytoplasmic markers such as SMMHC, calponin and α-SMA can be used together when appropriate.\n\nSome benign and in situ lesions may have attenuated or absent myoepithelial cells or reduced marker expression. Negative staining alone does not establish stromal invasion (间质浸润); architecture, morphology and staining pitfalls must be considered together.",
     "tags": [
       "Cell biology",
       "Invasion",
@@ -165,8 +165,8 @@
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "DCIS · LCIS · NST · ILC | 四类形态对照",
-    "summary": "组织边界、细胞黏附及生长模式。",
-    "body": "DCIS：异常上皮增殖局限在原有导管小叶系统，可形成筛状、实性等结构；筛孔并非多个独立正常导管。\n\n经典 LCIS：黏附性较弱的异常细胞充填及扩张腺泡，是风险标志与非必然进展的前驱病变，通常不归入 0 期癌。\n\nIBC-NST（旧称 IDC）：不规则细胞巢、腺管或实性团块浸润间质，可伴促纤维增生。ILC：常呈单列、散在、靶样浸润，常伴 CDH1/E-cadherin 异常，但有例外。导管型和小叶型并非单纯依据解剖起源命名。",
+    "summary": "Comparison of architectural boundaries, cell cohesion and growth patterns.",
+    "body": "Ductal carcinoma in situ (DCIS; 导管原位癌): neoplastic epithelial proliferation confined to the pre-existing duct–lobular system. Common patterns include solid (实性) and cribriform (筛状) growth. The secondary spaces in a cribriform lesion are not separate normal ducts.\n\nClassic lobular carcinoma in situ (LCIS; 经典型小叶原位癌): discohesive cells (黏附性差的细胞) fill and expand acini. Classic LCIS is a risk marker and a non-obligate precursor and is not generally classified as stage 0 breast cancer.\n\nInvasive breast carcinoma of no special type (IBC-NST; 非特殊型浸润性乳腺癌), historically termed invasive ductal carcinoma (IDC): irregular nests, tubules or solid clusters infiltrate stroma, sometimes accompanied by desmoplasia (促纤维增生反应).\n\nInvasive lobular carcinoma (ILC; 浸润性小叶癌): typically shows dispersed, single-file (单列) or targetoid (靶样) infiltration. CDH1/E-cadherin dysfunction is common, but exceptions occur. Ductal and lobular categories are not defined solely by anatomical origin.",
     "tags": [
       "DCIS",
       "LCIS",
@@ -193,8 +193,8 @@
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "Clinical classification | 乳腺癌临床分类",
-    "summary": "组织学类型、分级、分期、受体与基因表达分型。",
-    "body": "组织学类型：DCIS；浸润性癌 NST、ILC、管状癌、黏液癌、微乳头状癌、化生性癌等。经典 LCIS 属小叶肿瘤性病变。\n\nNottingham 分级（适用浸润性癌）：腺管形成 >75% = 1，10–75% = 2，<10% = 3；核多形性与核分裂计数各 1–3 分（核分裂阈值按校准面积）。3–5 G1；6–7 G2；8–9 G3。DCIS 核级别另行评估。\n\nTNM：T 肿瘤范围、N 区域淋巴结、M 远处转移；解剖分期 0–IV，预后分期还考虑分级与生物标志物。\n\n受体分组：HR+/HER2−、HR+/HER2+、HR−/HER2+、TNBC。ER、PR、HER2 需专门检测，Ki-67 反映增殖。基因表达内在分型 Luminal A/B、HER2-enriched、Basal-like 与临床受体分组并非完全等价；Basal-like 不代表确定起源于肌上皮。\n\n虚构病例：NST、G2、23 mm、ER 90%、PR 70%、HER2 0、Ki-67 15%、0/3 淋巴结、pT2 pN0；M 未评估时不推断完整分期。",
+    "summary": "Histological type, grade, stage, receptor status and gene-expression subtypes.",
+    "body": "Histological type (组织学类型): DCIS and invasive breast carcinomas, including NST, ILC, tubular, mucinous, invasive micropapillary and metaplastic carcinoma. Classic LCIS belongs to lobular neoplasia.\n\nNottingham histological grade (组织学分级) for applicable invasive carcinomas: tubule formation >75% = 1, 10–75% = 2, <10% = 3; nuclear pleomorphism and mitotic count each receive 1–3 points, with mitotic thresholds calibrated to field area. Totals 3–5 = grade 1, 6–7 = grade 2, 8–9 = grade 3. DCIS nuclear grade is assessed separately.\n\nTNM staging (分期): T describes the primary tumor extent; N describes regional lymph node involvement; M describes distant metastasis. Anatomical stages range from 0 to IV. Prognostic staging additionally incorporates grade and biomarkers.\n\nClinical receptor groups: HR+/HER2−, HR+/HER2+, HR−/HER2+ and triple-negative breast cancer (TNBC; 三阴性乳腺癌). ER, PR and HER2 require dedicated testing; Ki-67 reflects proliferative activity. Intrinsic gene-expression subtypes (Luminal A/B, HER2-enriched, Basal-like) are related to, but not interchangeable with, clinical receptor groups. Basal-like does not establish a myoepithelial cell of origin.\n\nIllustrative case: NST, grade 2, 23 mm, ER 90%, PR 70%, HER2 0, Ki-67 15%, 0/3 positive lymph nodes, pT2 pN0. A complete stage cannot be assigned from these findings alone when distant metastatic status has not been assessed.",
     "tags": [
       "Classification",
       "Nottingham",
@@ -225,8 +225,8 @@
     "module": "cancer",
     "category": "Breast Cancer",
     "title": "From morphology to mechanisms | 形态与癌症生物学",
-    "summary": "CDH1、黏附、肌上皮、ECM 与空间组学。",
-    "body": "非典型导管增生（ADH）→ DCIS → 浸润性癌是一种可能的演进路径，并非必然。普通导管增生也不是必经阶段。\n\nCDH1/E-cadherin 异常可改变细胞黏附与排列，提供小叶型癌单列浸润的机制线索。肌上皮、成纤维细胞、免疫细胞、ECM 共同参与微环境。\n\n研究问题：能否在配准的 H&E 和空间转录组中识别浸润边界附近的肌上皮状态、黏附和 ECM 重塑程序？关联不等于因果，需独立验证。",
+    "summary": "CDH1, cell adhesion, myoepithelial cells, extracellular matrix and spatial omics.",
+    "body": "Atypical ductal hyperplasia (ADH; 非典型导管增生) → DCIS → invasive carcinoma represents one possible progression pathway, not an inevitable sequence. Usual ductal hyperplasia is not an obligatory intermediate.\n\nCDH1/E-cadherin dysfunction can alter cell adhesion (细胞黏附) and spatial organization, providing a mechanistic explanation for the characteristic single-file growth pattern in many lobular carcinomas. Myoepithelial cells, fibroblasts, immune cells and the extracellular matrix (ECM; 细胞外基质) all contribute to the tumor microenvironment (TME; 肿瘤微环境).\n\nResearch question: can registered H&E and spatial transcriptomic data reveal spatial programs associated with myoepithelial state, cell adhesion and ECM remodeling at invasive interfaces? Association is not evidence of causality and requires independent validation.",
     "tags": [
       "CDH1",
       "TME",

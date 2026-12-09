@@ -9,3 +9,37 @@ header{gap:32px;padding:14px max(25px,calc((100vw - 1360px)/2))}.brand{font-size
 .atlas{margin:20px 0;padding:24px}.atlas h2{margin-top:0;font:600 25px Georgia,serif}.atlas-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.atlas-tabs button.active{color:var(--accent);background:var(--soft);border-color:var(--sky)}.atlas-panel[hidden]{display:none}.atlas-figure{display:block;width:100%;max-width:840px;margin:14px auto;background:#fff;border:1px solid var(--line);border-radius:9px}.atlas-caption{font-size:12px;color:var(--muted)}.atlas-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.atlas-resources a{padding:13px;border:1px solid var(--line);border-radius:8px;display:block}.atlas-resources small{display:block;color:var(--muted)}.atlas-table{overflow-x:auto}.atlas-grade{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:12px 0}.atlas-grade label{display:flex;flex-direction:column;gap:5px;font-size:12px}.atlas-grade output{font-weight:650;color:var(--accent)}.atlas-preview{border:1px dashed var(--line);padding:15px;border-radius:8px;margin:15px 0}.preview-img{max-width:100%;max-height:520px;object-fit:contain;margin:12px auto}.atlas-preview input{max-width:100%}
 @media(max-width:1100px){header{gap:20px}nav{gap:15px}.library{grid-template-columns:205px minmax(0,1fr)}.library .detail{grid-column:2;min-height:0;max-height:none;border-top:1px solid var(--line)}.library .paper-list{max-height:60vh}.home-hero{padding:30px;gap:20px}.profile{grid-template-columns:65px 1fr;padding:16px}.profile img{width:65px;height:65px}}
 @media(max-width:700px){header{padding:12px 16px;gap:12px}nav{gap:12px}nav a{font-size:12px}#app{padding:15px}.home-hero,.home-grid,.entry-grid,.lex-layout,.atlas-resources,.library{grid-template-columns:1fr}.home-hero{padding:24px}.library>.pane{min-height:0}.library .tree{max-height:260px}.library .detail{grid-column:auto}.library>.pane+.pane{border-left:0;border-top:1px solid var(--line)}.paper,.paper-head{grid-template-columns:minmax(0,1fr) 70px 35px}.atlas{padding:15px}.section-head{flex-wrap:wrap}.lex-orgs{max-height:250px;overflow:auto}}
+
+/* Refined typography and quiet translucent profile panel */
+:root{
+  --display-font:"Avenir Next",Avenir,"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --glass:rgba(255,255,255,.28);
+  --glass-edge:rgba(255,255,255,.65);
+  --glass-divider:rgba(49,99,136,.15);
+  --glass-shadow:0 12px 32px rgba(50,106,146,.07),inset 0 1px 0 rgba(255,255,255,.38);
+}
+:root[data-theme=dark]{
+  --glass:rgba(186,216,247,.065);
+  --glass-edge:rgba(184,215,245,.17);
+  --glass-divider:rgba(184,215,245,.16);
+  --glass-shadow:0 12px 32px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.brand,.intro h1,.profile h2,.section-head h2,.atlas h2{font-family:var(--display-font);font-style:normal}
+.brand{font-size:27px;font-weight:650;letter-spacing:-.8px}
+.intro h1{font-size:clamp(44px,5.3vw,66px);font-weight:650;line-height:1.08;letter-spacing:-.045em;margin:12px 0 18px}
+.intro .lead{font-family:var(--display-font);font-size:clamp(17px,1.65vw,21px);font-weight:500;line-height:1.55;font-style:normal;letter-spacing:-.015em;max-width:620px;color:var(--text);margin:0 0 15px}
+.home-hero{gap:clamp(20px,3.6vw,48px);grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.profile{background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);backdrop-filter:blur(18px) saturate(115%);-webkit-backdrop-filter:blur(18px) saturate(115%);border-radius:16px;padding:26px;gap:19px}
+.profile h2{font-size:25px;line-height:1.25;font-weight:650;letter-spacing:-.035em;margin:0 0 8px}
+.profile img{border:3px solid var(--glass-edge);box-shadow:0 2px 12px rgba(36,80,112,.09)}
+.profile p{font-size:13px;line-height:1.65;margin:3px 0}
+.profile-links{margin-top:10px;gap:16px}
+.stats{border-color:var(--glass-divider);padding-top:16px;margin-top:3px}
+.stats strong{font-family:var(--display-font);font-weight:650;letter-spacing:-.025em}
+.section-head h2{font-size:20px;font-weight:650;letter-spacing:-.025em}
+.atlas h2{font-size:26px;font-weight:650;letter-spacing:-.025em}
+.atlas-panel p,.entry-body{line-height:1.85}
+.atlas-panel td{line-height:1.7}
+.atlas-caption{line-height:1.65}
+@media(max-width:1100px){.profile{padding:19px;gap:13px}}
+@media(max-width:700px){.home-hero{grid-template-columns:1fr}.intro h1{font-size:46px}.profile{padding:20px}.profile h2{font-size:23px}.brand{font-size:24px}}

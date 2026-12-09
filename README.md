@@ -23,7 +23,7 @@ npm run dev
 
 ## 添加内容
 
-`public/data/entries.json` 是文章数据数组。每条记录包含 module、category、title、date、summary、body；module 为 literature/cancer/knowledge/lexicon/research/insights/toolkit/gallery/life/collections 之一（论文记录请直接写 papers.json）。正文支持纯文本、可选 tags（字符串数组）、refs（label/url 对象数组）、organ（词汇所属器官）。research 与 collections 并入 knowledge，gallery 并入 insights；Life 移出导航，历史内容保留。乳腺专题维护于 src/scripts/breast-atlas.js；切片使用来源链接及本地普通图像预览（非 SVS/DICOM 查看器）。见 templates/。
+`public/data/entries.json` 是文章数据数组。每条记录包含 module、category、title、date、summary、body；module 为 literature/cancer/knowledge/lexicon/research/insights/toolkit/gallery/life/collections 之一（论文记录请直接写 papers.json）。正文支持纯文本、可选 tags（字符串数组）、refs（label/url 对象数组）、organ（词汇所属器官）。主栏目为 Literature、Cancer Atlas、Lexicon、Insights、Life、Toolkit；Knowledge 移出主导航，旧 knowledge/research/collections 链接及记录保留。gallery 并入 insights。Life 以 Moments、Cooking、Photography、Calligraphy、Books、Travel 记录公开日常内容。Cancer Atlas 正文以英文为主，中文仅辅助专业术语理解。乳腺专题维护于 src/scripts/breast-atlas.js；切片使用来源链接及本地普通图像预览（非 SVS/DICOM 查看器）。见 templates/。
 
 ## 部署
 
