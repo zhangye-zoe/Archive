@@ -93,4 +93,12 @@ function render(){
 }
 for(const id of ['q','year','status','sort'])document.querySelector('#'+id).addEventListener(id==='q'?'input':'change',render);
 render()}
-window.addEventListener('hashchange',route);Promise.all([fetch(base+'/data/papers.json').then(r=>{if(!r.ok)throw Error('Paper data unavailable');return r.json()}),fetch(base+'/data/entries.json').then(r=>r.json())]).then(([p,e])=>{papers=p;entries=e;route()}).catch(e=>{loadError=e.message;route()});
+window.addEventListener('hashchange',route);
+try {
+  const data=JSON.parse(document.getElementById('archive-data').textContent);
+  if(!Array.isArray(data.papers)||!Array.isArray(data.entries))throw Error('Invalid archive data');
+  papers=data.papers;entries=data.entries;
+} catch(e) {
+  loadError='Archive data unavailable: '+e.message;
+}
+route();
