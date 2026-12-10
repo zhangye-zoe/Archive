@@ -32,3 +32,12 @@ npm run dev
 ## 当前范围
 
 已实现静态浏览、检索、分类、详情和主题偏好本地保存；未实现在线编辑、Zotero 文件导入、跨设备同步、全站全文索引、闪卡、知识图谱。已保留现有迁移文献和知识数据。不修改旧 Literature 或个人主页仓库。
+
+## Extending the organ atlas
+
+- `src/scripts/breast-atlas.js`: existing breast cancer atlas.
+- `src/scripts/lung-atlas.js`: lung cancer educational atlas (anatomy, histology, diagnostic workflow, biomarkers and references).
+- `src/scripts/cancer-atlas.js`: register further organ modules here with a unique id, English/Chinese label, renderer and event binder. Each organ owns its own tabs and content; do not duplicate the main routing logic.
+- Add any organ-specific notes to `public/data/entries.json` with `module: "cancer"` and the corresponding category.
+
+Conference entries in `public/data/papers.json` use the existing paper schema. New conference records are initially **To read**; the source link and short research-oriented summary are not personal reading notes.

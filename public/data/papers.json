@@ -1978,5 +1978,761 @@
       "caution": "3D atlas quality depends heavily on registration, sampling density and annotation consistency."
     },
     "status": "To read"
+  },
+  {
+    "id": "stimage1k4mahistopathologyimagegeneexpressiondatasetforspatialtranscriptomics",
+    "title": "STimage-1K4M: A histopathology image-gene expression dataset for spatial transcriptomics",
+    "venue": "NeurIPS 2024",
+    "year": 2024,
+    "tags": [
+      "STimage-1K4M",
+      "Dataset",
+      "Spatial Transcriptomics"
+    ],
+    "excerpt": "Large paired image and spatial gene expression resource for cross-modal learning.",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/3ef2b740cb22dcce67c20989cb3d3fce-Abstract-Datasets_and_Benchmarks_Track.html",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "geneflowtranslationofsinglecellgeneexpressiontohistopathologicalimagesviarectifiedflow",
+    "title": "GeneFlow: Translation of Single-cell Gene Expression to Histopathological Images via Rectified Flow",
+    "venue": "NeurIPS 2025",
+    "year": 2025,
+    "tags": [
+      "GeneFlow",
+      "Rectified Flow",
+      "Virtual Staining"
+    ],
+    "excerpt": "Generates histological images conditioned on cellular transcriptomes using rectified flow.",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/40ae6c3a8dea3b20ea2352b33f52243f-Abstract-Conference.html",
+    "collections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "atlasadaptivetemporallearningforsinglecellmultiomicsalignmentanddynamics",
+    "title": "ATLAS: Adaptive Temporal Learning for Single-Cell Multi-Omics Alignment and Dynamics",
+    "venue": "NeurIPS 2026",
+    "year": 2026,
+    "tags": [
+      "ATLAS",
+      "Multi-omics Alignment",
+      "Temporal Dynamics"
+    ],
+    "excerpt": "Jointly aligns incomplete multi-omics measurements and models asynchronous cell-state dynamics.",
+    "url": "https://openreview.net/forum?id=TEIXzoW2jj",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ],
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "cell2sentenceteachinglargelanguagemodelsthelanguageofbiology",
+    "title": "Cell2Sentence: Teaching Large Language Models the Language of Biology",
+    "venue": "ICML 2024",
+    "year": 2024,
+    "tags": [
+      "Cell2Sentence",
+      "Single-cell",
+      "Language Models"
+    ],
+    "excerpt": "Adapts language models to single-cell gene expression representations.",
+    "url": "https://proceedings.mlr.press/v235/levine24a.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "thefourcolortheoremforcellinstancesegmentation",
+    "title": "The Four Color Theorem for Cell Instance Segmentation",
+    "venue": "ICML 2025",
+    "year": 2025,
+    "tags": [
+      "FCIS",
+      "Cell Instance Segmentation",
+      "Four Color Theorem"
+    ],
+    "excerpt": "Reformulates touching-cell instance separation using four-color encoding and constrained semantic segmentation.",
+    "url": "https://proceedings.mlr.press/v267/zhang25do.html",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "pertevalscfmbenchmarkingsinglecellfoundationmodelsforperturbationeffectprediction",
+    "title": "PertEval-scFM: Benchmarking Single-Cell Foundation Models for Perturbation Effect Prediction",
+    "venue": "ICML 2025",
+    "year": 2025,
+    "tags": [
+      "PertEval-scFM",
+      "Benchmark",
+      "Perturbation"
+    ],
+    "excerpt": "Evaluates single-cell foundation models for prediction of transcriptional responses.",
+    "url": "https://proceedings.mlr.press/v267/wenteler25a.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "identifyingbiologicalperturbationtargetsthroughcausaldifferentialnetworks",
+    "title": "Identifying biological perturbation targets through causal differential networks",
+    "venue": "ICML 2025",
+    "year": 2025,
+    "tags": [
+      "Causal Networks",
+      "Perturbation",
+      "Single-cell"
+    ],
+    "excerpt": "Uses causal differential networks to identify targets of biological perturbations.",
+    "url": "https://proceedings.mlr.press/v267/wu25v.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "scilamaasinglecellrepresentationlearningframeworktoleveragepriorknowledgefromlargelanguagemodels",
+    "title": "sciLaMA: A Single-Cell Representation Learning Framework to Leverage Prior Knowledge from Large Language Models",
+    "venue": "ICML 2025",
+    "year": 2025,
+    "tags": [
+      "sciLaMA",
+      "Representation Learning",
+      "Single-cell"
+    ],
+    "excerpt": "Incorporates language-model knowledge into single-cell representation learning.",
+    "url": "https://proceedings.mlr.press/v267/hu25aa.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "scsslbenchbenchmarkingselfsupervisedlearningforsinglecelldata",
+    "title": "scSSL-Bench: Benchmarking Self-Supervised Learning for Single-Cell Data",
+    "venue": "ICML 2025",
+    "year": 2025,
+    "tags": [
+      "scSSL-Bench",
+      "Benchmark",
+      "Self-supervised Learning"
+    ],
+    "excerpt": "Benchmarks self-supervised approaches for cellular representations.",
+    "url": "https://proceedings.mlr.press/v267/ovcharenko25a.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "transitiverepresentationlearningenhanceshistopathologyannotation",
+    "title": "Transitive Representation Learning Enhances Histopathology Annotation",
+    "venue": "ICML 2026",
+    "year": 2026,
+    "tags": [
+      "Histopathology",
+      "Annotation",
+      "Representation Learning"
+    ],
+    "excerpt": "Investigates transitive representation learning for fine-grained histopathology annotation.",
+    "url": "https://proceedings.mlr.press/v306/schaefer26a.html",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "whatmakesarepresentationgoodforsinglecellperturbationprediction",
+    "title": "What Makes a Representation Good for Single-Cell Perturbation Prediction?",
+    "venue": "ICML 2026",
+    "year": 2026,
+    "tags": [
+      "Perturbation",
+      "Representation Learning",
+      "Single-cell"
+    ],
+    "excerpt": "Examines how sparse perturbation-specific information affects the usefulness of cellular representations.",
+    "url": "https://proceedings.mlr.press/v306/jiang26ad.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "cellplmpretrainingofcelllanguagemodelbeyondsinglecells",
+    "title": "CellPLM: Pre-training of Cell Language Model Beyond Single Cells",
+    "venue": "ICLR 2024",
+    "year": 2024,
+    "tags": [
+      "CellPLM",
+      "Spatial Context",
+      "Cell Foundation Models"
+    ],
+    "excerpt": "Pretrains a cell-level language model using spatially resolved transcriptomes to capture cell-cell relationships.",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/173bcdbd820edbe43284e0941109ada9-Abstract-Conference.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "estimationofsinglecellandtissueperturbationeffectinspatialtranscriptomicsviaspatialcausaldisentanglement",
+    "title": "Estimation of single-cell and tissue perturbation effect in spatial transcriptomics via Spatial Causal Disentanglement",
+    "venue": "ICLR 2025",
+    "year": 2025,
+    "tags": [
+      "Celcomen",
+      "Causal Inference",
+      "Spatial Transcriptomics"
+    ],
+    "excerpt": "Models within-cell and between-cell regulation to explore spatial perturbation effects.",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/f8d8d09728100b1947d6add8ec625d56-Abstract-Conference.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Causal Inference"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "multimodalandmultiattributegenerationofsinglecellswithcfgen",
+    "title": "Multi-modal and Multi-attribute Generation of Single Cells with CFGen",
+    "venue": "ICLR 2025",
+    "year": 2025,
+    "tags": [
+      "CFGen",
+      "Generative Modeling",
+      "Multi-omics"
+    ],
+    "excerpt": "Conditional flow-based generation of discrete single-cell measurements across modalities and attributes.",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/13079a5dd5c994a7e5f0cc691e0338e8-Paper-Conference.pdf",
+    "collections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "heistagraphfoundationmodelforspatialtranscriptomicsandproteomicsdata",
+    "title": "HEIST: A Graph Foundation Model for Spatial Transcriptomics and Proteomics Data",
+    "venue": "ICLR 2026",
+    "year": 2026,
+    "tags": [
+      "HEIST",
+      "Spatial Omics",
+      "Graph Transformer"
+    ],
+    "excerpt": "Hierarchical graph foundation model integrating cellular neighborhoods and molecular networks for spatial omics.",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/6b39f802ad6ec078193e758d722fd2e0-Abstract-Conference.html",
+    "collections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "rotationagnosticimagerepresentationlearningfordigitalpathology",
+    "title": "Rotation-Agnostic Image Representation Learning for Digital Pathology",
+    "venue": "CVPR 2024",
+    "year": 2024,
+    "tags": [
+      "PathDino",
+      "Foundation Models",
+      "Rotation"
+    ],
+    "excerpt": "Learns rotation-robust pathology image features and efficient patch selection for slide analysis.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Alfasly_Rotation-Agnostic_Image_Representation_Learning_for_Digital_Pathology_CVPR_2024_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "cplipzeroshotlearningforhistopathologywithcomprehensivevisionlanguagealignment",
+    "title": "CPLIP: Zero-Shot Learning for Histopathology with Comprehensive Vision-Language Alignment",
+    "venue": "CVPR 2024",
+    "year": 2024,
+    "tags": [
+      "CPLIP",
+      "Vision-language",
+      "Zero-shot"
+    ],
+    "excerpt": "Aligns histology images and language for zero-shot pathology tasks.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Javed_CPLIP_Zero-Shot_Learning_for_Histopathology_with_Comprehensive_Vision-Language_Alignment_CVPR_2024_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Cancer Diagnosis"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "prototypebasedimagepromptingforweaklysupervisedhistopathologicalimagesegmentation",
+    "title": "Prototype-Based Image Prompting for Weakly Supervised Histopathological Image Segmentation",
+    "venue": "CVPR 2025",
+    "year": 2025,
+    "tags": [
+      "Weak Supervision",
+      "Image Prompting",
+      "Segmentation"
+    ],
+    "excerpt": "Uses prototype-based visual prompts to segment pathology images under weak supervision.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Tang_Prototype-Based_Image_Prompting_for_Weakly_Supervised_Histopathological_Image_Segmentation_CVPR_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "topocellgengeneratinghistopathologycelltopologywithadiffusionmodel",
+    "title": "TopoCellGen: Generating Histopathology Cell Topology with a Diffusion Model",
+    "venue": "CVPR 2025",
+    "year": 2025,
+    "tags": [
+      "TopoCellGen",
+      "Cell Topology",
+      "Diffusion"
+    ],
+    "excerpt": "Generates spatial cellular layouts with topological constraints for digital pathology.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Xu_TopoCellGen_Generating_Histopathology_Cell_Topology_with_a_Diffusion_Model_CVPR_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Pathology Image Synthesis"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "unsupervisedfoundationmodelagnosticslidelevelrepresentationlearning",
+    "title": "Unsupervised Foundation Model-Agnostic Slide-Level Representation Learning",
+    "venue": "CVPR 2025",
+    "year": 2025,
+    "tags": [
+      "WSI",
+      "Self-supervised Learning",
+      "Slide Representation"
+    ],
+    "excerpt": "Learns slide representations from patch features without slide-level supervision.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Lenz_Unsupervised_Foundation_Model-Agnostic_Slide-Level_Representation_Learning_CVPR_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "cpathomniaunifiedmultimodalfoundationmodelforpatchandwholeslideimageanalysisincomputationalpathology",
+    "title": "CPath-Omni: A Unified Multimodal Foundation Model for Patch and Whole Slide Image Analysis in Computational Pathology",
+    "venue": "CVPR 2025",
+    "year": 2025,
+    "tags": [
+      "CPath-Omni",
+      "WSI",
+      "Multimodal LLM"
+    ],
+    "excerpt": "Unifies patch and whole-slide pathology analysis within a multimodal language model.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_CPath-Omni_A_Unified_Multimodal_Foundation_Model_for_Patch_and_Whole_CVPR_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Cancer Diagnosis"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "multiresolutionpathologylanguagepretrainingmodelwithtextguidedvisualrepresentation",
+    "title": "Multi-Resolution Pathology-Language Pre-training Model with Text-Guided Visual Representation",
+    "venue": "CVPR 2025",
+    "year": 2025,
+    "tags": [
+      "MR-PLIP",
+      "Multi-resolution",
+      "Vision-language"
+    ],
+    "excerpt": "Learns pathology representations using image-text supervision across magnifications.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Albastaki_Multi-Resolution_Pathology-Language_Pre-training_Model_with_Text-Guided_Visual_Representation_CVPR_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Cancer Diagnosis"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "actlikeapathologisttissueawarewholeslideimagereasoning",
+    "title": "Act Like a Pathologist: Tissue-Aware Whole Slide Image Reasoning",
+    "venue": "CVPR 2026",
+    "year": 2026,
+    "tags": [
+      "HistoSelect",
+      "WSI Reasoning",
+      "Visual Grounding"
+    ],
+    "excerpt": "Uses question-conditioned tissue and patch selection for coarse-to-fine WSI reasoning.",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_Act_Like_a_Pathologist_Tissue-Aware_Whole_Slide_Image_Reasoning_CVPR_2026_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ],
+      [
+        "Computational Pathology",
+        "Cancer Diagnosis"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "mitigatingbatcheffectsinhistopathologyvialanguagemediatedrobustembeddinggeneration",
+    "title": "Mitigating Batch Effects in Histopathology via Language-Mediated Robust Embedding Generation",
+    "venue": "CVPR 2026",
+    "year": 2026,
+    "tags": [
+      "GLMP",
+      "Batch Effects",
+      "Histopathology"
+    ],
+    "excerpt": "Uses textual descriptions of histological features to mitigate batch effects in image embeddings.",
+    "url": "https://doi.org/10.1109/cvprf71909.2026.00500",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "pathdiffhistopathologyimagesynthesiswithunpairedtextandmaskconditions",
+    "title": "PathDiff: Histopathology Image Synthesis with Unpaired Text and Mask Conditions",
+    "venue": "ICCV 2025",
+    "year": 2025,
+    "tags": [
+      "PathDiff",
+      "Image Synthesis",
+      "Diffusion"
+    ],
+    "excerpt": "Synthesizes histology images conditioned on unpaired text and masks.",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Bhosale_PathDiff_Histopathology_Image_Synthesis_with_Unpaired_Text_and_Mask_Conditions_ICCV_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Pathology Image Synthesis"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "bridginglocalinductivebiasandlongrangedependencieswithpixelmambaforendtoendwholeslideimageanalysis",
+    "title": "Bridging Local Inductive Bias and Long-Range Dependencies with Pixel-Mamba for End-to-end Whole Slide Image Analysis",
+    "venue": "ICCV 2025",
+    "year": 2025,
+    "tags": [
+      "Pixel-Mamba",
+      "WSI",
+      "State Space Models"
+    ],
+    "excerpt": "Combines local inductive bias and long-range modeling in end-to-end slide analysis.",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Qiu_Bridging_Local_Inductive_Bias_and_Long-Range_Dependencies_with_Pixel-Mamba_for_ICCV_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "controllablelatentspaceaugmentationfordigitalpathology",
+    "title": "Controllable Latent Space Augmentation for Digital Pathology",
+    "venue": "ICCV 2025",
+    "year": 2025,
+    "tags": [
+      "HistAug",
+      "Data Augmentation",
+      "WSI"
+    ],
+    "excerpt": "Generates controllable latent-space augmentations for digital pathology.",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Boutaj_Controllable_Latent_Space_Augmentation_for_Digital_Pathology_ICCV_2025_paper.pdf",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "semisupervisedsegmentationofhistopathologyimageswithnoiseawaretopologicalconsistency",
+    "title": "Semi-supervised Segmentation of Histopathology Images with Noise-Aware Topological Consistency",
+    "venue": "ECCV 2024",
+    "year": 2024,
+    "tags": [
+      "Semi-supervised",
+      "Topology",
+      "Segmentation"
+    ],
+    "excerpt": "Uses noise-aware topological consistency to segment densely arranged nuclei and glands.",
+    "url": "https://doi.org/10.1007/978-3-031-73229-4_16",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "cosynthesisofhistopathologynucleiimagelabelpairsusingacontextconditionedjointdiffusionmodel",
+    "title": "Co-synthesis of Histopathology Nuclei Image-Label Pairs Using a Context-Conditioned Joint Diffusion Model",
+    "venue": "ECCV 2024",
+    "year": 2024,
+    "tags": [
+      "Nuclei",
+      "Diffusion",
+      "Image-label Synthesis"
+    ],
+    "excerpt": "Jointly synthesizes histology images and labels using nuclear spatial and textual context.",
+    "url": "https://pure.korea.ac.kr/en/publications/co-synthesis-of-histopathology-nuclei-image-label-pairs-using-a-c/",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ],
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "scalingwholeslidepathologyfoundationmodelpretrainingwithbillionsofftheshelftokens",
+    "title": "Scaling Whole-Slide Pathology Foundation Model Pretraining with Billions Off-the-Shelf Tokens",
+    "venue": "ECCV 2026",
+    "year": 2026,
+    "url": "https://doi.org/10.1007/978-3-032-37335-9_21",
+    "tags": [
+      "PathTokScale",
+      "WSI",
+      "Foundation Models"
+    ],
+    "excerpt": "Retains informative spatial tokens to scale slide-level self-supervised pretraining.",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "frommultiresolutioncellstogigapixelwholeslideimagesfoundationmodelforcomputationalpathology",
+    "title": "From Multi-Resolution Cells to Gigapixel Whole Slide Images Foundation Model for Computational Pathology",
+    "venue": "ECCV 2026",
+    "year": 2026,
+    "url": "https://doi.org/10.1007/978-3-032-36969-7_9",
+    "tags": [
+      "MRPT",
+      "Multi-resolution",
+      "WSI"
+    ],
+    "excerpt": "Models pathology features hierarchically across cellular, tissue and whole-slide scales.",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
+  },
+  {
+    "id": "pathryoshkacompressingpathologyfoundationmodelsviamultiteacherknowledgedistillationwithnestedembeddings",
+    "title": "Pathryoshka: Compressing Pathology Foundation Models via Multi-Teacher Knowledge Distillation with Nested Embeddings",
+    "venue": "ECCV 2026",
+    "year": 2026,
+    "url": "https://www.mcml.ai/publications/gbu%2B26/",
+    "tags": [
+      "Pathryoshka",
+      "Knowledge Distillation",
+      "Foundation Models"
+    ],
+    "excerpt": "Distills multiple pathology foundation models into compact models with adaptable embedding dimensions.",
+    "collections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read"
   }
 ]
