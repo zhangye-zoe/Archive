@@ -2,50 +2,86 @@
   {
     "module": "cancer",
     "category": "Breast Cancer",
-    "title": "Breast pathology · Evidence-first diagnostic workflow",
+    "title": "Breast pathology · Evidence-first diagnostic workflow | 乳腺病理：证据优先的诊断流程",
     "date": "2026-12-09",
     "summary": "An evidence-first workflow from low-power architecture to cellular morphology.",
-    "body": "1. Low power (5×): survey representative viable tissue and identify ducts (导管), lobules (小叶), stroma (间质) and the dominant growth pattern.\n\n2. Intermediate power (10×–20×): assess the epithelial–stromal interface (上皮–间质交界), invasive arrangement and subtype-specific morphology.\n\n3. Higher power (20×–40×): assess nuclear atypia (核异型性), mitotic activity (有丝分裂活性) and other relevant cellular features.\n\n4. Integrate evidence for a provisional diagnosis; separately assess applicable grade and associated findings. If the relevant interface or tissue is missing, mark the observation not assessable (无法评估) rather than absent.\n\nReference: CAP breast invasive carcinoma and DCIS protocols; WHO Classification of Tumours, Breast Tumours, 5th edition. HistoTrace diagnostic graphs are research representations, not exhaustive clinical decision rules."
+    "body": "1. Low power (5×): survey representative viable tissue and identify ducts (导管), lobules (小叶), stroma (间质) and the dominant growth pattern.\n\n2. Intermediate power (10×–20×): assess the epithelial–stromal interface (上皮–间质交界), invasive arrangement and subtype-specific morphology.\n\n3. Higher power (20×–40×): assess nuclear atypia (核异型性), mitotic activity (有丝分裂活性) and other relevant cellular features.\n\n4. Integrate evidence for a provisional diagnosis; separately assess applicable grade and associated findings. If the relevant interface or tissue is missing, mark the observation not assessable (无法评估) rather than absent.\n\nReference: CAP breast invasive carcinoma and DCIS protocols; WHO Classification of Tumours, Breast Tumours, 5th edition. HistoTrace diagnostic graphs are research representations, not exhaustive clinical decision rules.",
+    "tags": [
+      "Diagnostic Workflow",
+      "H&E",
+      "Multiscale Analysis",
+      "HistoTrace"
+    ]
   },
   {
     "module": "cancer",
     "category": "Breast Cancer",
-    "title": "Invasive breast carcinoma NST and lobular carcinoma",
+    "title": "Invasive breast carcinoma NST and lobular carcinoma | 非特殊型浸润性乳腺癌与浸润性小叶癌",
     "date": "2026-12-09",
     "summary": "Morphological distinction between invasive breast carcinoma of no special type (NST) and invasive lobular carcinoma (ILC).",
-    "body": "Invasive breast carcinoma of no special type (NST) — 非特殊型浸润性乳腺癌：irregular glands, tubules or solid nests infiltrating stroma, often with desmoplastic response. These findings support invasion but are not individually specific.\n\nInvasive lobular carcinoma (ILC) — 浸润性小叶癌：discohesive cells, single-file or targetoid infiltration. Some variants lack a classic single-file arrangement. E-cadherin and other ancillary findings may help resolve difficult cases.\n\nHistoTrace: glandular/nested architecture → assess stromal invasion; discohesive architecture → investigate single-file infiltration and invasion. Morphological features are evidence, not a guaranteed subtype label."
+    "body": "Invasive breast carcinoma of no special type (NST) — 非特殊型浸润性乳腺癌：irregular glands, tubules or solid nests infiltrating stroma, often with desmoplastic response. These findings support invasion but are not individually specific.\n\nInvasive lobular carcinoma (ILC) — 浸润性小叶癌：discohesive cells, single-file or targetoid infiltration. Some variants lack a classic single-file arrangement. E-cadherin and other ancillary findings may help resolve difficult cases.\n\nHistoTrace: glandular/nested architecture → assess stromal invasion; discohesive architecture → investigate single-file infiltration and invasion. Morphological features are evidence, not a guaranteed subtype label.",
+    "tags": [
+      "NST",
+      "ILC",
+      "Invasion",
+      "Differential Diagnosis"
+    ]
   },
   {
     "module": "cancer",
     "category": "Breast Cancer",
-    "title": "Ductal carcinoma in situ (DCIS)",
+    "title": "Ductal carcinoma in situ (DCIS) | 导管原位癌",
     "date": "2026-12-09",
     "summary": "Intraductal proliferation, architectural patterns, necrosis and assessment of invasion.",
-    "body": "DCIS is a neoplastic epithelial proliferation confined to the duct–lobular system, without established stromal invasion. Patterns include solid (实性), cribriform (筛状), papillary (乳头状) and micropapillary (微乳头状). Comedo-type necrosis (粉刺样坏死) may occur.\n\nAssess the duct–stroma interface to distinguish in situ disease from invasion. A single slide with no visible invasion does not exclude invasion elsewhere. Myoepithelial immunostains may be needed in equivocal cases.\n\nHistoTrace: duct-confined proliferation → intraductal pattern → assess stromal invasion; if an in situ component is identified, assess intraductal necrosis."
+    "body": "DCIS is a neoplastic epithelial proliferation confined to the duct–lobular system, without established stromal invasion. Patterns include solid (实性), cribriform (筛状), papillary (乳头状) and micropapillary (微乳头状). Comedo-type necrosis (粉刺样坏死) may occur.\n\nAssess the duct–stroma interface to distinguish in situ disease from invasion. A single slide with no visible invasion does not exclude invasion elsewhere. Myoepithelial immunostains may be needed in equivocal cases.\n\nHistoTrace: duct-confined proliferation → intraductal pattern → assess stromal invasion; if an in situ component is identified, assess intraductal necrosis.",
+    "tags": [
+      "DCIS",
+      "Intraductal Growth",
+      "Necrosis",
+      "Invasion"
+    ]
   },
   {
     "module": "cancer",
     "category": "Breast Cancer",
-    "title": "Special morphological patterns in breast carcinoma",
+    "title": "Special morphological patterns in breast carcinoma | 乳腺癌的特殊形态学模式",
     "date": "2026-12-09",
     "summary": "Recognition of mucinous, metaplastic and medullary-pattern morphology.",
-    "body": "Mucinous carcinoma — 黏液癌：clusters of neoplastic epithelial cells within abundant extracellular mucin. Assess extent and other components before assigning a subtype.\n\nMetaplastic carcinoma — 化生性癌：may contain spindle-cell or squamous differentiation; morphology is heterogeneous and ancillary studies may be needed to establish epithelial lineage.\n\nCarcinoma with medullary pattern — 伴髓样形态的癌：syncytial sheets, prominent lymphocytic infiltrate and high-grade nuclei. Historical reports may use medullary carcinoma; current classification treats this as a morphological pattern rather than assuming a separate special type.\n\nHistoTrace branches use these features as provisional morphological clues; report diagnosis alone does not establish their presence on a particular WSI."
+    "body": "Mucinous carcinoma — 黏液癌：clusters of neoplastic epithelial cells within abundant extracellular mucin. Assess extent and other components before assigning a subtype.\n\nMetaplastic carcinoma — 化生性癌：may contain spindle-cell or squamous differentiation; morphology is heterogeneous and ancillary studies may be needed to establish epithelial lineage.\n\nCarcinoma with medullary pattern — 伴髓样形态的癌：syncytial sheets, prominent lymphocytic infiltrate and high-grade nuclei. Historical reports may use medullary carcinoma; current classification treats this as a morphological pattern rather than assuming a separate special type.\n\nHistoTrace branches use these features as provisional morphological clues; report diagnosis alone does not establish their presence on a particular WSI.",
+    "tags": [
+      "Mucinous Carcinoma",
+      "Metaplastic Carcinoma",
+      "Medullary Pattern",
+      "Histomorphology"
+    ]
   },
   {
     "module": "cancer",
     "category": "Breast Cancer",
-    "title": "Nottingham histological grading",
+    "title": "Nottingham histological grading | 诺丁汉组织学分级",
     "date": "2026-12-09",
     "summary": "Nottingham grade: tubule formation, nuclear pleomorphism and mitotic count.",
-    "body": "For applicable invasive breast carcinomas, three components are scored 1–3: tubule formation (腺管形成), nuclear pleomorphism (核多形性), and mitotic count (有丝分裂计数).\n\nTubules: >75% = 1; 10–75% = 2; <10% = 3. Nuclear score reflects variation in nuclear size and appearance. Mitotic thresholds depend on calibrated field area and representative sampling; magnification alone is insufficient.\n\nTotal 3–5: grade 1; 6–7: grade 2; 8–9: grade 3. Do not calculate a grade when required scores are missing. Grade is not the same as stage or molecular subtype.\n\nReference: CAP invasive breast carcinoma protocol (Nottingham Histologic Score)."
+    "body": "For applicable invasive breast carcinomas, three components are scored 1–3: tubule formation (腺管形成), nuclear pleomorphism (核多形性), and mitotic count (有丝分裂计数).\n\nTubules: >75% = 1; 10–75% = 2; <10% = 3. Nuclear score reflects variation in nuclear size and appearance. Mitotic thresholds depend on calibrated field area and representative sampling; magnification alone is insufficient.\n\nTotal 3–5: grade 1; 6–7: grade 2; 8–9: grade 3. Do not calculate a grade when required scores are missing. Grade is not the same as stage or molecular subtype.\n\nReference: CAP invasive breast carcinoma protocol (Nottingham Histologic Score).",
+    "tags": [
+      "Nottingham",
+      "Tubule Formation",
+      "Nuclear Pleomorphism",
+      "Mitotic Count"
+    ]
   },
   {
     "module": "cancer",
     "category": "Breast Cancer",
-    "title": "Invasion, associated components and evidence limitations",
+    "title": "Invasion, associated components and evidence limitations | 浸润、伴随病变与证据局限性",
     "date": "2026-12-09",
     "summary": "Stromal invasion, associated in situ disease, lymphovascular invasion and the limits of slide-level evidence.",
-    "body": "Stromal invasion (间质侵犯): malignant epithelial cells extend into surrounding stroma; assess architecture and the epithelial–stromal interface. Desmoplasia is supportive but not required.\n\nLymphovascular invasion (脉管侵犯): tumor cells in endothelial-lined lymphatic or vascular spaces. Retraction artifacts can mimic LVI; uncertain findings may require ancillary assessment.\n\nDCIS may coexist with invasive carcinoma. Tumor size, margins, lymph node status and biomarkers such as ER, PR and HER2 may require other specimens, measurements or ancillary tests. Do not infer them from H&E alone.\n\nA case-level report is candidate supervision until the relevant WSI/ROI correspondence is established. Missing report information is not a negative observation."
+    "body": "Stromal invasion (间质侵犯): malignant epithelial cells extend into surrounding stroma; assess architecture and the epithelial–stromal interface. Desmoplasia is supportive but not required.\n\nLymphovascular invasion (脉管侵犯): tumor cells in endothelial-lined lymphatic or vascular spaces. Retraction artifacts can mimic LVI; uncertain findings may require ancillary assessment.\n\nDCIS may coexist with invasive carcinoma. Tumor size, margins, lymph node status and biomarkers such as ER, PR and HER2 may require other specimens, measurements or ancillary tests. Do not infer them from H&E alone.\n\nA case-level report is candidate supervision until the relevant WSI/ROI correspondence is established. Missing report information is not a negative observation.",
+    "tags": [
+      "Stromal Invasion",
+      "Lymphovascular Invasion",
+      "DCIS",
+      "Evidence Limitations"
+    ]
   },
   {
     "module": "lexicon",
