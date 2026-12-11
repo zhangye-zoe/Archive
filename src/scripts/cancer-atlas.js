@@ -1,27 +1,67 @@
 import { lungAtlas, bindLungAtlas } from './lung-atlas.js';
 import { markerAtlas, bindMarkerAtlas } from './marker-atlas.js';
-
-const organs = [
-  { id:'breast', en:'Breast', zh:'乳腺', render: null, bind: null },
-  { id:'lung', en:'Lung', zh:'肺', render: lungAtlas, bind: bindLungAtlas },
-  { id:'markers', en:'Marker &amp; Antibody Atlas', zh:'标志物与抗体', render: markerAtlas, bind: bindMarkerAtlas }
-];
-let active='breast';
-export function cancerAtlas(breastRender){
-  const organ=organs.find(o=>o.id===active)||organs[0];
-  return '<div class="organ-index" role="group" aria-label="Select atlas"><span>Atlas index</span>'+organs.map(o=>'<button type="button" data-organ-atlas="'+o.id+'" aria-pressed="'+(o.id===organ.id)+'" class="'+(o.id===organ.id?'active':'')+'">'+o.en+' <span lang="zh-Hans">'+o.zh+'</span></button>').join('')+'</div><div id="organ-atlas">'+(organ.render||breastRender)()+'</div>';
+import '../styles/cancer-library.css';
+const systems=[["Breast / 乳腺",[["breast","Breast","乳腺",[["BRCA","Breast invasive carcinoma","浸润性乳腺癌"]],["Breast Cancer"]]]],["Thoracic / 胸部",[["lung","Lung","肺",[["LUAD","Lung adenocarcinoma","肺腺癌"],["LUSC","Lung squamous cell carcinoma","肺鳞状细胞癌"]],["Lung Cancer"]],["pleura","Pleura & mesothelium","胸膜与间皮",[["MESO","Mesothelioma","间皮瘤"]],[]],["thymus","Thymus","胸腺",[["THYM","Thymoma","胸腺瘤"]],[]]]],["Digestive / 消化系统",[["esophagus","Esophagus","食管",[["ESCA","Esophageal carcinoma","食管癌"]],["Esophageal Cancer"]],["stomach","Stomach","胃",[["STAD","Stomach adenocarcinoma","胃腺癌"]],["Gastric Cancer"]],["colorectal","Colon & rectum","结肠与直肠",[["COAD","Colon adenocarcinoma","结肠腺癌"],["READ","Rectum adenocarcinoma","直肠腺癌"]],["Colorectal Cancer"]],["liver","Liver","肝",[["LIHC","Liver hepatocellular carcinoma","肝细胞癌"]],["Liver Cancer"]],["bile","Bile ducts","胆管",[["CHOL","Cholangiocarcinoma","胆管癌"]],["Bile Duct Cancer"]],["pancreas","Pancreas","胰腺",[["PAAD","Pancreatic adenocarcinoma","胰腺腺癌"]],["Pancreatic Cancer"]]]],["Urinary & male reproductive / 泌尿与男性生殖",[["kidney","Kidney","肾",[["KIRC","Kidney renal clear cell carcinoma","肾透明细胞癌"],["KIRP","Kidney renal papillary cell carcinoma","肾乳头状细胞癌"],["KICH","Kidney chromophobe","肾嫌色细胞癌"]],["Kidney Cancer"]],["bladder","Urinary bladder","膀胱",[["BLCA","Bladder urothelial carcinoma","膀胱尿路上皮癌"]],["Bladder Cancer"]],["prostate","Prostate","前列腺",[["PRAD","Prostate adenocarcinoma","前列腺腺癌"]],["Prostate Cancer"]],["testis","Testis","睾丸",[["TGCT","Testicular germ cell tumors","睾丸生殖细胞肿瘤"]],[]]]],["Female reproductive / 女性生殖系统",[["uterus","Uterine corpus","子宫体",[["UCEC","Uterine corpus endometrial carcinoma","子宫体子宫内膜癌"],["UCS","Uterine carcinosarcoma","子宫癌肉瘤"]],["Uterine Cancer"]],["cervix","Cervix","宫颈",[["CESC","Cervical squamous cell carcinoma and endocervical adenocarcinoma","宫颈鳞癌及宫颈管腺癌"]],["Cervical Cancer"]],["ovary","Ovary","卵巢",[["OV","Ovarian serous cystadenocarcinoma","卵巢浆液性囊腺癌"]],["Ovarian Cancer"]]]],["Nervous & sensory / 神经与感觉系统",[["brain","Brain","脑",[["GBM","Glioblastoma multiforme","胶质母细胞瘤"],["LGG","Brain lower grade glioma","脑低级别胶质瘤"]],["Brain Tumors"]],["eye","Eye & uvea","眼与葡萄膜",[["UVM","Uveal melanoma","葡萄膜黑色素瘤"]],[]]]],["Endocrine / 内分泌系统",[["thyroid","Thyroid","甲状腺",[["THCA","Thyroid carcinoma","甲状腺癌"]],["Thyroid Cancer"]],["adrenal","Adrenal cortex","肾上腺皮质",[["ACC","Adrenocortical carcinoma","肾上腺皮质癌"]],[]],["paraganglia","Adrenal medulla & paraganglia","肾上腺髓质与副神经节",[["PCPG","Pheochromocytoma and paraganglioma","嗜铬细胞瘤及副神经节瘤"]],[]]]],["Head, neck & skin / 头颈与皮肤",[["head-neck","Head & neck","头颈部",[["HNSC","Head and neck squamous cell carcinoma","头颈鳞状细胞癌"]],[]],["skin","Skin","皮肤",[["SKCM","Skin cutaneous melanoma","皮肤黑色素瘤"]],["Skin Cancer"]]]],["Hematolymphoid & mesenchymal / 造血淋巴与间充质",[["blood","Blood & bone marrow","血液与骨髓",[["LAML","Acute myeloid leukemia","急性髓系白血病"]],[]],["lymphoid","Lymphoid tissues","淋巴组织",[["DLBC","Lymphoid neoplasm diffuse large B-cell lymphoma","弥漫性大B细胞淋巴瘤"]],[]],["soft-tissue","Soft tissues & mesenchyme","软组织与间充质",[["SARC","Sarcoma","肉瘤"]],[]]]]];
+const subjects=[["organs","Anatomy & Pathology","解剖与病理","Organ systems, histology and cancer types / 器官系统、组织学及癌种"],["markers","Markers & Antibodies","标志物与抗体","Cell identity, molecular targets and antibody panels / 细胞身份、分子靶标及抗体组合"],["foundations","Cancer Biology Fundamentals","癌症生物学基础","Mechanisms, immunity and tumor microenvironment / 分子机制、免疫与肿瘤微环境"],["omics","Spatial & Single-cell Omics","空间与单细胞组学","Technologies, data and biological interpretation / 技术、数据与生物学解读"],["notes","Knowledge Notes","专业知识笔记","Search the complete collection of cancer notes / 检索全部癌症知识笔记"]];
+const topics={"foundations":[["cell","Cell & tissue biology","细胞与组织生物学","Cell types, differentiation, tissue organization / 细胞类型、分化及组织结构"],["genetics","Cancer genetics & epigenetics","癌症遗传与表观遗传","Oncogenes, tumor suppressors, mutations and regulation / 癌基因、抑癌基因、突变及调控"],["mechanisms","Cancer hallmarks & signaling","癌症特征与信号通路","Proliferation, apoptosis, metabolism and signaling / 增殖、凋亡、代谢及信号"],["tme","Tumor microenvironment","肿瘤微环境","Stroma, immune cells, ECM and vasculature / 基质、免疫、细胞外基质及血管"],["immunity","Cancer immunology","癌症免疫学","Immune surveillance, checkpoints and cell states / 免疫监视、检查点及细胞状态"],["metastasis","Invasion & metastasis","浸润与转移","Lymphatic spread, vascular spread and niches / 淋巴转移、血行转移及微环境"],["diagnostics","Diagnostic pathology","诊断病理学","H&E, IHC, grading and staging / 染色、分级及分期"]],"omics":[["scrna","Single-cell transcriptomics","单细胞转录组","scRNA-seq, cell annotation and trajectories / 单细胞测序、注释及轨迹"],["atac","Single-cell epigenomics","单细胞表观组学","scATAC-seq, chromatin accessibility / 染色质可及性"],["st","Spatial transcriptomics","空间转录组","Visium, Visium HD, Xenium and other platforms / 空间RNA测量技术"],["sp","Spatial proteomics","空间蛋白组","Multiplex IHC/IF, IMC, CODEX / 多重成像与蛋白检测"],["multi","Multi-omics integration","多组学整合","Paired/unpaired modalities and joint modeling / 配对与非配对模态及联合建模"],["registration","Histology–omics alignment","病理与组学配准","Registration, cell mapping and quality control / 配准、细胞映射及质控"],["analysis","Spatial analysis","空间分析","Cell neighborhoods, interactions and heterogeneity / 细胞邻域、相互作用及异质性"],["datasets","Datasets & resources","数据集与资源","Public datasets and benchmark design / 公开数据与基准设计"]]};
+const organs=systems.flatMap(([,list])=>list);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let subject='organs',organ='breast',topic={foundations:'cell',omics:'scrna'};
+const ready=o=>['breast','lung'].includes(o[0]);
+const aliases={cell:['Cell Biology','Histology','Cancer Fundamentals'],genetics:['Genetics','Molecular Biology','Molecular Mechanisms'],mechanisms:['Cancer Fundamentals','Molecular Mechanisms'],tme:['Tumor Microenvironment'],immunity:['Immunology','Cancer Immunology'],metastasis:['Invasion & Metastasis','Metastasis'],diagnostics:['Diagnostic Pathology'],scrna:['Single-cell Transcriptomics'],atac:['Single-cell Epigenomics'],st:['Spatial Transcriptomics'],sp:['Spatial Proteomics'],multi:['Multi-omics Integration'],registration:['Histology–omics Alignment'],analysis:['Spatial Analysis'],datasets:['Datasets','Public Datasets']};
+const noteList=(notes,card,title)=>'<section class="bio-notes"><div class="bio-heading"><h3>'+esc(title)+'</h3><span>'+notes.length+' notes / 篇</span></div>'+(notes.length?'<div class="entry-grid">'+notes.map(card).join('')+'</div>':'<p class="bio-empty">No notes published yet. / 暂无笔记，后续补充。</p>')+'</section>';
+const status=o=>'<span class="bio-status '+(ready(o)?'written':'')+'">'+(ready(o)?'Notes available / 已有内容':'To be added / 待补充')+'</span>';
+function organIndex(){
+return '<aside class="bio-organ-index"><div class="bio-index-header"><strong>Organ &amp; tissue index</strong><small>器官与组织索引 · '+organs.length+' groups</small></div><input id="bio-organ-search" type="search" placeholder="Organ, TCGA code, 中文…" aria-label="Search organ or TCGA code"><div id="bio-organ-list">'+systems.map(([s,list])=>'<details class="bio-system" '+(list.some(o=>o[0]===organ)||list.some(ready)?'open':'')+'><summary>'+esc(s)+' <small>'+list.length+'</small></summary>'+list.map(o=>'<button type="button" data-bio-organ="'+o[0]+'" aria-pressed="'+(o[0]===organ)+'"><span><strong>'+esc(o[1])+'</strong> <small>'+esc(o[2])+'</small><span class="bio-codes">'+o[3].map(p=>esc(p[0])).join(' · ')+'</span></span>'+(ready(o)?'<span class="bio-dot" title="Notes available" aria-label="Notes available"></span>':'')+'</button>').join('')+'</details>').join('')+'</div><p class="bio-index-foot"><a href="https://gdc.cancer.gov/resources-tcga-users/tcga-code-tables/tcga-study-abbreviations" target="_blank" rel="noopener noreferrer">TCGA project abbreviations ↗</a><br>33 projects · grouped by tissue for learning, not a formal classification.</p></aside>';
 }
-export function bindCancerAtlas(breastRender,breastBind){
-  const root=document.querySelector('#organ-atlas');
-  const buttons=[...document.querySelectorAll('[data-organ-atlas]')];
-  function mount(id){
-    const organ=organs.find(o=>o.id===id)||organs[0];
-    active=organ.id;
-    buttons.forEach(b=>{const yes=b.dataset.organAtlas===active;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',String(yes))});
-    root.innerHTML=(organ.render||breastRender)();
-    (organ.bind||breastBind)();
-  }
-  buttons.forEach(b=>b.onclick=()=>mount(b.dataset.organAtlas));
-  const organ=organs.find(o=>o.id===active)||organs[0];
-  (organ.bind||breastBind)();
+function organDetail(breastRender,notes,card){
+const o=organs.find(x=>x[0]===organ)||organs[0];
+const specific=notes.filter(n=>o[4].includes(n.category)||[o[0],o[1],o[2]].some(k=>String(n.organ||'').toLowerCase()===k.toLowerCase()));
+const projects='<details class="bio-projects"><summary>TCGA reference / 项目索引 <span>'+o[3].length+' projects</span></summary><div>'+o[3].map(([code,en,zh])=>'<a href="https://portal.gdc.cancer.gov/projects/TCGA-'+esc(code)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(code)+'</b><span>'+esc(en)+'<small>'+esc(zh)+'</small></span><span aria-hidden="true">↗</span></a>').join('')+'</div></details>';
+const placeholder='<div class="bio-outline"><div class="bio-outline-title"><h3>Knowledge outline / 知识框架</h3><span>To be added / 待补充</span></div>'+[['Normal anatomy','正常解剖结构'],['Histology & cell types','组织学与细胞类型'],['Cancer types & subtypes','癌种及组织学亚型'],['Diagnostic morphology','诊断形态学'],['Grading & staging','分级与分期'],['Molecular features & markers','分子特征与标志物'],['Slides & references','切片与参考文献']].map(([a,b],i)=>'<div><span class="bio-number">'+String(i+1).padStart(2,'0')+'</span><span>'+a+' <small>'+b+'</small></span><span class="bio-pending">—</span></div>').join('')+'</div>';
+return '<div class="bio-organ-title"><div><div class="eyebrow">Anatomy &amp; pathology / 解剖与病理</div><h2>'+esc(o[1])+' <small>'+esc(o[2])+'</small></h2></div>'+status(o)+'</div>'+projects+(o[0]==='breast'?breastRender():o[0]==='lung'?lungAtlas():placeholder)+noteList(specific,card,'Organ-specific notes / 器官专业知识');
+}
+function topicIndex(key){
+return '<aside class="bio-organ-index"><div class="bio-index-header"><strong>Topic index</strong><small>主题索引</small></div>'+topics[key].map(([id,en,zh])=>'<button class="bio-topic" type="button" data-bio-topic="'+id+'" aria-pressed="'+(topic[key]===id)+'"><strong>'+esc(en)+'</strong><small>'+esc(zh)+'</small></button>').join('')+'</aside>';
+}
+function topicDetail(key,notes,card){
+const t=topics[key].find(x=>x[0]===topic[key])||topics[key][0];
+const found=notes.filter(n=>(aliases[t[0]]||[]).includes(n.category));
+return '<div class="bio-organ-title"><div><div class="eyebrow">'+esc(subjects.find(s=>s[0]===key)[1])+'</div><h2>'+esc(t[1])+' <small>'+esc(t[2])+'</small></h2></div><span class="bio-status '+(found.length?'written':'')+'">'+(found.length?'Notes available / 已有内容':'To be added / 待补充')+'</span></div><p class="bio-topic-desc">'+esc(t[3])+'</p>'+noteList(found,card,'Knowledge notes / 专业知识笔记');
+}
+function notesPage(notes,card){
+const cats=[...new Set(notes.map(n=>n.category))].sort();
+return '<div class="bio-all-notes"><div class="bio-heading"><h3>All cancer notes / 全部癌症知识笔记</h3><span>'+notes.length+' notes</span></div><div class="toolbar"><input type="search" id="bio-note-search" placeholder="Search English or Chinese…" aria-label="Search notes"><select id="bio-note-category" aria-label="Note category"><option value="">All categories / 全部分类</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div><div class="entry-grid" id="bio-all-results">'+notes.map(card).join('')+'</div></div>';
+}
+function content(breastRender,notes,card){
+if(subject==='markers')return markerAtlas();
+if(subject==='notes')return notesPage(notes,card);
+if(subject==='organs')return '<div class="bio-layout">'+organIndex()+'<div id="bio-detail" class="bio-detail">'+organDetail(breastRender,notes,card)+'</div></div>';
+return '<div class="bio-layout">'+topicIndex(subject)+'<div id="bio-detail" class="bio-detail">'+topicDetail(subject,notes,card)+'</div></div>';
+}
+export function cancerAtlas(breastRender,notes=[],card=()=> ''){
+return '<section class="bio-library"><div class="bio-nav" role="group" aria-label="Knowledge sections">'+subjects.map(([id,en,zh,desc],i)=>'<button type="button" data-bio-subject="'+id+'" aria-pressed="'+(id===subject)+'"><span class="bio-nav-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(en)+'</strong><small>'+esc(zh)+'</small></span></button>').join('')+'</div><div class="bio-section-desc" id="bio-section-desc">'+esc(subjects.find(s=>s[0]===subject)[3])+'</div><div id="bio-content">'+content(breastRender,notes,card)+'</div></section>';
+}
+export function bindCancerAtlas(breastRender,breastBind,notes=[],card=()=> ''){
+const root=document.querySelector('.bio-library');if(!root)return;
+const panel=root.querySelector('#bio-content');
+function bindOrganDetail(){if(organ==='breast')breastBind();if(organ==='lung')bindLungAtlas()}
+function bindContent(){
+if(subject==='markers'){bindMarkerAtlas();return}
+if(subject==='notes'){
+const q=panel.querySelector('#bio-note-search'),cat=panel.querySelector('#bio-note-category');
+function render(){const found=notes.filter(n=>(!cat.value||n.category===cat.value)&&JSON.stringify(n).toLowerCase().includes(q.value.trim().toLowerCase()));panel.querySelector('#bio-all-results').innerHTML=found.length?found.map(card).join(''):'<p class="bio-empty">No matching notes / 未找到匹配笔记</p>'}
+q.oninput=cat.onchange=render;return;
+}
+const detail=panel.querySelector('#bio-detail');
+if(subject==='organs'){
+const buttons=[...panel.querySelectorAll('[data-bio-organ]')],search=panel.querySelector('#bio-organ-search');
+const details=[...panel.querySelectorAll('.bio-system')];let openBefore=null;
+search.oninput=()=>{const q=search.value.trim().toLowerCase();if(q&&!openBefore)openBefore=details.map(d=>d.open);buttons.forEach(b=>{const o=organs.find(x=>x[0]===b.dataset.bioOrgan);b.hidden=!JSON.stringify(o).toLowerCase().includes(q)});details.forEach((d,i)=>{d.hidden=!Array.from(d.querySelectorAll('button')).some(b=>!b.hidden);if(q&&!d.hidden)d.open=true;else if(!q&&openBefore)d.open=openBefore[i]});if(!q)openBefore=null};
+buttons.forEach(b=>b.onclick=()=>{organ=b.dataset.bioOrgan;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));detail.innerHTML=organDetail(breastRender,notes,card);bindOrganDetail()});bindOrganDetail();return;
+}
+const buttons=[...panel.querySelectorAll('[data-bio-topic]')];
+buttons.forEach(b=>b.onclick=()=>{topic[subject]=b.dataset.bioTopic;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));detail.innerHTML=topicDetail(subject,notes,card)});
+}
+root.querySelectorAll('[data-bio-subject]').forEach(b=>b.onclick=()=>{subject=b.dataset.bioSubject;root.querySelectorAll('[data-bio-subject]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelector('#bio-section-desc').textContent=subjects.find(s=>s[0]===subject)[3];panel.innerHTML=content(breastRender,notes,card);bindContent()});bindContent();
 }
