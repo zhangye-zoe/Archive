@@ -23,7 +23,13 @@
       "value": "A core baseline for feature extraction and pathology representation learning.",
       "caution": "Downstream performance depends heavily on aggregation and task-specific evaluation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "awholeslidefoundationmodelfordigitalpathologyfromrealworlddata",
@@ -49,7 +55,13 @@
       "value": "Important for moving beyond isolated patch encoders toward WSI-level modeling.",
       "caution": "Real-world scale is powerful but requires careful assessment of cohort and site bias."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "afoundationmodelforclinicalgradecomputationalpathologyandrarecancersdetection",
@@ -68,10 +80,6 @@
       [
         "Computational Pathology",
         "Pathology Foundation Models"
-      ],
-      [
-        "Computational Pathology",
-        "Clinical Prediction"
       ]
     ],
     "note": {
@@ -80,7 +88,17 @@
       "value": "A key reference for clinical transfer and rare disease performance.",
       "caution": "Rare cancer evaluation should be examined for prevalence, annotation quality, and external validation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ],
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ]
+    ]
   },
   {
     "id": "apathologyfoundationmodelforcancerdiagnosisandprognosisprediction",
@@ -106,6 +124,19 @@
       [
         "Computational Pathology",
         "Pathology Foundation Models"
+      ]
+    ],
+    "note": {
+      "question": "Can one pathology foundation model support cancer diagnosis, molecular prediction, and prognosis?",
+      "method": "Learns generalizable pathology image features and evaluates across multiple cancer tasks.",
+      "value": "Very relevant for linking morphology with phenotype and clinical outcome.",
+      "caution": "Need to separate representation strength from task-specific clinical label quality."
+    },
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
       ],
       [
         "Computational Pathology",
@@ -127,14 +158,7 @@
         "Pathology Omics",
         "Pathology Biomarkers"
       ]
-    ],
-    "note": {
-      "question": "Can one pathology foundation model support cancer diagnosis, molecular prediction, and prognosis?",
-      "method": "Learns generalizable pathology image features and evaluates across multiple cancer tasks.",
-      "value": "Very relevant for linking morphology with phenotype and clinical outcome.",
-      "caution": "Need to separate representation strength from task-specific clinical label quality."
-    },
-    "status": "To read"
+    ]
   },
   {
     "id": "amultimodalwholeslidefoundationmodelforpathology",
@@ -156,6 +180,19 @@
     "excerpt": "A multimodal WSI foundation model for diagnosis, prognosis, and biomarker-related pathology tasks.",
     "url": "https://www.nature.com/articles/s41591-025-03982-3",
     "collections": [
+      [
+        "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {
+      "question": "Can multimodal pretraining improve WSI-level pathology representations?",
+      "method": "Combines whole-slide modeling with multimodal supervision and patient-level prediction.",
+      "value": "Important for future Pathology Omics systems that fuse images, text, and molecular signals.",
+      "caution": "Need to check which modality contributes to each downstream gain."
+    },
+    "status": "To read",
+    "legacyCollections": [
       [
         "Computational Pathology",
         "Pathology Foundation Models"
@@ -188,14 +225,7 @@
         "Pathology Omics",
         "Liquid Biopsies"
       ]
-    ],
-    "note": {
-      "question": "Can multimodal pretraining improve WSI-level pathology representations?",
-      "method": "Combines whole-slide modeling with multimodal supervision and patient-level prediction.",
-      "value": "Important for future Pathology Omics systems that fuse images, text, and molecular signals.",
-      "caution": "Need to check which modality contributes to each downstream gain."
-    },
-    "status": "To read"
+    ]
   },
   {
     "id": "avisuallanguagefoundationmodelforcomputationalpathology",
@@ -214,6 +244,19 @@
     "collections": [
       [
         "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {
+      "question": "Can paired histology images and captions produce transferable pathology semantics?",
+      "method": "Uses contrastive image text pretraining over large pathology image-caption collections.",
+      "value": "A key baseline for retrieval, zero-shot learning, and language-grounded pathology.",
+      "caution": "Caption quality and concept coverage shape the boundaries of zero-shot behavior."
+    },
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Language Models"
       ],
       [
@@ -224,14 +267,7 @@
         "Computational Pathology",
         "WSI Retrieval"
       ]
-    ],
-    "note": {
-      "question": "Can paired histology images and captions produce transferable pathology semantics?",
-      "method": "Uses contrastive image text pretraining over large pathology image-caption collections.",
-      "value": "A key baseline for retrieval, zero-shot learning, and language-grounded pathology.",
-      "caution": "Caption quality and concept coverage shape the boundaries of zero-shot behavior."
-    },
-    "status": "To read"
+    ]
   },
   {
     "id": "amultimodalgenerativeaicopilotforhumanpathology",
@@ -254,6 +290,19 @@
     "collections": [
       [
         "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {
+      "question": "Can a multimodal language model assist users with diverse pathology visual reasoning tasks?",
+      "method": "Adapts a pathology vision encoder and fine tunes with large visual-language instruction data.",
+      "value": "Highly relevant for reasoning segmentation and pathology assistant design.",
+      "caution": "Clinical use requires strong evidence grounding, uncertainty handling, and expert oversight."
+    },
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Language Models"
       ],
       [
@@ -272,14 +321,7 @@
         "Computational Pathology",
         "Report Generation"
       ]
-    ],
-    "note": {
-      "question": "Can a multimodal language model assist users with diverse pathology visual reasoning tasks?",
-      "method": "Adapts a pathology vision encoder and fine tunes with large visual-language instruction data.",
-      "value": "Highly relevant for reasoning segmentation and pathology assistant design.",
-      "caution": "Clinical use requires strong evidence grounding, uncertainty handling, and expert oversight."
-    },
-    "status": "To read"
+    ]
   },
   {
     "id": "avisuallanguagefoundationmodelforpathologyimageanalysisusingmedicaltwitter",
@@ -296,7 +338,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Pathology Language Models"
+        "Multimodal Learning & Visual Reasoning"
       ]
     ],
     "note": {
@@ -305,7 +347,13 @@
       "value": "Useful historical reference for pathology VLM pretraining data design.",
       "caution": "Social-media data may be noisy and biased toward educational examples."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Language Models"
+      ]
+    ]
   },
   {
     "id": "anagenticframeworkforautonomousscientificdiscoveryincancerpathology",
@@ -324,11 +372,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Pathology Agents"
-      ],
-      [
-        "Pathology Omics",
-        "Spatial Oncology"
+        "Multimodal Learning & Visual Reasoning"
       ]
     ],
     "note": {
@@ -337,7 +381,17 @@
       "value": "A key reference for agentic pathology and future AI research assistants.",
       "caution": "Generated concepts need human verification and robust reproducibility testing."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Agents"
+      ],
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ]
+    ]
   },
   {
     "id": "amultimodalknowledgeenhancedwholeslidepathologyfoundationmodel",
@@ -355,11 +409,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Pathology Agents"
-      ],
-      [
-        "Pathology Omics",
-        "Visual Omics Models"
+        "Multimodal Learning & Visual Reasoning"
       ]
     ],
     "note": {
@@ -368,7 +418,17 @@
       "value": "Relevant for agent systems that need retrieval and structured biomedical knowledge.",
       "caution": "Knowledge quality, update mechanisms, and hallucination control are critical."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Agents"
+      ],
+      [
+        "Pathology Omics",
+        "Visual Omics Models"
+      ]
+    ]
   },
   {
     "id": "benchmarkingfoundationmodelsasfeatureextractorsforweaklysupervisedcomputationalpathology",
@@ -388,6 +448,19 @@
     "collections": [
       [
         "Computational Pathology",
+        "Histopathological Image Analysis"
+      ]
+    ],
+    "note": {
+      "question": "Which pretrained pathology features work reliably in weakly supervised WSI tasks?",
+      "method": "Benchmarks foundation models as feature extractors under weak supervision.",
+      "value": "Useful for selecting encoders before segmentation or MIL evidence modeling.",
+      "caution": "Feature extractor benchmarks may not predict performance in dense mask tasks."
+    },
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Segmentation"
       ],
       [
@@ -398,14 +471,7 @@
         "Computational Pathology",
         "Multiple Instance Learning"
       ]
-    ],
-    "note": {
-      "question": "Which pretrained pathology features work reliably in weakly supervised WSI tasks?",
-      "method": "Benchmarks foundation models as feature extractors under weak supervision.",
-      "value": "Useful for selecting encoders before segmentation or MIL evidence modeling.",
-      "caution": "Feature extractor benchmarks may not predict performance in dense mask tasks."
-    },
-    "status": "To read"
+    ]
   },
   {
     "id": "pancancerintegrativehistologygenomicanalysisviamultimodaldeeplearning",
@@ -420,6 +486,23 @@
     "excerpt": "A pan-cancer multimodal survival modeling framework that integrates whole-slide pathology images and molecular profiles to improve prognosis prediction and identify interpretable image-omic correlates of patient risk.",
     "url": "https://doi.org/10.1016/j.ccell.2022.07.004",
     "collections": [
+      [
+        "Computational Pathology",
+        "Pathology–Omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
+      "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
+      "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
+      "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
+      "noteFile": "notes/porpoise.pdf",
+      "completed": true,
+      "completedDate": "2026-05-18",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed",
+    "legacyCollections": [
       [
         "Computational Pathology",
         "Clinical Prediction"
@@ -448,18 +531,7 @@
         "Computational Biology",
         "Pathology and Omics"
       ]
-    ],
-    "note": {
-      "question": "Can whole-slide pathology images and genomic profiles be jointly modeled to improve cancer prognosis and discover interpretable image-omic biomarkers?",
-      "method": "Uses weakly supervised WSI modeling, molecular feature modeling, and multimodal fusion to predict survival risk across 14 cancer types.",
-      "value": "A foundational reference for pathology-omics prognosis modeling and interpretable multimodal survival analysis.",
-      "caution": "This paper is Cancer Cell rather than Nature Portfolio, but it is highly relevant as an image-omics benchmark and finished reading note.",
-      "noteFile": "notes/porpoise.pdf",
-      "completed": true,
-      "completedDate": "2026-05-18",
-      "completedLabel": "PDF note"
-    },
-    "status": "Completed"
+    ]
   },
   {
     "id": "realworlddeploymentofafinetunedpathologyfoundationmodel",
@@ -477,11 +549,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Clinical Prediction"
-      ],
-      [
-        "Computational Pathology",
-        "Reliable Pathology AI"
+        "Clinical Prediction & Prognosis"
       ]
     ],
     "note": {
@@ -490,7 +558,17 @@
       "value": "Useful for understanding the gap between benchmark performance and deployment value.",
       "caution": "Deployment success depends on workflow integration and prospective evaluation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Clinical Prediction"
+      ],
+      [
+        "Computational Pathology",
+        "Reliable Pathology AI"
+      ]
+    ]
   },
   {
     "id": "aclinicalbenchmarkofpublicselfsupervisedpathologyfoundationmodels",
@@ -509,11 +587,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Reliable Pathology AI"
-      ],
-      [
-        "Computational Pathology",
-        "Stain Transfer"
+        "Histopathological Image Analysis"
       ]
     ],
     "note": {
@@ -522,7 +596,17 @@
       "value": "Important for model selection and reproducible comparison.",
       "caution": "Benchmark composition can strongly affect model ranking."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Reliable Pathology AI"
+      ],
+      [
+        "Computational Pathology",
+        "Stain Transfer"
+      ]
+    ]
   },
   {
     "id": "amultimodalfoundationmodelofspatialtranscriptomicsandhistologyforbiologicaldiscoveryandclinicalprediction",
@@ -537,6 +621,23 @@
     "excerpt": "A spatial transcriptomics and histology foundation model trained on 1.2 million paired ST-H&E spots across 18 organs for spatial domain discovery, virtual ST prediction, and clinical outcome prediction.",
     "url": "https://arxiv.org/abs/2604.03630",
     "collections": [
+      [
+        "Spatial Biology",
+        "Histology–Omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
+      "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
+      "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
+      "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
+      "noteFile": "notes/STORM.pdf",
+      "completed": true,
+      "completedDate": "2026-05-19",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed",
+    "legacyCollections": [
       [
         "Pathology Omics",
         "Histology Spatial Omics"
@@ -569,18 +670,7 @@
         "Computational Biology",
         "Pathology and Omics"
       ]
-    ],
-    "note": {
-      "question": "Can H&E and spatial transcriptomics be unified into a spatially aware foundation model for discovery and clinical prediction?",
-      "method": "Uses hierarchical spot-level H&E and ST encoders plus a spatial encoder trained with multimodal masked pretraining.",
-      "value": "Important for connecting morphology, spatial molecular context, virtual ST prediction, immunotherapy response, and patient outcomes.",
-      "caution": "This is an arXiv work in progress, so final claims and benchmarking details should be updated after peer review.",
-      "noteFile": "notes/STORM.pdf",
-      "completed": true,
-      "completedDate": "2026-05-19",
-      "completedLabel": "PDF note"
-    },
-    "status": "Completed"
+    ]
   },
   {
     "id": "systematicallydecodingpathologicalmorphologiesandmolecularprofileswithunifiedmultimodalembedding",
@@ -595,6 +685,23 @@
     "excerpt": "A unified and interpretable multimodal embedding framework for cross-modality inference and integration between multilevel pathological morphologies and multilayer molecular profiles.",
     "url": "https://www.nature.com/articles/s41592-026-03070-5",
     "collections": [
+      [
+        "Computational Pathology",
+        "Pathology–Omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
+      "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
+      "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
+      "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
+      "noteFile": "notes/MultiEmbed.pdf",
+      "completed": true,
+      "completedDate": "2026-05-19",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed",
+    "legacyCollections": [
       [
         "Pathology Omics",
         "Histology Spatial Omics"
@@ -635,18 +742,7 @@
         "Computational Biology",
         "Pathology and Omics"
       ]
-    ],
-    "note": {
-      "question": "Can pathology morphology and multilayer molecular profiles be aligned in a unified embedding space for inference and biological interpretation?",
-      "method": "Uses morphology features from pathology tiles and molecular features from multi-omics data, aligned by self-supervised contrastive learning with reconstruction constraints.",
-      "value": "A strong reference for morphology-to-molecule inference, multimodal integration, spatial clustering, prognosis modeling, and trajectory analysis.",
-      "caution": "Cross-modality predictions should be checked across cancer types, molecular layers, external cohorts, and downstream clinical settings.",
-      "noteFile": "notes/MultiEmbed.pdf",
-      "completed": true,
-      "completedDate": "2026-05-19",
-      "completedLabel": "PDF note"
-    },
-    "status": "Completed"
+    ]
   },
   {
     "id": "avisualomicsfoundationmodeltobridgehistopathologywithspatialtranscriptomics",
@@ -668,6 +764,23 @@
     "excerpt": "A visual omics foundation model and platform for alignment, annotation, deconvolution, retrieval, and spatial gene expression prediction.",
     "url": "https://www.nature.com/articles/s41592-025-02707-1",
     "collections": [
+      [
+        "Spatial Biology",
+        "Histology–Omics Integration"
+      ]
+    ],
+    "note": {
+      "question": "Can routine H&E histology be aligned with spatial transcriptomics at scale?",
+      "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences from large-scale spatial transcriptomics data.",
+      "value": "A central reference for Pathology Omics, histology-guided molecular inference, and visual-omics foundation modeling.",
+      "caution": "Predicted spatial molecular maps should be interpreted as model-estimated molecular layers and validated against measured assays.",
+      "noteFile": "notes/OmiCLIP.pdf",
+      "completed": true,
+      "completedDate": "2026-05-19",
+      "completedLabel": "PDF note"
+    },
+    "status": "Completed",
+    "legacyCollections": [
       [
         "Pathology Omics",
         "Histology Spatial Omics"
@@ -696,18 +809,7 @@
         "Computational Biology",
         "Pathology and Omics"
       ]
-    ],
-    "note": {
-      "question": "Can routine H&E histology be aligned with spatial transcriptomics at scale?",
-      "method": "Uses contrastive pretraining on paired histology patches and transcriptomic gene sentences from large-scale spatial transcriptomics data.",
-      "value": "A central reference for Pathology Omics, histology-guided molecular inference, and visual-omics foundation modeling.",
-      "caution": "Predicted spatial molecular maps should be interpreted as model-estimated molecular layers and validated against measured assays.",
-      "noteFile": "notes/OmiCLIP.pdf",
-      "completed": true,
-      "completedDate": "2026-05-19",
-      "completedLabel": "PDF note"
-    },
-    "status": "Completed"
+    ]
   },
   {
     "id": "hespotexadualstreamdeeplearningframeworkforspotlevelexpressionprediction",
@@ -723,8 +825,8 @@
     "url": "https://www.nature.com/articles/s43588-026-00992-0",
     "collections": [
       [
-        "Pathology Omics",
-        "Histology Spatial Omics"
+        "Spatial Biology",
+        "Histology–Omics Integration"
       ]
     ],
     "note": {
@@ -733,7 +835,13 @@
       "value": "Useful for evaluating morphology-driven gene expression prediction.",
       "caution": "Performance should be checked across organs, platforms, and external tissue cohorts."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ]
+    ]
   },
   {
     "id": "standardizedmetricsforassessmentandreproducibilityofimagingbasedspatialomics",
@@ -750,12 +858,8 @@
     "url": "https://www.nature.com/articles/s41587-025-02811-9",
     "collections": [
       [
-        "Pathology Omics",
-        "Histology Spatial Omics"
-      ],
-      [
-        "Computational Biology",
-        "Spatial Omics"
+        "Spatial Biology",
+        "Spatial Transcriptomics"
       ]
     ],
     "note": {
@@ -764,7 +868,17 @@
       "value": "A useful companion for evaluating histology spatial omics papers.",
       "caution": "Metrics should be aligned with biological goals, not optimized in isolation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Pathology Omics",
+        "Histology Spatial Omics"
+      ],
+      [
+        "Computational Biology",
+        "Spatial Omics"
+      ]
+    ]
   },
   {
     "id": "smmileenablesaccuratespatialquantificationindigitalpathology",
@@ -780,8 +894,8 @@
     "url": "https://www.nature.com/articles/s43018-025-01060-8",
     "collections": [
       [
-        "Pathology Omics",
-        "Spatial Oncology"
+        "Cancer Biology",
+        "Tumor Microenvironment"
       ]
     ],
     "note": {
@@ -790,7 +904,13 @@
       "value": "Useful for tumor microenvironment and spatial biomarker studies.",
       "caution": "Spatial measurements need robust region definitions and external validation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ]
+    ]
   },
   {
     "id": "singlecellandspatiallyresolvedomicsrevealdiseasemicroenvironments",
@@ -806,8 +926,8 @@
     "url": "https://www.nature.com/articles/s41467-025-66706-8",
     "collections": [
       [
-        "Pathology Omics",
-        "Spatial Oncology"
+        "Spatial Biology",
+        "Spatial Niches & Cell–Cell Communication"
       ]
     ],
     "note": {
@@ -816,7 +936,13 @@
       "value": "A useful biological template for Pathology Omics interpretation.",
       "caution": "Spatial patterns can be sensitive to sampling and annotation resolution."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Pathology Omics",
+        "Spatial Oncology"
+      ]
+    ]
   },
   {
     "id": "cellposeageneralistalgorithmforcellularsegmentation",
@@ -833,7 +959,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Nuclei Segmentation"
+        "Cellular Morphology & Segmentation"
       ]
     ],
     "note": {
@@ -842,7 +968,13 @@
       "value": "The foundational paper of the Cellpose family and a must-read baseline for generalist biological image segmentation.",
       "caution": "Out-of-the-box generalization is strong, but domain-specific pathology nuclei may still require validation or fine-tuning."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ]
   },
   {
     "id": "cellpose20howtotrainyourownmodel",
@@ -859,7 +991,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Nuclei Segmentation"
+        "Cellular Morphology & Segmentation"
       ]
     ],
     "note": {
@@ -868,7 +1000,13 @@
       "value": "Important for practical biological image analysis where annotation style, tissue type, and image modality vary.",
       "caution": "Custom training quality depends on representative user annotations and careful inspection of failure cases."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ]
   },
   {
     "id": "cellpose3oneclickimagerestorationforimprovedcellularsegmentation",
@@ -885,7 +1023,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Nuclei Segmentation"
+        "Cellular Morphology & Segmentation"
       ]
     ],
     "note": {
@@ -894,7 +1032,13 @@
       "value": "Useful for noisy, blurry, low-resolution, and anisotropic microscopy or nuclei images.",
       "caution": "Restored images should be treated as preprocessing outputs and checked against biological morphology."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ]
   },
   {
     "id": "cellposesamsuperhumangeneralizationforcellularsegmentation",
@@ -911,7 +1055,7 @@
     "collections": [
       [
         "Computational Pathology",
-        "Nuclei Segmentation"
+        "Cellular Morphology & Segmentation"
       ]
     ],
     "note": {
@@ -920,7 +1064,13 @@
       "value": "Represents the newest Cellpose direction and should be tracked as the current frontier of the Cellpose series.",
       "caution": "As of this update, the paper is a bioRxiv preprint, so final peer-reviewed claims and benchmarks should be checked later."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Nuclei Segmentation"
+      ]
+    ]
   },
   {
     "id": "deepgenerativemodelingforsinglecelltranscriptomics",
@@ -937,7 +1087,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Transcriptomics"
       ]
     ],
     "note": {
@@ -946,7 +1096,13 @@
       "value": "Classic foundation for later scvi-tools models, including totalVI and MultiVI.",
       "caution": "It is not a multi-omics integrator by itself, but it is essential background for modern generative integration."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "fastsensitiveandaccurateintegrationofsinglecelldatawithharmony",
@@ -963,7 +1119,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Transcriptomics"
       ]
     ],
     "note": {
@@ -972,7 +1128,13 @@
       "value": "Classic baseline for integration and batch correction, even beyond strict Nature-subjournal multi-omics papers.",
       "caution": "Batch mixing does not guarantee modality-aware or mechanistically interpretable integration."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "singlecelltranscriptomicandchromatinaccessibilityprofilingredefinecellularheterogeneityintheadulthumankidney",
@@ -989,7 +1151,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -998,7 +1160,13 @@
       "value": "Useful biological case study for evaluating whether integration preserves regulatory cell-state information.",
       "caution": "This is an application atlas rather than a general integration algorithm."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "jointprobabilisticmodelingofsinglecellmultiomicdatawithtotalvi",
@@ -1015,7 +1183,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -1024,7 +1192,13 @@
       "value": "Classic reference for RNA-protein multimodal integration and protein prediction.",
       "caution": "Best suited to jointly measured RNA-protein data rather than fully unpaired modality alignment."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "multiomicssinglecelldataintegrationandregulatoryinferencewithglue",
@@ -1042,11 +1216,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
-      ],
-      [
-        "Computational Biology",
-        "Gene Regulatory Networks"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -1055,7 +1225,17 @@
       "value": "Strong baseline for unpaired RNA and ATAC integration with regulatory interpretation.",
       "caution": "Good alignment does not necessarily imply good temporal or causal modeling."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ],
+      [
+        "Computational Biology",
+        "Gene Regulatory Networks"
+      ]
+    ]
   },
   {
     "id": "multivideepgenerativemodelfortheintegrationofmultimodaldata",
@@ -1072,7 +1252,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -1081,7 +1261,13 @@
       "value": "Important for realistic single-cell datasets where not every modality is measured everywhere.",
       "caution": "Imputation quality should be evaluated separately from visual embedding quality."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "histopathologyimagespredictmultiomicsaberrationsandprognosesincolorectalcancerpatients",
@@ -1097,8 +1283,8 @@
     "url": "https://www.nature.com/articles/s41467-023-37179-4",
     "collections": [
       [
-        "Computational Biology",
-        "Multi-omics Integration"
+        "Computational Pathology",
+        "Pathology–Omics Integration"
       ]
     ],
     "note": {
@@ -1107,7 +1293,13 @@
       "value": "Useful bridge paper between multi-omics integration and computational pathology.",
       "caution": "Prediction from morphology needs careful external validation and cancer-type-specific interpretation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "dictionarylearningforintegrativemultimodalandscalablesinglecellanalysis",
@@ -1124,7 +1316,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -1133,7 +1325,13 @@
       "value": "Important practical reference for atlas-scale multimodal integration.",
       "caution": "Performance depends on the quality and coverage of the bridge reference."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "benchmarkingalgorithmsforsinglecellmultiomicspredictionandintegration",
@@ -1150,7 +1348,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -1159,7 +1357,13 @@
       "value": "Useful for choosing baselines and understanding method limitations.",
       "caution": "Benchmark rankings can change with preprocessing, metric choice and task definition."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "multitaskbenchmarkingofsinglecellmultimodalomicsintegrationmethods",
@@ -1176,7 +1380,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Multi-omics Integration"
+        "Single-cell Multi-omics"
       ]
     ],
     "note": {
@@ -1185,7 +1389,13 @@
       "value": "Strong current reference for fair comparison and task-specific method selection.",
       "caution": "Use the benchmark as guidance, not a substitute for dataset-specific validation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Multi-omics Integration"
+      ]
+    ]
   },
   {
     "id": "rnavelocityofsinglecells",
@@ -1202,7 +1412,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1211,7 +1421,13 @@
       "value": "The foundational paper that introduced RNA velocity and established unspliced-to-spliced dynamics as a source of directional information.",
       "caution": "The original formulation relies on steady-state and shared-kinetics assumptions that can be violated in transient or heterogeneous systems."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "generalizingrnavelocitytotransientcellstatesthroughdynamicalmodeling",
@@ -1228,7 +1444,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1237,7 +1453,13 @@
       "value": "Essential starting point for modern RNA velocity and latent-time modeling.",
       "caution": "Velocity still depends on kinetic assumptions and data preprocessing choices."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "unitvelotemporallyunifiedrnavelocityreinforcessinglecelltrajectoryinference",
@@ -1254,7 +1476,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1263,7 +1485,13 @@
       "value": "Good comparison point for methods that stabilize velocity directions.",
       "caution": "Direction inference can still be sensitive to trajectory structure and preprocessing."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "variationalmixturesofodesforinferringcellulargeneexpressiondynamics",
@@ -1280,7 +1508,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1289,7 +1517,13 @@
       "value": "Classic non-Nature method worth keeping because it is closely related to MultiVeloVAE and dynamic state prediction.",
       "caution": "ODE assumptions and branching design should be compared with more recent multiomic models."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "cellrankfordirectedsinglecellfatemapping",
@@ -1306,7 +1540,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1319,7 +1553,13 @@
       "completedDate": "2026-06-03",
       "completedLabel": "PDF note"
     },
-    "status": "Completed"
+    "status": "Completed",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "pyrovelocityprobabilisticrnavelocityinferencefromsinglecelldata",
@@ -1336,7 +1576,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1345,7 +1585,13 @@
       "value": "Useful for reading velocity predictions as distributions rather than deterministic arrows.",
       "caution": "Preprint status and benchmark coverage should be checked before treating it as a standard baseline."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "multiomicsinglecellvelocitymodelsepigenometranscriptomeinteractionsandimprovescellfateprediction",
@@ -1362,7 +1608,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1371,7 +1617,13 @@
       "value": "Key multimodal velocity paper for ATAC-to-RNA temporal relationships.",
       "caution": "Requires assumptions about regulatory ordering and paired multiome data quality."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "graphveloallowsaccurateinferenceofmultimodalvelocitiesandmolecularmechanismsforsinglecells",
@@ -1388,7 +1640,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1397,7 +1649,13 @@
       "value": "Useful for comparing dynamic graph models with latent-time approaches.",
       "caution": "Graph construction can strongly affect inferred direction and downstream interpretation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "deepvelodeeplearningextendsrnavelocitytomultilineagesystemswithcellspecifickinetics",
@@ -1414,7 +1672,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1423,7 +1681,13 @@
       "value": "Useful for complex multi-lineage systems where fixed kinetics are unrealistic.",
       "caution": "Deep learning flexibility can improve fit but may complicate mechanistic interpretation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "deepgenerativemodelingoftranscriptionaldynamicsforrnavelocityanalysisinsinglecells",
@@ -1440,7 +1704,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1449,7 +1713,13 @@
       "value": "Important modern baseline for probabilistic RNA velocity.",
       "caution": "Interpretation should consider model assumptions and uncertainty estimates."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "arelayvelocitymodelinferscelldependentrnavelocity",
@@ -1466,7 +1736,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1475,7 +1745,13 @@
       "value": "Strong reference for moving beyond global kinetic assumptions.",
       "caution": "Model flexibility should be balanced against overfitting and interpretability."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "multivariatestochasticmodelingfortranscriptionaldynamicswithcellspecificlatenttimeusingsdevelo",
@@ -1492,7 +1768,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1501,7 +1777,13 @@
       "value": "Important for comparing deterministic ODE velocity models with explicitly stochastic dynamical formulations.",
       "caution": "The inferred stochastic dynamics remain dependent on latent-time estimation and model specification."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "cellrank2unifiedfatemappinginmultiviewsinglecelldata",
@@ -1518,7 +1800,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1531,7 +1813,13 @@
       "completedDate": "2026-06-03",
       "completedLabel": "PDF note"
     },
-    "status": "Completed"
+    "status": "Completed",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "tivelornavelocityestimationleveragingclusterleveltrajectoryinference",
@@ -1548,7 +1836,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1557,7 +1845,13 @@
       "value": "Useful for comparing local kinetic models with trajectory-guided velocity.",
       "caution": "Cluster granularity and trajectory inference quality can influence final velocity."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "multiomicrelayvelocitymodelinguncoversdynamicchromatintranscriptionregulationacrosscellstates",
@@ -1574,7 +1868,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1583,7 +1877,13 @@
       "value": "Especially relevant for asynchronous chromatin-to-transcription regulation and local regulatory lag modeling.",
       "caution": "Relay-neighbor selection and inferred kinetic parameters require careful biological validation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "storieslearningcellfatelandscapesfromspatialtranscriptomicsusingoptimaltransport",
@@ -1599,8 +1899,8 @@
     "url": "https://www.nature.com/articles/s41592-025-02855-4",
     "collections": [
       [
-        "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Spatial Biology",
+        "Spatial Dynamics"
       ]
     ],
     "note": {
@@ -1609,7 +1909,13 @@
       "value": "Important for connecting trajectory inference with spatial tissue context.",
       "caution": "Requires careful interpretation of spatial transport and time-point design."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "inferringdifferentialdynamicsfrommultilineagemultiomicandmultisamplesinglecelldatawithmultivelovae",
@@ -1626,7 +1932,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1635,7 +1941,13 @@
       "value": "Highly relevant for ATLAS-style lag and temporal modeling.",
       "caution": "Velocity depends on kinetic assumptions and needs careful lineage and root interpretation."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "learningcelldynamicswithneuraldifferentialequations",
@@ -1652,7 +1964,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1661,7 +1973,13 @@
       "value": "Important bridge between RNA velocity, optimal transport and generative dynamical systems.",
       "caution": "Model outputs require validation against lineage, time-course or perturbation evidence."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "integratingdynamicalsystemsmodelingwithspatiotemporalscrnaseqdataanalysis",
@@ -1678,7 +1996,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1687,7 +2005,13 @@
       "value": "A useful overview for positioning RNA velocity within the broader landscape of spatiotemporal dynamical modeling.",
       "caution": "This is a review and conceptual synthesis rather than a new velocity inference method."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "tmoasymmetriccrossmodalattentionforlearningcellstatedependentregulatorylagsfromsinglecellmultiomicdata",
@@ -1704,7 +2028,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1713,7 +2037,13 @@
       "value": "Directly relevant to asynchronous cross-omics regulation and adaptive lag modeling.",
       "caution": "This is a recent bioRxiv preprint and its claims should be reassessed as peer review and independent benchmarks appear."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "stvcrspatiotemporaldynamicsofsinglecells",
@@ -1729,8 +2059,8 @@
     "url": "https://www.nature.com/articles/s41592-026-03010-3",
     "collections": [
       [
-        "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
+        "Spatial Biology",
+        "Spatial Dynamics"
       ]
     ],
     "note": {
@@ -1739,7 +2069,13 @@
       "value": "Very useful for extending dynamic inference from cell-state space to physical tissue space.",
       "caution": "Spatial sampling design and tissue registration assumptions should be checked carefully."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ]
+    ]
   },
   {
     "id": "regvelogeneregulatoryinformeddynamicsofsinglecells",
@@ -1756,11 +2092,7 @@
     "collections": [
       [
         "Computational Biology",
-        "RNA Velocity & Cell Dynamics"
-      ],
-      [
-        "Computational Biology",
-        "Gene Regulatory Networks"
+        "Cellular Dynamics & Trajectory Inference"
       ]
     ],
     "note": {
@@ -1773,7 +2105,17 @@
       "completedDate": "2026-06-03",
       "completedLabel": "PDF note"
     },
-    "status": "Completed"
+    "status": "Completed",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "RNA Velocity & Cell Dynamics"
+      ],
+      [
+        "Computational Biology",
+        "Gene Regulatory Networks"
+      ]
+    ]
   },
   {
     "id": "scgpttowardbuildingafoundationmodelforsinglecellmultiomicsusinggenerativeai",
@@ -1790,7 +2132,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Cell Foundation Models"
+        "Single-cell Foundation Models"
       ]
     ],
     "note": {
@@ -1799,7 +2141,13 @@
       "value": "Useful as a reference point for single-cell foundation modeling and transfer learning.",
       "caution": "Need to check how much gain comes from pretraining scale versus task-specific fine tuning."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ]
+    ]
   },
   {
     "id": "transferlearningenablespredictionsinnetworkbiology",
@@ -1819,6 +2167,19 @@
     "collections": [
       [
         "Computational Biology",
+        "Gene Regulatory Networks"
+      ]
+    ],
+    "note": {
+      "question": "Can a model pretrained on transcriptomes predict network regulators and disease-relevant gene programs?",
+      "method": "Uses attention-based transfer learning over ranked gene expression information.",
+      "value": "Important for connecting foundation models with regulatory biology rather than simple cell labeling.",
+      "caution": "Network interpretation should be checked against perturbation and external biological evidence."
+    },
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
         "Cell Foundation Models"
       ],
       [
@@ -1829,14 +2190,7 @@
         "Computational Biology",
         "Perturbation Prediction"
       ]
-    ],
-    "note": {
-      "question": "Can a model pretrained on transcriptomes predict network regulators and disease-relevant gene programs?",
-      "method": "Uses attention-based transfer learning over ranked gene expression information.",
-      "value": "Important for connecting foundation models with regulatory biology rather than simple cell labeling.",
-      "caution": "Network interpretation should be checked against perturbation and external biological evidence."
-    },
-    "status": "To read"
+    ]
   },
   {
     "id": "nicheformerafoundationmodelforsinglecellandspatialomics",
@@ -1852,8 +2206,8 @@
     "url": "https://www.nature.com/articles/s41592-025-02814-z",
     "collections": [
       [
-        "Computational Biology",
-        "Cell Foundation Models"
+        "Spatial Biology",
+        "Spatial Foundation Models"
       ]
     ],
     "note": {
@@ -1862,7 +2216,13 @@
       "value": "Especially relevant for bridging single-cell atlases with spatial tissue organization.",
       "caution": "The most important evaluation is transfer across platforms, organs and tissue architectures."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ]
+    ]
   },
   {
     "id": "scprintpretrainingon50millioncellsallowsrobustcellrepresentationlearning",
@@ -1881,11 +2241,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Cell Foundation Models"
-      ],
-      [
-        "Computational Biology",
-        "Representation Learning"
+        "Single-cell Foundation Models"
       ]
     ],
     "note": {
@@ -1894,7 +2250,17 @@
       "value": "Useful for understanding scaling behavior in single-cell representation learning.",
       "caution": "Robustness should be separated from dataset overlap and annotation consistency."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Cell Foundation Models"
+      ],
+      [
+        "Computational Biology",
+        "Representation Learning"
+      ]
+    ]
   },
   {
     "id": "singlecellagentsystemsforautomatedomicsanalysis",
@@ -1920,7 +2286,13 @@
       "value": "Good folder for collecting emerging agent papers and your own workflow notes.",
       "caution": "Agent outputs need strict checking because hallucinated biological interpretation is risky."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Single-cell Agents"
+      ]
+    ]
   },
   {
     "id": "deeplearningbasedgeneperturbationeffectpredictionusingsinglecelldata",
@@ -1938,11 +2310,7 @@
     "collections": [
       [
         "Computational Biology",
-        "Causal Inference"
-      ],
-      [
-        "Computational Biology",
-        "Perturbation Prediction"
+        "Perturbation Prediction & Causal Inference"
       ]
     ],
     "note": {
@@ -1951,7 +2319,17 @@
       "value": "Useful for causal-style evaluation through held-out perturbations.",
       "caution": "Split design is critical; otherwise the task can become interpolation rather than causal generalization."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Causal Inference"
+      ],
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ]
   },
   {
     "id": "3dcellatlasesandspatiallyresolvedtissuearchitecture",
@@ -1967,8 +2345,8 @@
     "url": "#topic-summary",
     "collections": [
       [
-        "Computational Biology",
-        "3D Cell Atlases"
+        "Spatial Biology",
+        "3D Spatial Biology"
       ]
     ],
     "note": {
@@ -1977,7 +2355,13 @@
       "value": "Useful for connecting spatial omics with tissue architecture and developmental biology.",
       "caution": "3D atlas quality depends heavily on registration, sampling density and annotation consistency."
     },
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "3D Cell Atlases"
+      ]
+    ]
   },
   {
     "id": "stimage1k4mahistopathologyimagegeneexpressiondatasetforspatialtranscriptomics",
@@ -1993,6 +2377,14 @@
     "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/3ef2b740cb22dcce67c20989cb3d3fce-Abstract-Datasets_and_Benchmarks_Track.html",
     "collections": [
       [
+        "Spatial Biology",
+        "Histology–Omics Integration"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
         "Pathology Omics",
         "Histology Spatial Omics"
       ],
@@ -2000,9 +2392,7 @@
         "Computational Biology",
         "Spatial Omics"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "geneflowtranslationofsinglecellgeneexpressiontohistopathologicalimagesviarectifiedflow",
@@ -2018,6 +2408,14 @@
     "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/40ae6c3a8dea3b20ea2352b33f52243f-Abstract-Conference.html",
     "collections": [
       [
+        "Spatial Biology",
+        "Histology–Omics Integration"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
         "Pathology Omics",
         "Histology Spatial Omics"
       ],
@@ -2025,9 +2423,7 @@
         "Computational Biology",
         "Spatial Omics"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "atlasadaptivetemporallearningforsinglecellmultiomicsalignmentanddynamics",
@@ -2044,6 +2440,14 @@
     "collections": [
       [
         "Computational Biology",
+        "Single-cell Multi-omics"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
         "Multi-omics Integration"
       ],
       [
@@ -2054,9 +2458,7 @@
         "Computational Biology",
         "Representation Learning"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "cell2sentenceteachinglargelanguagemodelsthelanguageofbiology",
@@ -2073,15 +2475,21 @@
     "collections": [
       [
         "Computational Biology",
+        "Single-cell Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
         "Cell Foundation Models"
       ],
       [
         "Computational Biology",
         "Representation Learning"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "thefourcolortheoremforcellinstancesegmentation",
@@ -2098,15 +2506,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Cellular Morphology & Segmentation"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Segmentation"
       ],
       [
         "Computational Pathology",
         "Nuclei Segmentation"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "pertevalscfmbenchmarkingsinglecellfoundationmodelsforperturbationeffectprediction",
@@ -2123,11 +2537,17 @@
     "collections": [
       [
         "Computational Biology",
-        "Perturbation Prediction"
+        "Perturbation Prediction & Causal Inference"
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ]
   },
   {
     "id": "identifyingbiologicalperturbationtargetsthroughcausaldifferentialnetworks",
@@ -2144,11 +2564,17 @@
     "collections": [
       [
         "Computational Biology",
-        "Perturbation Prediction"
+        "Gene Regulatory Networks"
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ]
   },
   {
     "id": "scilamaasinglecellrepresentationlearningframeworktoleveragepriorknowledgefromlargelanguagemodels",
@@ -2165,15 +2591,21 @@
     "collections": [
       [
         "Computational Biology",
+        "Single-cell Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
         "Cell Foundation Models"
       ],
       [
         "Computational Biology",
         "Representation Learning"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "scsslbenchbenchmarkingselfsupervisedlearningforsinglecelldata",
@@ -2190,15 +2622,21 @@
     "collections": [
       [
         "Computational Biology",
+        "Single-cell Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
         "Cell Foundation Models"
       ],
       [
         "Computational Biology",
         "Representation Learning"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "transitiverepresentationlearningenhanceshistopathologyannotation",
@@ -2219,7 +2657,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "whatmakesarepresentationgoodforsinglecellperturbationprediction",
@@ -2236,11 +2680,17 @@
     "collections": [
       [
         "Computational Biology",
-        "Perturbation Prediction"
+        "Perturbation Prediction & Causal Inference"
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
+        "Perturbation Prediction"
+      ]
+    ]
   },
   {
     "id": "cellplmpretrainingofcelllanguagemodelbeyondsinglecells",
@@ -2256,6 +2706,14 @@
     "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/173bcdbd820edbe43284e0941109ada9-Abstract-Conference.html",
     "collections": [
       [
+        "Spatial Biology",
+        "Spatial Foundation Models"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
         "Computational Biology",
         "Cell Foundation Models"
       ],
@@ -2263,9 +2721,7 @@
         "Computational Biology",
         "Representation Learning"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "estimationofsinglecellandtissueperturbationeffectinspatialtranscriptomicsviaspatialcausaldisentanglement",
@@ -2281,6 +2737,14 @@
     "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/f8d8d09728100b1947d6add8ec625d56-Abstract-Conference.html",
     "collections": [
       [
+        "Spatial Biology",
+        "Spatial Niches & Cell–Cell Communication"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
         "Computational Biology",
         "Perturbation Prediction"
       ],
@@ -2292,9 +2756,7 @@
         "Computational Biology",
         "Causal Inference"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "multimodalandmultiattributegenerationofsinglecellswithcfgen",
@@ -2311,15 +2773,21 @@
     "collections": [
       [
         "Computational Biology",
+        "Single-cell Multi-omics"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Biology",
         "Multi-omics Integration"
       ],
       [
         "Computational Biology",
         "Representation Learning"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "heistagraphfoundationmodelforspatialtranscriptomicsandproteomicsdata",
@@ -2335,6 +2803,14 @@
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/6b39f802ad6ec078193e758d722fd2e0-Abstract-Conference.html",
     "collections": [
       [
+        "Spatial Biology",
+        "Spatial Multi-omics"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
         "Computational Biology",
         "Cell Foundation Models"
       ],
@@ -2342,9 +2818,7 @@
         "Computational Biology",
         "Spatial Omics"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "rotationagnosticimagerepresentationlearningfordigitalpathology",
@@ -2365,7 +2839,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "cplipzeroshotlearningforhistopathologywithcomprehensivevisionlanguagealignment",
@@ -2382,15 +2862,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Language Models"
       ],
       [
         "Computational Pathology",
         "Cancer Diagnosis"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "prototypebasedimagepromptingforweaklysupervisedhistopathologicalimagesegmentation",
@@ -2407,11 +2893,17 @@
     "collections": [
       [
         "Computational Pathology",
-        "Pathology Segmentation"
+        "Cellular Morphology & Segmentation"
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Segmentation"
+      ]
+    ]
   },
   {
     "id": "topocellgengeneratinghistopathologycelltopologywithadiffusionmodel",
@@ -2428,15 +2920,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Virtual Staining & Image Generation"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Segmentation"
       ],
       [
         "Computational Pathology",
         "Pathology Image Synthesis"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "unsupervisedfoundationmodelagnosticslidelevelrepresentationlearning",
@@ -2457,7 +2955,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "cpathomniaunifiedmultimodalfoundationmodelforpatchandwholeslideimageanalysisincomputationalpathology",
@@ -2474,15 +2978,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Language Models"
       ],
       [
         "Computational Pathology",
         "Cancer Diagnosis"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "multiresolutionpathologylanguagepretrainingmodelwithtextguidedvisualrepresentation",
@@ -2499,15 +3009,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Language Models"
       ],
       [
         "Computational Pathology",
         "Cancer Diagnosis"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "actlikeapathologisttissueawarewholeslideimagereasoning",
@@ -2524,15 +3040,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Multimodal Learning & Visual Reasoning"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Language Models"
       ],
       [
         "Computational Pathology",
         "Cancer Diagnosis"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "mitigatingbatcheffectsinhistopathologyvialanguagemediatedrobustembeddinggeneration",
@@ -2553,7 +3075,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "pathdiffhistopathologyimagesynthesiswithunpairedtextandmaskconditions",
@@ -2570,15 +3098,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Virtual Staining & Image Generation"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Segmentation"
       ],
       [
         "Computational Pathology",
         "Pathology Image Synthesis"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "bridginglocalinductivebiasandlongrangedependencieswithpixelmambaforendtoendwholeslideimageanalysis",
@@ -2599,7 +3133,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "controllablelatentspaceaugmentationfordigitalpathology",
@@ -2616,11 +3156,17 @@
     "collections": [
       [
         "Computational Pathology",
-        "Pathology Foundation Models"
+        "Histopathological Image Analysis"
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "semisupervisedsegmentationofhistopathologyimageswithnoiseawaretopologicalconsistency",
@@ -2637,15 +3183,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Cellular Morphology & Segmentation"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Segmentation"
       ],
       [
         "Computational Pathology",
         "Nuclei Segmentation"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "cosynthesisofhistopathologynucleiimagelabelpairsusingacontextconditionedjointdiffusionmodel",
@@ -2662,15 +3214,21 @@
     "collections": [
       [
         "Computational Pathology",
+        "Virtual Staining & Image Generation"
+      ]
+    ],
+    "note": {},
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
         "Pathology Segmentation"
       ],
       [
         "Computational Pathology",
         "Nuclei Segmentation"
       ]
-    ],
-    "note": {},
-    "status": "To read"
+    ]
   },
   {
     "id": "scalingwholeslidepathologyfoundationmodelpretrainingwithbillionsofftheshelftokens",
@@ -2691,7 +3249,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "frommultiresolutioncellstogigapixelwholeslideimagesfoundationmodelforcomputationalpathology",
@@ -2712,7 +3276,13 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   },
   {
     "id": "pathryoshkacompressingpathologyfoundationmodelsviamultiteacherknowledgedistillationwithnestedembeddings",
@@ -2733,6 +3303,12 @@
       ]
     ],
     "note": {},
-    "status": "To read"
+    "status": "To read",
+    "legacyCollections": [
+      [
+        "Computational Pathology",
+        "Pathology Foundation Models"
+      ]
+    ]
   }
 ]
