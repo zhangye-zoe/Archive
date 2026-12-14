@@ -1,7 +1,7 @@
 import { breastAtlas, bindAtlas } from './breast-atlas.js';
 import { cancerAtlas, bindCancerAtlas } from './cancer-atlas.js';
 const app=document.querySelector('#app'),base=app.dataset.base.replace(/\/$/,'');
-const modules={literature:['Literature','Papers, reading notes and research collections',['Journals','Conferences','Preprints','Research Collections']],cancer:['Cancer Biology','Anatomy, pathology, molecular markers and spatial omics',['Cancer Fundamentals','Breast Cancer','Lung Cancer','Colorectal Cancer','Gastric Cancer','Liver Cancer','Kidney Cancer','Brain Tumors','Prostate Cancer','Pancreatic Cancer','Tumor Microenvironment','Molecular Mechanisms','Diagnostic Pathology']],knowledge:['Knowledge','Scientific foundations',['Cell Biology','Molecular Biology','Genetics','Immunology','Histology','Biotechnology','Mathematics','Statistics','Artificial Intelligence']],lexicon:['Lexicon','Scientific vocabulary and academic English',['Histopathology','Cancer Biology','Cell Biology','Molecular Biology','Immunology','Computational Biology','Statistics','AI','Academic English']],research:['Research','Scientific questions and ideas',['Research Ideas','Methodology','Experimental Design','Reading Synthesis','Open Questions']],insights:['Insights','Academic experience and knowledge sharing',['Academic Writing','Scientific Visualization','Peer Review','Academic Presentations','Learning & Productivity']],toolkit:['Toolkit','Technical notes and reusable workflows',['Python','R','PyTorch','Bioinformatics','Pathology Tools','Linux & HPC','Git','LaTeX']],gallery:['Gallery','Science and art',['Scientific Figures','Data Visualization','Photography','Calligraphy']],life:['Life','Everyday discoveries',['Cooking','Books','Travel','Moments']],collections:['Collections','Useful resources',['Databases','Public Datasets','Courses','Textbooks','Research Groups','Open Source','Fellowships']]};
+const modules={literature:['Literature','Papers, reading notes and research collections',['Computational Pathology','Computational Biology','Spatial Biology','Cancer Biology']],cancer:['Cancer Biology','Anatomy, pathology, molecular markers and spatial omics',['Cancer Fundamentals','Breast Cancer','Lung Cancer','Colorectal Cancer','Gastric Cancer','Liver Cancer','Kidney Cancer','Brain Tumors','Prostate Cancer','Pancreatic Cancer','Tumor Microenvironment','Molecular Mechanisms','Diagnostic Pathology']],knowledge:['Knowledge','Scientific foundations',['Cell Biology','Molecular Biology','Genetics','Immunology','Histology','Biotechnology','Mathematics','Statistics','Artificial Intelligence']],lexicon:['Lexicon','Scientific vocabulary and academic English',['Histopathology','Cancer Biology','Cell Biology','Molecular Biology','Immunology','Computational Biology','Statistics','AI','Academic English']],research:['Research','Scientific questions and ideas',['Research Ideas','Methodology','Experimental Design','Reading Synthesis','Open Questions']],insights:['Insights','Academic experience and knowledge sharing',['Academic Writing','Scientific Visualization','Peer Review','Academic Presentations','Learning & Productivity']],toolkit:['Toolkit','Technical notes and reusable workflows',['Python','R','PyTorch','Bioinformatics','Pathology Tools','Linux & HPC','Git','LaTeX']],gallery:['Gallery','Science and art',['Scientific Figures','Data Visualization','Photography','Calligraphy']],life:['Life','Everyday discoveries',['Cooking','Books','Travel','Moments']],collections:['Collections','Useful resources',['Databases','Public Datasets','Courses','Textbooks','Research Groups','Open Source','Fellowships']]};
 const primary=['literature','cancer','lexicon','insights','life','toolkit'];
 const alias={research:'knowledge',collections:'knowledge',gallery:'insights'};
 const canonical=k=>alias[k]||k;
@@ -49,15 +49,74 @@ function group(label,parent=tree){
   d.append(s);parent.append(d);return d
 }
 folder('All Papers',()=>true);
-let pubs=group('Publications');pubs.open=true;let venues=[...new Set(papers.map(p=>p.venue.replace(/\s+\b(?:19|20)\d{2}\b.*$/,'')))].sort();let nature=group('Nature Portfolio',pubs);folder('All Nature Portfolio',p=>/^Nature\b/.test(p.venue),nature);let conf=group('Conferences',pubs),other=group('Other journals & preprints',pubs);
+let pubs=group('1. Publications');pubs.open=true;let venues=[...new Set(papers.map(p=>p.venue.replace(/\s+\b(?:19|20)\d{2}\b.*$/,'')))].sort();let nature=group('1.1 Nature Portfolio',pubs);folder('All Nature Portfolio',p=>/^Nature\b/.test(p.venue),nature);let conf=group('1.2 CS Conference',pubs),other=group('1.3 Others',pubs);
 const majorConferences=[['Machine Learning',[['NeurIPS',/\b(?:NeurIPS|NIPS)\b|Neural Information Processing Systems/i],['ICML',/\bICML\b|International Conference on Machine Learning/i],['ICLR',/\bICLR\b|International Conference on Learning Representations/i]]],['Computer Vision',[['CVPR',/\bCVPR\b|Computer Vision and Pattern Recognition/i],['ICCV',/\bICCV\b|International Conference on Computer Vision/i],['ECCV',/\bECCV\b|European Conference on Computer Vision/i]]]];
 const isMajor=v=>majorConferences.some(([,list])=>list.some(([,test])=>test.test(v)));
 conf.open=true;
-for(const [label,list] of majorConferences){
-  const section=group(label,conf);section.open=true;
+for(const [index,[label,list]] of majorConferences.entries()){
+  const section=group('1.2.'+(index+1)+' '+label,conf);section.open=true;
   for(const [name,test] of list)folder(name,p=>test.test(p.venue||''),section);
 }
-for(let v of venues){if(isMajor(v))continue;let g=/^Nature\b/.test(v)?nature:/\b(?:AAAI|MICCAI|MIDL|ICME)\b|ACM MM/i.test(v)?conf:other;folder(v,p=>p.venue.replace(/\s+\b(?:19|20)\d{2}\b.*$/,'')===v,g)}let f=group('Research Collections');f.open=true;let families=[...new Set(papers.flatMap(p=>p.collections.map(c=>c[0])))].sort();for(let family of families){let g=group(family,f);folder('All '+family,p=>p.collections.some(c=>c[0]===family),g);for(let topic of [...new Set(papers.flatMap(p=>p.collections.filter(c=>c[0]===family).map(c=>c[1])))].sort())folder(topic,p=>p.collections.some(c=>c[0]===family&&c[1]===topic),g)}
+for(let v of venues){if(isMajor(v))continue;let g=/^Nature\b/.test(v)?nature:/\b(?:AAAI|MICCAI|MIDL|ICME)\b|ACM MM/i.test(v)?conf:other;folder(v,p=>p.venue.replace(/\s+\b(?:19|20)\d{2}\b.*$/,'')===v,g)}
+const researchTaxonomy=[
+  [
+    "Computational Pathology",
+    [
+      "Cellular Morphology & Segmentation",
+      "Histopathological Image Analysis",
+      "Pathology Foundation Models",
+      "Multimodal Learning & Visual Reasoning",
+      "Virtual Staining & Image Generation",
+      "Clinical Prediction & Prognosis",
+      "Pathology–Omics Integration"
+    ]
+  ],
+  [
+    "Computational Biology",
+    [
+      "Single-cell Transcriptomics",
+      "Single-cell Multi-omics",
+      "Cellular Dynamics & Trajectory Inference",
+      "Gene Regulatory Networks",
+      "Single-cell Foundation Models",
+      "Perturbation Prediction & Causal Inference",
+      "Single-cell Agents"
+    ]
+  ],
+  [
+    "Spatial Biology",
+    [
+      "Spatial Transcriptomics",
+      "Spatial Proteomics",
+      "Spatial Multi-omics",
+      "Histology–Omics Integration",
+      "Spatial Niches & Cell–Cell Communication",
+      "Spatial Foundation Models",
+      "Spatial Dynamics",
+      "3D Spatial Biology"
+    ]
+  ],
+  [
+    "Cancer Biology",
+    [
+      "Tumor Heterogeneity",
+      "Tumor Microenvironment",
+      "Cancer Immunology",
+      "Cancer Development & Progression",
+      "Precision Oncology"
+    ]
+  ]
+];
+let f=group('2. Research Collections');f.open=true;
+for(const [index,[family,topics]] of researchTaxonomy.entries()){
+  const number='2.'+(index+1),g=group(number+' '+family,f);
+  folder('All '+family,p=>p.collections.some(c=>c[0]===family),g);
+  for(const [topicIndex,topic] of topics.entries())folder(number+'.'+(topicIndex+1)+' '+topic,p=>p.collections.some(c=>c[0]===family&&c[1]===topic),g);
+  // Include future subtopics without requiring edits to the navigation code.
+  const extra=[...new Set(papers.flatMap(p=>p.collections.filter(c=>c[0]===family).map(c=>c[1])))].filter(t=>!topics.includes(t)).sort();
+  for(const [i,topic] of extra.entries())folder(number+'.'+(topics.length+i+1)+' '+topic,p=>p.collections.some(c=>c[0]===family&&c[1]===topic),g);
+}
+
 function readingState(p){
   const status=p.status==='Completed'?'Completed':p.status==='Reading'?'Reading':'To read';
   return {status,label:status==='Completed'?'Read':status==='Reading'?'Reading':'Unread',style:status==='Completed'?'read':status==='Reading'?'reading':'unread'}
