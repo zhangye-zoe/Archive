@@ -253,3 +253,6 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(
 .lung-key-card p{margin:0;font-size:12px;color:var(--muted)}
 .atlas-source-heading{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
 @media(max-width:700px){.lung-key-grid{grid-template-columns:1fr}.archive-profile h2{font-size:23px}.archive-profile .profile-focus{white-space:normal}}
+
+/* Refined profile and shared footer */
+.archive-profile .profile-focus{display:block;white-space:normal;line-height:1.8;letter-spacing:0;font-size:12px}.archive-profile .profile-focus span{margin:0 3px}.archive-footer{margin-top:clamp(54px,7vw,96px)}.footer-inner,.footer-bottom{border-top:0}.footer-inner{padding-top:16px;padding-bottom:17px}
