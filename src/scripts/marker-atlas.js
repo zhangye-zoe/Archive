@@ -1,28 +1,594 @@
 import '../styles/marker-atlas.css';
-const rows=[["E","*","Pan-CK","KRT family","Broad-spectrum cytokeratin / 广谱细胞角蛋白","AE1/AE3 (cocktail)","C","Epithelial cells / 上皮细胞","Normal epithelium also positive / 正常上皮亦阳性"],["E","*","CK7","KRT7","Cytokeratin 7 / 细胞角蛋白7","—","C","Glandular epithelium / 腺上皮","Use with CK20 / 联合CK20"],["E","Colorectal,Stomach,Bladder","CK20","KRT20","Cytokeratin 20 / 细胞角蛋白20","—","C","Intestinal and urothelial cells / 肠及尿路上皮","Not colorectal-specific / 非结直肠特异"],["E","*","CK8/18","KRT8,KRT18","Cytokeratins 8/18 / 细胞角蛋白8/18","—","C","Simple epithelium / 单层上皮","Normal and malignant epithelium / 正常和恶性上皮"],["E","Breast,Lung,Esophagus,Skin,Bladder","CK5/6","KRT5,KRT6 family","Cytokeratins 5/6 / 细胞角蛋白5/6","—","C","Basal/squamous cells / 基底及鳞状细胞","Also mesothelium / 间皮也表达"],["E","*","CK19","KRT19","Cytokeratin 19 / 细胞角蛋白19","—","C","Epithelial cells / 上皮细胞","May be lost in dedifferentiation / 去分化可丢失"],["E","*","EpCAM","EPCAM","Epithelial cell adhesion molecule / 上皮细胞黏附分子","9C4","M","Epithelial cells / 上皮细胞","Variable in EMT / EMT时可变"],["E","*","E-cadherin","CDH1","Epithelial cadherin / E-钙黏蛋白","—","M","Epithelial junctions / 上皮细胞连接","Loss supports lobular breast phenotype in context / 缺失在乳腺背景下支持小叶表型"],["E","Breast,Lung,Esophagus,Skin,Bladder","p63","TP63","Tumor protein p63 / 肿瘤蛋白p63","4A4","N","Basal, squamous, myoepithelial cells / 基底、鳞状及肌上皮细胞","Not myoepithelium-specific / 非肌上皮专属"],["E","Lung,Esophagus,Skin,Bladder","p40","TP63","ΔNp63 isoform / ΔNp63亚型","—","N","Squamous differentiation / 鳞状分化","More specific than p63 in lung context / 肺癌背景下较p63特异"],["E","*","EMA","MUC1","Epithelial membrane antigen / 上皮膜抗原","—","M,C","Epithelial and other cells / 上皮及部分其他细胞","Plasma cells may stain / 浆细胞也可阳性"],["I","*","CD45","PTPRC","Leukocyte common antigen / 白细胞共同抗原","—","M","Leukocytes / 白细胞","Some lymphoid neoplasms lose expression / 部分淋巴肿瘤表达缺失"],["I","*","CD3","CD3D,CD3E,CD3G","T-cell receptor complex / T细胞受体复合体","SP7","M,C","T cells / T细胞","Use with subset markers / 联合亚群标志"],["I","*","CD4","CD4","CD4 coreceptor / CD4共受体","—","M","Helper T cells / 辅助性T细胞","Myeloid cells also express; combine CD3 / 髓系也表达，联合CD3"],["I","*","CD8","CD8A,CD8B","CD8 coreceptor / CD8共受体","C8/144B (CD8α)","M","Cytotoxic T phenotype / 细胞毒性T细胞表型","Some NK cells also express; combine CD3 / 部分NK也表达，联合CD3"],["I","*","FOXP3","FOXP3","Forkhead box P3 / 叉头框蛋白P3","236A/E7","N","Regulatory T phenotype / 调节性T细胞表型","Combine CD3/CD4; activated T cells may express / 联合CD3/CD4，活化T也可表达"],["I","*","CD20","MS4A1","B-cell antigen CD20 / B细胞抗原CD20","L26","M","Mature B cells / 成熟B细胞","Usually absent in plasma cells / 浆细胞通常阴性"],["I","*","PAX5","PAX5","Paired box protein 5 / 配对盒蛋白5","—","N","B lineage / B细胞谱系","Lost during plasma cell differentiation / 浆细胞分化时通常丢失"],["I","*","CD79a","CD79A","B-cell receptor component / B细胞受体组分","—","M,C","B and plasma cells / B细胞及浆细胞","Use in panel / 联合判读"],["I","*","CD138","SDC1","Syndecan-1 / 多配体蛋白聚糖1","—","M","Plasma cells / 浆细胞","Also epithelial / 上皮也表达"],["I","*","CD56","NCAM1","Neural cell adhesion molecule / 神经细胞黏附分子","—","M","NK-enriched cells / NK富集细胞","Use CD3 exclusion; neural cells also express / 排除CD3，神经细胞也表达"],["I","*","NKp46","NCR1","Natural cytotoxicity receptor 1 / 天然细胞毒性受体1","—","M","NK cells / NK细胞","Some innate lymphoid cells also express / 部分先天淋巴样细胞也表达"],["I","*","CD68","CD68","Lysosomal glycoprotein CD68 / 溶酶体糖蛋白CD68","PG-M1","C","Macrophage-enriched cells / 巨噬细胞富集群","Not macrophage-exclusive / 非巨噬细胞专属"],["I","*","CD163","CD163","Scavenger receptor CD163 / 清道夫受体CD163","EP324","M,C","Monocytes/macrophages / 单核及巨噬细胞","Does not establish M2 function / 不能单独确定M2功能"],["I","*","CD14","CD14","Monocyte antigen / 单核细胞抗原","—","M","Monocytes/macrophages / 单核及巨噬细胞","Variable in tissue macrophages / 组织巨噬细胞表达可变"],["I","*","CD11c","ITGAX","Integrin αX / 整合素αX","—","M","Myeloid/dendritic cells / 髓系及树突状细胞","Not DC-specific / 非DC特异"],["I","*","HLA-DR","HLA-DRA,HLA-DRB family","MHC class II / 主要组织相容性复合体II类","TAL.1B5","M,C","Antigen-presenting cells / 抗原呈递细胞","Activated and tumor cells may express / 活化及肿瘤细胞亦可表达"],["I","*","CD1c","CD1C","CD1c antigen / CD1c抗原","—","M","cDC2-enriched cells / cDC2富集群","Some B cells express / 部分B细胞表达"],["I","*","CD141","THBD","Thrombomodulin / 血栓调节蛋白","—","M","cDC1 candidate / cDC1候选","Also vascular; combine XCR1/CLEC9A / 血管也表达，联合XCR1/CLEC9A"],["I","*","MPO","MPO","Myeloperoxidase / 髓过氧化物酶","—","C","Granulocytic myeloid cells / 粒细胞系","Not unique to mature neutrophils / 非成熟中性粒细胞专属"],["I","*","CD66b","CEACAM8","Granulocyte antigen / 粒细胞抗原","—","M,C","Neutrophil-enriched cells / 中性粒细胞富集群","Other granulocytes may express / 其他粒细胞亦可表达"],["I","*","Tryptase","TPSAB1,TPSB2","Mast cell tryptase / 肥大细胞类胰蛋白酶","—","C","Mast cells / 肥大细胞","Granular cytoplasmic pattern / 颗粒状胞质"],["S","*","α-SMA","ACTA2","Alpha smooth muscle actin / α-平滑肌肌动蛋白","1A4","C","Smooth muscle, myofibroblasts, pericytes / 平滑肌、肌成纤维及周细胞","Also myoepithelium; not CAF-specific / 肌上皮亦表达，非CAF特异"],["S","*","FAP","FAP","Fibroblast activation protein / 成纤维细胞活化蛋白","—","M","Activated fibroblast subsets / 活化成纤维细胞亚群","Not universal CAF marker / 非所有CAF表达"],["S","*","PDGFRα","PDGFRA","Platelet-derived growth factor receptor α / 血小板源生长因子受体α","—","M,C","Fibroblast-enriched cells / 成纤维细胞富集群","Other lineages also express / 其他谱系也表达"],["S","*","Vimentin","VIM","Vimentin / 波形蛋白","—","C","Mesenchymal cells / 间充质细胞","Also leukocytes and some carcinomas / 白细胞及部分癌也表达"],["S","*","Desmin","DES","Desmin / 结蛋白","—","C","Muscle differentiation / 肌源性分化","Use other myogenic markers / 联合其他肌源标志"],["S","*","h-Caldesmon","CALD1","High-molecular-weight caldesmon / 高分子量钙调结合蛋白","—","C","Smooth muscle / 平滑肌","Helps distinguish myofibroblasts / 辅助鉴别肌成纤维细胞"],["S","*","Collagen I","COL1A1,COL1A2","Type I collagen / I型胶原","—","X","Interstitial matrix / 间质基质","Deposition is not cell count / 沉积不等于细胞计数"],["S","*","Collagen IV","COL4 family","Type IV collagen / IV型胶原","—","X","Basement membrane / 基底膜","Assess continuity with morphology / 结合形态评估连续性"],["S","*","Laminin","LAMA/LAMB/LAMC families","Laminin / 层粘连蛋白","—","X","Basement membrane / 基底膜","Isoform-dependent / 依亚型而异"],["S","*","Fibronectin","FN1","Fibronectin / 纤维连接蛋白","—","X","Extracellular matrix / 细胞外基质","Not fibroblast-specific / 非成纤维细胞特异"],["V","*","CD31","PECAM1","Platelet endothelial cell adhesion molecule / 血小板内皮细胞黏附分子","—","M","Vascular endothelium / 血管内皮","Also some leukocytes and platelets / 部分白细胞及血小板也表达"],["V","*","ERG","ERG","ETS-related gene protein / ETS相关蛋白","—","N","Endothelial cells / 内皮细胞","Also some prostate cancers / 部分前列腺癌亦表达"],["V","*","CD34","CD34","Hematopoietic progenitor antigen / 造血祖细胞抗原","—","M","Vascular and stromal cells / 血管及基质细胞","Not endothelial-specific / 非内皮专属"],["V","*","vWF","VWF","von Willebrand factor / 血管性血友病因子","—","C,X","Endothelial differentiation / 内皮分化","Also platelet-associated / 也与血小板相关"],["V","*","Podoplanin","PDPN","Podoplanin / 足细胞膜蛋白","D2-40","M","Lymphatic endothelium / 淋巴管内皮","Also mesothelium and some CAFs / 间皮及部分CAF也表达"],["V","*","LYVE-1","LYVE1","Lymphatic vessel endothelial hyaluronan receptor / 淋巴管内皮透明质酸受体","—","M","Lymphatic endothelium / 淋巴管内皮","Some macrophages also express / 部分巨噬细胞也表达"],["V","*","PROX1","PROX1","Prospero homeobox 1 / 同源盒蛋白PROX1","—","N","Lymphatic endothelial identity / 淋巴管内皮身份","Combine with endothelial markers / 联合内皮标志"],["V","*","PDGFRβ","PDGFRB","Platelet-derived growth factor receptor β / 血小板源生长因子受体β","—","M,C","Pericyte-enriched cells / 周细胞富集群","Use perivascular location / 结合血管周位置"],["O","Breast,Bladder","GATA3","GATA3","GATA binding protein 3 / GATA结合蛋白3","—","N","Mammary/urothelial differentiation / 乳腺及尿路上皮分化","Also T cells and other tumors / T细胞及其他肿瘤也表达"],["O","Breast","Mammaglobin","SCGB2A2","Mammaglobin A / 乳腺珠蛋白A","—","C","Mammary differentiation / 乳腺分化","Sensitivity varies / 敏感性可变"],["O","Breast","GCDFP-15","PIP","Gross cystic disease fluid protein 15 / 大囊性病液蛋白15","—","C","Apocrine/mammary differentiation / 顶泌及乳腺分化","Not breast-exclusive / 非乳腺专属"],["O","Breast","SMMHC","MYH11","Smooth muscle myosin heavy chain / 平滑肌肌球蛋白重链","—","C","Myoepithelium / 肌上皮","Vascular muscle also positive; combine p63 / 血管平滑肌也阳性，联合p63"],["O","Breast","Calponin","CNN1","Calponin 1 / 钙调蛋白结合蛋白","—","C","Myoepithelium and smooth muscle / 肌上皮及平滑肌","Myofibroblasts may stain / 肌成纤维细胞可阳性"],["O","Lung,Thyroid","TTF-1","NKX2-1","Thyroid transcription factor 1 / 甲状腺转录因子1","—","N","Pulmonary/thyroid differentiation / 肺及甲状腺分化","Not all lung adenocarcinomas positive / 非所有肺腺癌阳性"],["O","Lung,Kidney","Napsin A","NAPSA","Napsin A aspartic protease / 天冬氨酸蛋白酶A","—","C","Type II pneumocytes, lung adenocarcinoma / II型肺泡细胞、肺腺癌","Also renal and Müllerian tumors / 肾及苗勒管肿瘤亦可表达"],["O","Lung","SFTPC","SFTPC","Surfactant protein C / 表面活性蛋白C","—","C","Type II alveolar cells / II型肺泡细胞","Research marker / 研究标志"],["O","Lung","SCGB1A1","SCGB1A1","Club cell secretory protein / Club细胞分泌蛋白","—","C","Club cells / Club细胞","Not carcinoma-specific / 非癌特异"],["O","Lung,Colorectal,Stomach","MUC2","MUC2","Mucin 2 / 黏蛋白2","—","C,X","Goblet and mucinous cells / 杯状及黏液细胞","Not organ-specific / 非器官特异"],["O","Colorectal,Stomach","CDX2","CDX2","Caudal type homeobox 2 / 尾型同源盒蛋白2","—","N","Intestinal differentiation / 肠型分化","Extraintestinal tumors may express / 肠外肿瘤也可表达"],["O","Colorectal","SATB2","SATB2","Special AT-rich sequence-binding protein 2 / 特殊AT富集序列结合蛋白2","—","N","Lower GI differentiation / 下消化道分化","Also osteoblastic tumors / 成骨肿瘤也表达"],["O","Colorectal,Stomach,Kidney","Villin","VIL1","Villin / 绒毛蛋白","—","M,C","Brush border / 刷状缘","Intestinal and renal / 肠及肾均表达"],["O","Stomach","MUC5AC","MUC5AC","Mucin 5AC / 黏蛋白5AC","—","C,X","Gastric foveolar cells / 胃小凹上皮","Other mucinous cells also express / 其他黏液细胞亦表达"],["O","Stomach","MUC6","MUC6","Mucin 6 / 黏蛋白6","—","C,X","Gastric gland/pyloric phenotype / 胃腺及幽门腺表型","Not gastric-specific / 非胃特异"],["O","Liver","Arginase-1","ARG1","Arginase 1 / 精氨酸酶1","—","C,N","Hepatocellular differentiation / 肝细胞分化","Normal hepatocytes and myeloid cells may express / 正常肝细胞及髓系可表达"],["O","Liver","Hep Par 1","CPS1","Hepatocyte paraffin antigen / 肝细胞石蜡抗原","OCH1E5","C","Hepatocytes / 肝细胞","Some extrahepatic tumors positive / 部分肝外肿瘤阳性"],["O","Liver","Glypican-3","GPC3","Glypican 3 / 磷脂酰肌醇蛋白聚糖3","—","M,C","HCC-associated phenotype / 肝细胞癌相关表型","Other tumors may express / 其他肿瘤也可表达"],["O","Liver,Pancreas","CK19","KRT19","Cytokeratin 19 / 细胞角蛋白19","—","C","Cholangiocytes and duct cells / 胆管及胰管细胞","Not cholangiocarcinoma-specific / 非胆管癌特异"],["O","Kidney,Uterus,Ovary,Thyroid","PAX8","PAX8","Paired box protein 8 / 配对盒蛋白8","—","N","Renal, Müllerian, thyroid lineage / 肾、苗勒管及甲状腺谱系","Clone-dependent cross-reactivity / 注意克隆相关交叉反应"],["O","Kidney","CAIX","CA9","Carbonic anhydrase IX / 碳酸酐酶IX","—","M","Clear-cell RCC phenotype / 透明细胞肾癌表型","Pattern and hypoxia matter / 注意模式及缺氧"],["O","Kidney,Prostate","AMACR","AMACR","Alpha-methylacyl-CoA racemase / α-甲基酰基辅酶A消旋酶","—","C","Papillary RCC and prostate cancer phenotype / 乳头状肾癌及前列腺癌表型","Not specific for malignancy / 非恶性特异"],["O","Prostate","NKX3.1","NKX3-1","NK3 homeobox 1 / NK3同源盒蛋白1","—","N","Prostatic differentiation / 前列腺分化","Combine PSA / 联合PSA"],["O","Prostate","PSA","KLK3","Prostate-specific antigen / 前列腺特异性抗原","—","C","Prostatic secretory epithelium / 前列腺分泌上皮","May be reduced in poorly differentiated tumors / 低分化可低表达"],["O","Bladder","Uroplakin II","UPK2","Uroplakin II / 尿路上皮斑蛋白II","—","M,C","Urothelial differentiation / 尿路上皮分化","Combine GATA3 and p40 / 联合GATA3及p40"],["O","Pancreas","SMAD4","SMAD4","SMAD family member 4 / SMAD家族成员4","—","N,C","PDAC-associated loss / 胰腺导管癌相关缺失","Internal control required / 需内部阳性对照"],["O","Pancreas","Insulin","INS","Insulin / 胰岛素","—","C","Islet β cells / 胰岛β细胞","Hormone phenotype / 激素表型"],["O","Pancreas","Glucagon","GCG","Glucagon / 胰高血糖素","—","C","Islet α cells / 胰岛α细胞","Not general cancer marker / 非通用癌标志"],["O","Uterus,Ovary","WT1","WT1","Wilms tumor protein 1 / Wilms肿瘤蛋白1","—","N","Serous Müllerian differentiation / 苗勒管浆液性分化","Also mesothelium / 间皮也表达"],["O","Uterus","p16","CDKN2A","Cyclin-dependent kinase inhibitor p16 / 周期蛋白依赖性激酶抑制蛋白p16","—","N,C","HPV-associated cervical lesion context / HPV相关宫颈病变","Block staining is a surrogate, not direct HPV evidence / 块状阳性是替代指标，非HPV直接证据"],["O","Thyroid","Thyroglobulin","TG","Thyroglobulin / 甲状腺球蛋白","—","C,X","Thyroid follicular cells / 甲状腺滤泡细胞","Can be lost in dedifferentiation / 去分化可丢失"],["O","Thyroid","Calcitonin","CALCA","Calcitonin / 降钙素","—","C","Thyroid C cells / 甲状腺C细胞","Supports medullary phenotype / 支持髓样表型"],["L","Brain","GFAP","GFAP","Glial fibrillary acidic protein / 胶质纤维酸性蛋白","—","C","Astroglial cells / 星形胶质细胞","Reactive astrocytes also positive / 反应性星形胶质也阳性"],["L","Brain","OLIG2","OLIG2","Oligodendrocyte transcription factor 2 / 少突胶质转录因子2","—","N","Glial lineage / 胶质谱系","Not sufficient for glioma classification / 不能单独分类胶质瘤"],["L","Brain","NeuN","RBFOX3","Neuronal nuclear antigen / 神经元核抗原","—","N,C","Mature neurons / 成熟神经元","Some neuronal types lack expression / 部分神经元不表达"],["L","Brain","IBA1","AIF1","Ionized calcium-binding adapter molecule 1 / 离子钙结合衔接分子1","—","C","Microglia/macrophages / 小胶质及巨噬细胞","Cannot distinguish resident versus infiltrating alone / 不能单独区分驻留与浸润"],["L","Brain","IDH1 R132H","IDH1","Mutant IDH1 R132H / IDH1 R132H突变蛋白","H09","C","IDH1 R132H-mutant glioma / IDH1 R132H突变胶质瘤","Negative does not exclude other IDH variants / 阴性不排除其他IDH变异"],["L","Skin,Breast","SOX10","SOX10","SRY-box transcription factor 10 / SOX转录因子10","—","N","Melanocytic, Schwannian and some mammary cells / 黑色素、施万及部分乳腺细胞","Not melanoma-specific / 非黑色素瘤专属"],["L","Skin,Brain","S100","S100 family","S100 protein / S100蛋白","—","N,C","Melanocytic and neural cells / 黑色素及神经细胞","Broad sensitivity, limited specificity / 敏感性广，特异性有限"],["L","Skin","Melan-A","MLANA","Melanoma antigen / 黑色素细胞抗原","A103","C","Melanocytic differentiation / 黑色素细胞分化","Also adrenal cortical tumors and PEComa / 肾上腺皮质肿瘤及PEComa也表达"],["L","Skin","HMB45","PMEL","Premelanosome protein epitope / 前黑素体蛋白表位","HMB45","C","Melanocytic differentiation / 黑色素细胞分化","Also PEComa / PEComa也表达"],["L","*","Synaptophysin","SYP","Synaptophysin / 突触素","—","C","Neuroendocrine differentiation / 神经内分泌分化","Also neuronal processes / 神经突起也表达"],["L","*","Chromogranin A","CHGA","Chromogranin A / 嗜铬粒蛋白A","—","C","Neuroendocrine granules / 神经内分泌颗粒","May be weak in poorly differentiated NEC / 低分化神经内分泌癌可弱表达"],["L","*","INSM1","INSM1","Insulinoma-associated protein 1 / 胰岛素瘤相关蛋白1","—","N","Neuroendocrine differentiation / 神经内分泌分化","Use in panel / 联合判读"],["T","*","Ki-67","MKI67","Proliferation antigen Ki-67 / 增殖抗原Ki-67","MIB-1","N","Cycling cells / 增殖细胞","Not tumor identity / 非肿瘤身份"],["T","*","Cleaved caspase-3","CASP3","Activated caspase-3 / 活化半胱天冬酶3","—","C","Apoptosis-associated cells / 凋亡相关细胞","Cleavage-specific antibody required / 需裂解特异抗体"],["T","*","γH2AX","H2AX","Phosphorylated H2AX Ser139 / 磷酸化H2AX","—","N","DNA damage response / DNA损伤应答","Not unique to double-strand breaks / 非双链断裂专属"],["T","*","PD-1","PDCD1","Programmed cell death protein 1 / 程序性死亡受体1","—","M","Checkpoint-expressing lymphocytes / 检查点表达淋巴细胞","Alone does not prove exhaustion / 单独不能证明耗竭"],["T","*","PD-L1","CD274","Programmed death ligand 1 / 程序性死亡配体1","22C3, SP263, SP142 (assay-specific)","M","Tumor/immune checkpoint ligand / 肿瘤及免疫检查点配体","Assay- and indication-specific scoring / 检测体系及适应证评分不同"],["T","*","Granzyme B","GZMB","Granzyme B / 颗粒酶B","—","C","Cytotoxic effector phenotype / 细胞毒效应表型","Not proof of active killing / 非杀伤功能直接证据"],["T","*","CD45RO","PTPRC","CD45RO splice isoform / CD45RO剪接亚型","—","M","Memory/activated T phenotype / 记忆及活化T细胞表型","Combine CD3 / 联合CD3"],["T","*","HIF-1α","HIF1A","Hypoxia-inducible factor 1α / 缺氧诱导因子1α","—","N,C","Hypoxia-associated signaling / 缺氧相关信号","Not direct oxygen measurement / 非氧浓度直接测量"],["T","*","p53","TP53","Tumor protein p53 / 肿瘤蛋白p53","—","N","Aberrant expression patterns / 异常表达模式","Pattern not equivalent to sequencing / 染色模式不能替代测序"],["P","Breast,Uterus,Ovary","ER","ESR1","Estrogen receptor α / 雌激素受体α","—","N","Hormone receptor phenotype / 激素受体表型","Indication-specific scoring / 按适应证评分"],["P","Breast,Uterus,Ovary","PR","PGR","Progesterone receptor / 孕激素受体","—","N","Hormone receptor phenotype / 激素受体表型","Validated assay required / 需经验证检测"],["P","Breast,Stomach","HER2","ERBB2","Human epidermal growth factor receptor 2 / 人表皮生长因子受体2","—","M","HER2 expression / HER2表达","Breast and gastric scoring differ / 乳腺与胃癌评分不同"],["P","Prostate,Breast","AR","AR","Androgen receptor / 雄激素受体","—","N","Androgen receptor phenotype / 雄激素受体表型","Not prostate-exclusive / 非前列腺专属"],["P","Colorectal,Stomach,Uterus","MLH1","MLH1","Mismatch repair protein MLH1 / 错配修复蛋白MLH1","—","N","Mismatch repair status / 错配修复状态","Pair PMS2; internal controls / 联合PMS2及内部对照"],["P","Colorectal,Stomach,Uterus","PMS2","PMS2","Mismatch repair protein PMS2 / 错配修复蛋白PMS2","—","N","Mismatch repair status / 错配修复状态","Pair MLH1 / 联合MLH1"],["P","Colorectal,Stomach,Uterus","MSH2","MSH2","Mismatch repair protein MSH2 / 错配修复蛋白MSH2","—","N","Mismatch repair status / 错配修复状态","Pair MSH6; internal controls / 联合MSH6及内部对照"],["P","Colorectal,Stomach,Uterus","MSH6","MSH6","Mismatch repair protein MSH6 / 错配修复蛋白MSH6","—","N","Mismatch repair status / 错配修复状态","Pair MSH2 / 联合MSH2"],["P","Lung","ALK","ALK","Anaplastic lymphoma kinase / 间变性淋巴瘤激酶","—","C","ALK expression / ALK表达","Validated assay; molecular confirmation as appropriate / 经验证检测，必要时分子确认"],["P","Lung","ROS1","ROS1","ROS proto-oncogene 1 / ROS1原癌基因","—","C","ROS1 expression / ROS1表达","Positive screen may need molecular confirmation / 筛查阳性可能需分子确认"]];
+// RNA candidate taxonomy: extend by appending organ-specific rows.
+const taxonomy=[
+  {
+    "organ": "all",
+    "parent": "root",
+    "name": "Epithelial",
+    "genes": [
+      "EPCAM",
+      "KRT8",
+      "KRT18",
+      "KRT19",
+      "KRT5"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "root",
+    "name": "Immune",
+    "genes": [
+      "PTPRC",
+      "CD3D",
+      "CD79A",
+      "LST1"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "root",
+    "name": "Stromal",
+    "genes": [
+      "COL1A1",
+      "DCN",
+      "LUM",
+      "ACTA2",
+      "RGS5"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "root",
+    "name": "Vascular",
+    "genes": [
+      "PECAM1",
+      "VWF",
+      "CLDN5"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "root",
+    "name": "Adipose",
+    "genes": [
+      "ADIPOQ",
+      "PLIN1",
+      "FABP4"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "root",
+    "name": "Neural",
+    "genes": [
+      "SOX10",
+      "S100B",
+      "PLP1"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "T cell",
+    "genes": [
+      "CD3D",
+      "CD3E",
+      "TRAC",
+      "CD2"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "B cell",
+    "genes": [
+      "MS4A1",
+      "CD79A",
+      "CD79B",
+      "CD19"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Plasma cell",
+    "genes": [
+      "MZB1",
+      "JCHAIN",
+      "SDC1",
+      "TNFRSF17"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "NK cell",
+    "genes": [
+      "NKG7",
+      "GNLY",
+      "KLRD1",
+      "NCR1"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Macrophage",
+    "genes": [
+      "C1QA",
+      "C1QB",
+      "CD68",
+      "CSF1R"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Monocyte",
+    "genes": [
+      "FCN1",
+      "LYZ",
+      "S100A8",
+      "CD14"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Dendritic cell",
+    "genes": [
+      "CD1C",
+      "FCER1A",
+      "CLEC9A",
+      "XCR1"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Neutrophil",
+    "genes": [
+      "FCGR3B",
+      "CSF3R",
+      "CXCR2",
+      "S100A9"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Mast cell",
+    "genes": [
+      "TPSAB1",
+      "TPSB2",
+      "KIT",
+      "MS4A2"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Immune",
+    "name": "Eosinophil",
+    "genes": [
+      "CLC",
+      "PRG2",
+      "RNASE2",
+      "SIGLEC8"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "all",
+    "parent": "Stromal",
+    "name": "Fibroblast",
+    "genes": [
+      "DCN",
+      "LUM",
+      "COL1A1",
+      "COL1A2"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Stromal",
+    "name": "Smooth muscle",
+    "genes": [
+      "MYH11",
+      "ACTG2",
+      "TAGLN",
+      "ACTA2"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Stromal",
+    "name": "Pericyte",
+    "genes": [
+      "RGS5",
+      "CSPG4",
+      "PDGFRB",
+      "NOTCH3"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Vascular",
+    "name": "Blood endothelial",
+    "genes": [
+      "PECAM1",
+      "VWF",
+      "CLDN5",
+      "EMCN"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Vascular",
+    "name": "Lymphatic endothelial",
+    "genes": [
+      "PROX1",
+      "LYVE1",
+      "PDPN",
+      "FLT4"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "all",
+    "parent": "Adipose",
+    "name": "Adipocyte",
+    "genes": [
+      "ADIPOQ",
+      "PLIN1",
+      "LEP",
+      "CIDEC"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "all",
+    "parent": "Neural",
+    "name": "Glial cell",
+    "genes": [
+      "SOX10",
+      "PLP1",
+      "S100B",
+      "MPZ"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "all",
+    "parent": "T cell",
+    "name": "CD4 T cell",
+    "genes": [
+      "CD4",
+      "IL7R",
+      "LTB",
+      "CCR7"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "all",
+    "parent": "T cell",
+    "name": "CD8 T cell",
+    "genes": [
+      "CD8A",
+      "CD8B",
+      "CCL5"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "all",
+    "parent": "T cell",
+    "name": "Regulatory T cell",
+    "genes": [
+      "FOXP3",
+      "IL2RA",
+      "CTLA4",
+      "IKZF2"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Breast",
+    "parent": "Epithelial",
+    "name": "Luminal hormone responsive",
+    "genes": [
+      "ESR1",
+      "PGR",
+      "FOXA1",
+      "GATA3"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Breast",
+    "parent": "Epithelial",
+    "name": "Luminal secretory",
+    "genes": [
+      "ELF5",
+      "EHF",
+      "KIT",
+      "LTF"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Breast",
+    "parent": "Epithelial",
+    "name": "Basal-myoepithelial",
+    "genes": [
+      "KRT5",
+      "KRT14",
+      "TP63",
+      "ACTA2",
+      "MYLK"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Colon",
+    "parent": "Epithelial",
+    "name": "Colonocyte",
+    "genes": [
+      "CA1",
+      "CA2",
+      "SLC26A3",
+      "FABP1"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Colon",
+    "parent": "Epithelial",
+    "name": "Goblet cell",
+    "genes": [
+      "MUC2",
+      "CLCA1",
+      "FCGBP",
+      "ZG16"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Colon",
+    "parent": "Epithelial",
+    "name": "Crypt stem-like",
+    "genes": [
+      "LGR5",
+      "OLFM4",
+      "ASCL2",
+      "SMOC2"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Colon",
+    "parent": "Epithelial",
+    "name": "BEST4 colonocyte",
+    "genes": [
+      "BEST4",
+      "OTOP2",
+      "CA7"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Colon",
+    "parent": "Epithelial",
+    "name": "Enteroendocrine cell",
+    "genes": [
+      "CHGA",
+      "CHGB",
+      "NEUROD1"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Colon",
+    "parent": "Epithelial",
+    "name": "Tuft cell",
+    "genes": [
+      "POU2F3",
+      "TRPM5",
+      "ALOX5"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "AT1",
+    "genes": [
+      "AGER",
+      "AQP5",
+      "HOPX",
+      "PDPN"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "AT2",
+    "genes": [
+      "SFTPC",
+      "SFTPB",
+      "ABCA3",
+      "SFTPA1"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Club cell",
+    "genes": [
+      "SCGB1A1",
+      "SCGB3A1",
+      "CYP2F1"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Ciliated cell",
+    "genes": [
+      "FOXJ1",
+      "PIFO",
+      "CAPS",
+      "SNTN"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Airway basal",
+    "genes": [
+      "KRT5",
+      "KRT14",
+      "TP63",
+      "NGFR"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Goblet cell",
+    "genes": [
+      "MUC5AC",
+      "MUC5B",
+      "SPDEF"
+    ],
+    "priority": "core"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Neuroendocrine cell",
+    "genes": [
+      "ASCL1",
+      "CALCA",
+      "CHGA",
+      "CHGB"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Ionocyte",
+    "genes": [
+      "FOXI1",
+      "ASCL3",
+      "CFTR"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Epithelial",
+    "name": "Tuft cell",
+    "genes": [
+      "POU2F3",
+      "TRPM5",
+      "ASCL2"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Macrophage",
+    "name": "Alveolar macrophage",
+    "genes": [
+      "FABP4",
+      "PPARG",
+      "MARCO",
+      "INHBA"
+    ],
+    "priority": "extended"
+  },
+  {
+    "organ": "Lung",
+    "parent": "Macrophage",
+    "name": "Interstitial macrophage-like",
+    "genes": [
+      "FOLR2",
+      "LYVE1",
+      "C1QC",
+      "MRC1"
+    ],
+    "priority": "extended"
+  }
+];
+const states={
+  "Proliferation": "MKI67 TOP2A UBE2C",
+  "ER signaling": "ESR1 PGR GREB1",
+  "HER2 expression": "ERBB2 GRB7",
+  "T cell exhaustion-like": "PDCD1 LAG3 HAVCR2 TOX",
+  "Activated fibroblast-like": "FAP POSTN COL11A1",
+  "Squamous program": "KRT5 KRT14 TP63 KRT17",
+  "Malignancy": ""
+};
+// Historical protein reference; separate from RNA-level annotation.
+const proteins=[{"group":"E","organ":"*","name":"Pan-CK","gene":"KRT family","target":"Broad-spectrum cytokeratin / 广谱细胞角蛋白","cell":"Epithelial cells / 上皮细胞","note":"Normal epithelium also positive / 正常上皮亦阳性"},{"group":"E","organ":"*","name":"CK7","gene":"KRT7","target":"Cytokeratin 7 / 细胞角蛋白7","cell":"Glandular epithelium / 腺上皮","note":"Use with CK20 / 联合CK20"},{"group":"E","organ":"Colorectal,Stomach,Bladder","name":"CK20","gene":"KRT20","target":"Cytokeratin 20 / 细胞角蛋白20","cell":"Intestinal and urothelial cells / 肠及尿路上皮","note":"Not colorectal-specific / 非结直肠特异"},{"group":"E","organ":"*","name":"CK8/18","gene":"KRT8,KRT18","target":"Cytokeratins 8/18 / 细胞角蛋白8/18","cell":"Simple epithelium / 单层上皮","note":"Normal and malignant epithelium / 正常和恶性上皮"},{"group":"E","organ":"Breast,Lung,Esophagus,Skin,Bladder","name":"CK5/6","gene":"KRT5,KRT6 family","target":"Cytokeratins 5/6 / 细胞角蛋白5/6","cell":"Basal/squamous cells / 基底及鳞状细胞","note":"Also mesothelium / 间皮也表达"},{"group":"E","organ":"*","name":"CK19","gene":"KRT19","target":"Cytokeratin 19 / 细胞角蛋白19","cell":"Epithelial cells / 上皮细胞","note":"May be lost in dedifferentiation / 去分化可丢失"},{"group":"E","organ":"*","name":"EpCAM","gene":"EPCAM","target":"Epithelial cell adhesion molecule / 上皮细胞黏附分子","cell":"Epithelial cells / 上皮细胞","note":"Variable in EMT / EMT时可变"},{"group":"E","organ":"*","name":"E-cadherin","gene":"CDH1","target":"Epithelial cadherin / E-钙黏蛋白","cell":"Epithelial junctions / 上皮细胞连接","note":"Loss supports lobular breast phenotype in context / 缺失在乳腺背景下支持小叶表型"},{"group":"E","organ":"Breast,Lung,Esophagus,Skin,Bladder","name":"p63","gene":"TP63","target":"Tumor protein p63 / 肿瘤蛋白p63","cell":"Basal, squamous, myoepithelial cells / 基底、鳞状及肌上皮细胞","note":"Not myoepithelium-specific / 非肌上皮专属"},{"group":"E","organ":"Lung,Esophagus,Skin,Bladder","name":"p40","gene":"TP63","target":"ΔNp63 isoform / ΔNp63亚型","cell":"Squamous differentiation / 鳞状分化","note":"More specific than p63 in lung context / 肺癌背景下较p63特异"},{"group":"E","organ":"*","name":"EMA","gene":"MUC1","target":"Epithelial membrane antigen / 上皮膜抗原","cell":"Epithelial and other cells / 上皮及部分其他细胞","note":"Plasma cells may stain / 浆细胞也可阳性"},{"group":"I","organ":"*","name":"CD45","gene":"PTPRC","target":"Leukocyte common antigen / 白细胞共同抗原","cell":"Leukocytes / 白细胞","note":"Some lymphoid neoplasms lose expression / 部分淋巴肿瘤表达缺失"},{"group":"I","organ":"*","name":"CD3","gene":"CD3D,CD3E,CD3G","target":"T-cell receptor complex / T细胞受体复合体","cell":"T cells / T细胞","note":"Use with subset markers / 联合亚群标志"},{"group":"I","organ":"*","name":"CD4","gene":"CD4","target":"CD4 coreceptor / CD4共受体","cell":"Helper T cells / 辅助性T细胞","note":"Myeloid cells also express; combine CD3 / 髓系也表达，联合CD3"},{"group":"I","organ":"*","name":"CD8","gene":"CD8A,CD8B","target":"CD8 coreceptor / CD8共受体","cell":"Cytotoxic T phenotype / 细胞毒性T细胞表型","note":"Some NK cells also express; combine CD3 / 部分NK也表达，联合CD3"},{"group":"I","organ":"*","name":"FOXP3","gene":"FOXP3","target":"Forkhead box P3 / 叉头框蛋白P3","cell":"Regulatory T phenotype / 调节性T细胞表型","note":"Combine CD3/CD4; activated T cells may express / 联合CD3/CD4，活化T也可表达"},{"group":"I","organ":"*","name":"CD20","gene":"MS4A1","target":"B-cell antigen CD20 / B细胞抗原CD20","cell":"Mature B cells / 成熟B细胞","note":"Usually absent in plasma cells / 浆细胞通常阴性"},{"group":"I","organ":"*","name":"PAX5","gene":"PAX5","target":"Paired box protein 5 / 配对盒蛋白5","cell":"B lineage / B细胞谱系","note":"Lost during plasma cell differentiation / 浆细胞分化时通常丢失"},{"group":"I","organ":"*","name":"CD79a","gene":"CD79A","target":"B-cell receptor component / B细胞受体组分","cell":"B and plasma cells / B细胞及浆细胞","note":"Use in panel / 联合判读"},{"group":"I","organ":"*","name":"CD138","gene":"SDC1","target":"Syndecan-1 / 多配体蛋白聚糖1","cell":"Plasma cells / 浆细胞","note":"Also epithelial / 上皮也表达"},{"group":"I","organ":"*","name":"CD56","gene":"NCAM1","target":"Neural cell adhesion molecule / 神经细胞黏附分子","cell":"NK-enriched cells / NK富集细胞","note":"Use CD3 exclusion; neural cells also express / 排除CD3，神经细胞也表达"},{"group":"I","organ":"*","name":"NKp46","gene":"NCR1","target":"Natural cytotoxicity receptor 1 / 天然细胞毒性受体1","cell":"NK cells / NK细胞","note":"Some innate lymphoid cells also express / 部分先天淋巴样细胞也表达"},{"group":"I","organ":"*","name":"CD68","gene":"CD68","target":"Lysosomal glycoprotein CD68 / 溶酶体糖蛋白CD68","cell":"Macrophage-enriched cells / 巨噬细胞富集群","note":"Not macrophage-exclusive / 非巨噬细胞专属"},{"group":"I","organ":"*","name":"CD163","gene":"CD163","target":"Scavenger receptor CD163 / 清道夫受体CD163","cell":"Monocytes/macrophages / 单核及巨噬细胞","note":"Does not establish M2 function / 不能单独确定M2功能"},{"group":"I","organ":"*","name":"CD14","gene":"CD14","target":"Monocyte antigen / 单核细胞抗原","cell":"Monocytes/macrophages / 单核及巨噬细胞","note":"Variable in tissue macrophages / 组织巨噬细胞表达可变"},{"group":"I","organ":"*","name":"CD11c","gene":"ITGAX","target":"Integrin αX / 整合素αX","cell":"Myeloid/dendritic cells / 髓系及树突状细胞","note":"Not DC-specific / 非DC特异"},{"group":"I","organ":"*","name":"HLA-DR","gene":"HLA-DRA,HLA-DRB family","target":"MHC class II / 主要组织相容性复合体II类","cell":"Antigen-presenting cells / 抗原呈递细胞","note":"Activated and tumor cells may express / 活化及肿瘤细胞亦可表达"},{"group":"I","organ":"*","name":"CD1c","gene":"CD1C","target":"CD1c antigen / CD1c抗原","cell":"cDC2-enriched cells / cDC2富集群","note":"Some B cells express / 部分B细胞表达"},{"group":"I","organ":"*","name":"CD141","gene":"THBD","target":"Thrombomodulin / 血栓调节蛋白","cell":"cDC1 candidate / cDC1候选","note":"Also vascular; combine XCR1/CLEC9A / 血管也表达，联合XCR1/CLEC9A"},{"group":"I","organ":"*","name":"MPO","gene":"MPO","target":"Myeloperoxidase / 髓过氧化物酶","cell":"Granulocytic myeloid cells / 粒细胞系","note":"Not unique to mature neutrophils / 非成熟中性粒细胞专属"},{"group":"I","organ":"*","name":"CD66b","gene":"CEACAM8","target":"Granulocyte antigen / 粒细胞抗原","cell":"Neutrophil-enriched cells / 中性粒细胞富集群","note":"Other granulocytes may express / 其他粒细胞亦可表达"},{"group":"I","organ":"*","name":"Tryptase","gene":"TPSAB1,TPSB2","target":"Mast cell tryptase / 肥大细胞类胰蛋白酶","cell":"Mast cells / 肥大细胞","note":"Granular cytoplasmic pattern / 颗粒状胞质"},{"group":"S","organ":"*","name":"α-SMA","gene":"ACTA2","target":"Alpha smooth muscle actin / α-平滑肌肌动蛋白","cell":"Smooth muscle, myofibroblasts, pericytes / 平滑肌、肌成纤维及周细胞","note":"Also myoepithelium; not CAF-specific / 肌上皮亦表达，非CAF特异"},{"group":"S","organ":"*","name":"FAP","gene":"FAP","target":"Fibroblast activation protein / 成纤维细胞活化蛋白","cell":"Activated fibroblast subsets / 活化成纤维细胞亚群","note":"Not universal CAF marker / 非所有CAF表达"},{"group":"S","organ":"*","name":"PDGFRα","gene":"PDGFRA","target":"Platelet-derived growth factor receptor α / 血小板源生长因子受体α","cell":"Fibroblast-enriched cells / 成纤维细胞富集群","note":"Other lineages also express / 其他谱系也表达"},{"group":"S","organ":"*","name":"Vimentin","gene":"VIM","target":"Vimentin / 波形蛋白","cell":"Mesenchymal cells / 间充质细胞","note":"Also leukocytes and some carcinomas / 白细胞及部分癌也表达"},{"group":"S","organ":"*","name":"Desmin","gene":"DES","target":"Desmin / 结蛋白","cell":"Muscle differentiation / 肌源性分化","note":"Use other myogenic markers / 联合其他肌源标志"},{"group":"S","organ":"*","name":"h-Caldesmon","gene":"CALD1","target":"High-molecular-weight caldesmon / 高分子量钙调结合蛋白","cell":"Smooth muscle / 平滑肌","note":"Helps distinguish myofibroblasts / 辅助鉴别肌成纤维细胞"},{"group":"S","organ":"*","name":"Collagen I","gene":"COL1A1,COL1A2","target":"Type I collagen / I型胶原","cell":"Interstitial matrix / 间质基质","note":"Deposition is not cell count / 沉积不等于细胞计数"},{"group":"S","organ":"*","name":"Collagen IV","gene":"COL4 family","target":"Type IV collagen / IV型胶原","cell":"Basement membrane / 基底膜","note":"Assess continuity with morphology / 结合形态评估连续性"},{"group":"S","organ":"*","name":"Laminin","gene":"LAMA/LAMB/LAMC families","target":"Laminin / 层粘连蛋白","cell":"Basement membrane / 基底膜","note":"Isoform-dependent / 依亚型而异"},{"group":"S","organ":"*","name":"Fibronectin","gene":"FN1","target":"Fibronectin / 纤维连接蛋白","cell":"Extracellular matrix / 细胞外基质","note":"Not fibroblast-specific / 非成纤维细胞特异"},{"group":"V","organ":"*","name":"CD31","gene":"PECAM1","target":"Platelet endothelial cell adhesion molecule / 血小板内皮细胞黏附分子","cell":"Vascular endothelium / 血管内皮","note":"Also some leukocytes and platelets / 部分白细胞及血小板也表达"},{"group":"V","organ":"*","name":"ERG","gene":"ERG","target":"ETS-related gene protein / ETS相关蛋白","cell":"Endothelial cells / 内皮细胞","note":"Also some prostate cancers / 部分前列腺癌亦表达"},{"group":"V","organ":"*","name":"CD34","gene":"CD34","target":"Hematopoietic progenitor antigen / 造血祖细胞抗原","cell":"Vascular and stromal cells / 血管及基质细胞","note":"Not endothelial-specific / 非内皮专属"},{"group":"V","organ":"*","name":"vWF","gene":"VWF","target":"von Willebrand factor / 血管性血友病因子","cell":"Endothelial differentiation / 内皮分化","note":"Also platelet-associated / 也与血小板相关"},{"group":"V","organ":"*","name":"Podoplanin","gene":"PDPN","target":"Podoplanin / 足细胞膜蛋白","cell":"Lymphatic endothelium / 淋巴管内皮","note":"Also mesothelium and some CAFs / 间皮及部分CAF也表达"},{"group":"V","organ":"*","name":"LYVE-1","gene":"LYVE1","target":"Lymphatic vessel endothelial hyaluronan receptor / 淋巴管内皮透明质酸受体","cell":"Lymphatic endothelium / 淋巴管内皮","note":"Some macrophages also express / 部分巨噬细胞也表达"},{"group":"V","organ":"*","name":"PROX1","gene":"PROX1","target":"Prospero homeobox 1 / 同源盒蛋白PROX1","cell":"Lymphatic endothelial identity / 淋巴管内皮身份","note":"Combine with endothelial markers / 联合内皮标志"},{"group":"V","organ":"*","name":"PDGFRβ","gene":"PDGFRB","target":"Platelet-derived growth factor receptor β / 血小板源生长因子受体β","cell":"Pericyte-enriched cells / 周细胞富集群","note":"Use perivascular location / 结合血管周位置"},{"group":"O","organ":"Breast,Bladder","name":"GATA3","gene":"GATA3","target":"GATA binding protein 3 / GATA结合蛋白3","cell":"Mammary/urothelial differentiation / 乳腺及尿路上皮分化","note":"Also T cells and other tumors / T细胞及其他肿瘤也表达"},{"group":"O","organ":"Breast","name":"Mammaglobin","gene":"SCGB2A2","target":"Mammaglobin A / 乳腺珠蛋白A","cell":"Mammary differentiation / 乳腺分化","note":"Sensitivity varies / 敏感性可变"},{"group":"O","organ":"Breast","name":"GCDFP-15","gene":"PIP","target":"Gross cystic disease fluid protein 15 / 大囊性病液蛋白15","cell":"Apocrine/mammary differentiation / 顶泌及乳腺分化","note":"Not breast-exclusive / 非乳腺专属"},{"group":"O","organ":"Breast","name":"SMMHC","gene":"MYH11","target":"Smooth muscle myosin heavy chain / 平滑肌肌球蛋白重链","cell":"Myoepithelium / 肌上皮","note":"Vascular muscle also positive; combine p63 / 血管平滑肌也阳性，联合p63"},{"group":"O","organ":"Breast","name":"Calponin","gene":"CNN1","target":"Calponin 1 / 钙调蛋白结合蛋白","cell":"Myoepithelium and smooth muscle / 肌上皮及平滑肌","note":"Myofibroblasts may stain / 肌成纤维细胞可阳性"},{"group":"O","organ":"Lung,Thyroid","name":"TTF-1","gene":"NKX2-1","target":"Thyroid transcription factor 1 / 甲状腺转录因子1","cell":"Pulmonary/thyroid differentiation / 肺及甲状腺分化","note":"Not all lung adenocarcinomas positive / 非所有肺腺癌阳性"},{"group":"O","organ":"Lung,Kidney","name":"Napsin A","gene":"NAPSA","target":"Napsin A aspartic protease / 天冬氨酸蛋白酶A","cell":"Type II pneumocytes, lung adenocarcinoma / II型肺泡细胞、肺腺癌","note":"Also renal and Müllerian tumors / 肾及苗勒管肿瘤亦可表达"},{"group":"O","organ":"Lung","name":"SFTPC","gene":"SFTPC","target":"Surfactant protein C / 表面活性蛋白C","cell":"Type II alveolar cells / II型肺泡细胞","note":"Research marker / 研究标志"},{"group":"O","organ":"Lung","name":"SCGB1A1","gene":"SCGB1A1","target":"Club cell secretory protein / Club细胞分泌蛋白","cell":"Club cells / Club细胞","note":"Not carcinoma-specific / 非癌特异"},{"group":"O","organ":"Lung,Colorectal,Stomach","name":"MUC2","gene":"MUC2","target":"Mucin 2 / 黏蛋白2","cell":"Goblet and mucinous cells / 杯状及黏液细胞","note":"Not organ-specific / 非器官特异"},{"group":"O","organ":"Colorectal,Stomach","name":"CDX2","gene":"CDX2","target":"Caudal type homeobox 2 / 尾型同源盒蛋白2","cell":"Intestinal differentiation / 肠型分化","note":"Extraintestinal tumors may express / 肠外肿瘤也可表达"},{"group":"O","organ":"Colorectal","name":"SATB2","gene":"SATB2","target":"Special AT-rich sequence-binding protein 2 / 特殊AT富集序列结合蛋白2","cell":"Lower GI differentiation / 下消化道分化","note":"Also osteoblastic tumors / 成骨肿瘤也表达"},{"group":"O","organ":"Colorectal,Stomach,Kidney","name":"Villin","gene":"VIL1","target":"Villin / 绒毛蛋白","cell":"Brush border / 刷状缘","note":"Intestinal and renal / 肠及肾均表达"},{"group":"O","organ":"Stomach","name":"MUC5AC","gene":"MUC5AC","target":"Mucin 5AC / 黏蛋白5AC","cell":"Gastric foveolar cells / 胃小凹上皮","note":"Other mucinous cells also express / 其他黏液细胞亦表达"},{"group":"O","organ":"Stomach","name":"MUC6","gene":"MUC6","target":"Mucin 6 / 黏蛋白6","cell":"Gastric gland/pyloric phenotype / 胃腺及幽门腺表型","note":"Not gastric-specific / 非胃特异"},{"group":"O","organ":"Liver","name":"Arginase-1","gene":"ARG1","target":"Arginase 1 / 精氨酸酶1","cell":"Hepatocellular differentiation / 肝细胞分化","note":"Normal hepatocytes and myeloid cells may express / 正常肝细胞及髓系可表达"},{"group":"O","organ":"Liver","name":"Hep Par 1","gene":"CPS1","target":"Hepatocyte paraffin antigen / 肝细胞石蜡抗原","cell":"Hepatocytes / 肝细胞","note":"Some extrahepatic tumors positive / 部分肝外肿瘤阳性"},{"group":"O","organ":"Liver","name":"Glypican-3","gene":"GPC3","target":"Glypican 3 / 磷脂酰肌醇蛋白聚糖3","cell":"HCC-associated phenotype / 肝细胞癌相关表型","note":"Other tumors may express / 其他肿瘤也可表达"},{"group":"O","organ":"Liver,Pancreas","name":"CK19","gene":"KRT19","target":"Cytokeratin 19 / 细胞角蛋白19","cell":"Cholangiocytes and duct cells / 胆管及胰管细胞","note":"Not cholangiocarcinoma-specific / 非胆管癌特异"},{"group":"O","organ":"Kidney,Uterus,Ovary,Thyroid","name":"PAX8","gene":"PAX8","target":"Paired box protein 8 / 配对盒蛋白8","cell":"Renal, Müllerian, thyroid lineage / 肾、苗勒管及甲状腺谱系","note":""},{"group":"O","organ":"Kidney","name":"CAIX","gene":"CA9","target":"Carbonic anhydrase IX / 碳酸酐酶IX","cell":"Clear-cell RCC phenotype / 透明细胞肾癌表型","note":"Pattern and hypoxia matter / 注意模式及缺氧"},{"group":"O","organ":"Kidney,Prostate","name":"AMACR","gene":"AMACR","target":"Alpha-methylacyl-CoA racemase / α-甲基酰基辅酶A消旋酶","cell":"Papillary RCC and prostate cancer phenotype / 乳头状肾癌及前列腺癌表型","note":"Not specific for malignancy / 非恶性特异"},{"group":"O","organ":"Prostate","name":"NKX3.1","gene":"NKX3-1","target":"NK3 homeobox 1 / NK3同源盒蛋白1","cell":"Prostatic differentiation / 前列腺分化","note":"Combine PSA / 联合PSA"},{"group":"O","organ":"Prostate","name":"PSA","gene":"KLK3","target":"Prostate-specific antigen / 前列腺特异性抗原","cell":"Prostatic secretory epithelium / 前列腺分泌上皮","note":"May be reduced in poorly differentiated tumors / 低分化可低表达"},{"group":"O","organ":"Bladder","name":"Uroplakin II","gene":"UPK2","target":"Uroplakin II / 尿路上皮斑蛋白II","cell":"Urothelial differentiation / 尿路上皮分化","note":"Combine GATA3 and p40 / 联合GATA3及p40"},{"group":"O","organ":"Pancreas","name":"SMAD4","gene":"SMAD4","target":"SMAD family member 4 / SMAD家族成员4","cell":"PDAC-associated loss / 胰腺导管癌相关缺失","note":"Internal control required / 需内部阳性对照"},{"group":"O","organ":"Pancreas","name":"Insulin","gene":"INS","target":"Insulin / 胰岛素","cell":"Islet β cells / 胰岛β细胞","note":"Hormone phenotype / 激素表型"},{"group":"O","organ":"Pancreas","name":"Glucagon","gene":"GCG","target":"Glucagon / 胰高血糖素","cell":"Islet α cells / 胰岛α细胞","note":"Not general cancer marker / 非通用癌标志"},{"group":"O","organ":"Uterus,Ovary","name":"WT1","gene":"WT1","target":"Wilms tumor protein 1 / Wilms肿瘤蛋白1","cell":"Serous Müllerian differentiation / 苗勒管浆液性分化","note":"Also mesothelium / 间皮也表达"},{"group":"O","organ":"Uterus","name":"p16","gene":"CDKN2A","target":"Cyclin-dependent kinase inhibitor p16 / 周期蛋白依赖性激酶抑制蛋白p16","cell":"HPV-associated cervical lesion context / HPV相关宫颈病变","note":"Block staining is a surrogate, not direct HPV evidence / 块状阳性是替代指标，非HPV直接证据"},{"group":"O","organ":"Thyroid","name":"Thyroglobulin","gene":"TG","target":"Thyroglobulin / 甲状腺球蛋白","cell":"Thyroid follicular cells / 甲状腺滤泡细胞","note":"Can be lost in dedifferentiation / 去分化可丢失"},{"group":"O","organ":"Thyroid","name":"Calcitonin","gene":"CALCA","target":"Calcitonin / 降钙素","cell":"Thyroid C cells / 甲状腺C细胞","note":"Supports medullary phenotype / 支持髓样表型"},{"group":"L","organ":"Brain","name":"GFAP","gene":"GFAP","target":"Glial fibrillary acidic protein / 胶质纤维酸性蛋白","cell":"Astroglial cells / 星形胶质细胞","note":"Reactive astrocytes also positive / 反应性星形胶质也阳性"},{"group":"L","organ":"Brain","name":"OLIG2","gene":"OLIG2","target":"Oligodendrocyte transcription factor 2 / 少突胶质转录因子2","cell":"Glial lineage / 胶质谱系","note":"Not sufficient for glioma classification / 不能单独分类胶质瘤"},{"group":"L","organ":"Brain","name":"NeuN","gene":"RBFOX3","target":"Neuronal nuclear antigen / 神经元核抗原","cell":"Mature neurons / 成熟神经元","note":"Some neuronal types lack expression / 部分神经元不表达"},{"group":"L","organ":"Brain","name":"IBA1","gene":"AIF1","target":"Ionized calcium-binding adapter molecule 1 / 离子钙结合衔接分子1","cell":"Microglia/macrophages / 小胶质及巨噬细胞","note":"Cannot distinguish resident versus infiltrating alone / 不能单独区分驻留与浸润"},{"group":"L","organ":"Brain","name":"IDH1 R132H","gene":"IDH1","target":"Mutant IDH1 R132H / IDH1 R132H突变蛋白","cell":"IDH1 R132H-mutant glioma / IDH1 R132H突变胶质瘤","note":"Negative does not exclude other IDH variants / 阴性不排除其他IDH变异"},{"group":"L","organ":"Skin,Breast","name":"SOX10","gene":"SOX10","target":"SRY-box transcription factor 10 / SOX转录因子10","cell":"Melanocytic, Schwannian and some mammary cells / 黑色素、施万及部分乳腺细胞","note":"Not melanoma-specific / 非黑色素瘤专属"},{"group":"L","organ":"Skin,Brain","name":"S100","gene":"S100 family","target":"S100 protein / S100蛋白","cell":"Melanocytic and neural cells / 黑色素及神经细胞","note":"Broad sensitivity, limited specificity / 敏感性广，特异性有限"},{"group":"L","organ":"Skin","name":"Melan-A","gene":"MLANA","target":"Melanoma antigen / 黑色素细胞抗原","cell":"Melanocytic differentiation / 黑色素细胞分化","note":"Also adrenal cortical tumors and PEComa / 肾上腺皮质肿瘤及PEComa也表达"},{"group":"L","organ":"Skin","name":"HMB45","gene":"PMEL","target":"Premelanosome protein epitope / 前黑素体蛋白表位","cell":"Melanocytic differentiation / 黑色素细胞分化","note":"Also PEComa / PEComa也表达"},{"group":"L","organ":"*","name":"Synaptophysin","gene":"SYP","target":"Synaptophysin / 突触素","cell":"Neuroendocrine differentiation / 神经内分泌分化","note":"Also neuronal processes / 神经突起也表达"},{"group":"L","organ":"*","name":"Chromogranin A","gene":"CHGA","target":"Chromogranin A / 嗜铬粒蛋白A","cell":"Neuroendocrine granules / 神经内分泌颗粒","note":"May be weak in poorly differentiated NEC / 低分化神经内分泌癌可弱表达"},{"group":"L","organ":"*","name":"INSM1","gene":"INSM1","target":"Insulinoma-associated protein 1 / 胰岛素瘤相关蛋白1","cell":"Neuroendocrine differentiation / 神经内分泌分化","note":"Use in panel / 联合判读"},{"group":"T","organ":"*","name":"Ki-67","gene":"MKI67","target":"Proliferation antigen Ki-67 / 增殖抗原Ki-67","cell":"Cycling cells / 增殖细胞","note":"Not tumor identity / 非肿瘤身份"},{"group":"T","organ":"*","name":"Cleaved caspase-3","gene":"CASP3","target":"Activated caspase-3 / 活化半胱天冬酶3","cell":"Apoptosis-associated cells / 凋亡相关细胞","note":""},{"group":"T","organ":"*","name":"γH2AX","gene":"H2AX","target":"Phosphorylated H2AX Ser139 / 磷酸化H2AX","cell":"DNA damage response / DNA损伤应答","note":"Not unique to double-strand breaks / 非双链断裂专属"},{"group":"T","organ":"*","name":"PD-1","gene":"PDCD1","target":"Programmed cell death protein 1 / 程序性死亡受体1","cell":"Checkpoint-expressing lymphocytes / 检查点表达淋巴细胞","note":"Alone does not prove exhaustion / 单独不能证明耗竭"},{"group":"T","organ":"*","name":"PD-L1","gene":"CD274","target":"Programmed death ligand 1 / 程序性死亡配体1","cell":"Tumor/immune checkpoint ligand / 肿瘤及免疫检查点配体","note":"Assay- and indication-specific scoring / 检测体系及适应证评分不同"},{"group":"T","organ":"*","name":"Granzyme B","gene":"GZMB","target":"Granzyme B / 颗粒酶B","cell":"Cytotoxic effector phenotype / 细胞毒效应表型","note":"Not proof of active killing / 非杀伤功能直接证据"},{"group":"T","organ":"*","name":"CD45RO","gene":"PTPRC","target":"CD45RO splice isoform / CD45RO剪接亚型","cell":"Memory/activated T phenotype / 记忆及活化T细胞表型","note":"Combine CD3 / 联合CD3"},{"group":"T","organ":"*","name":"HIF-1α","gene":"HIF1A","target":"Hypoxia-inducible factor 1α / 缺氧诱导因子1α","cell":"Hypoxia-associated signaling / 缺氧相关信号","note":"Not direct oxygen measurement / 非氧浓度直接测量"},{"group":"T","organ":"*","name":"p53","gene":"TP53","target":"Tumor protein p53 / 肿瘤蛋白p53","cell":"Aberrant expression patterns / 异常表达模式","note":"Pattern not equivalent to sequencing / 染色模式不能替代测序"},{"group":"P","organ":"Breast,Uterus,Ovary","name":"ER","gene":"ESR1","target":"Estrogen receptor α / 雌激素受体α","cell":"Hormone receptor phenotype / 激素受体表型","note":"Indication-specific scoring / 按适应证评分"},{"group":"P","organ":"Breast,Uterus,Ovary","name":"PR","gene":"PGR","target":"Progesterone receptor / 孕激素受体","cell":"Hormone receptor phenotype / 激素受体表型","note":"Validated assay required / 需经验证检测"},{"group":"P","organ":"Breast,Stomach","name":"HER2","gene":"ERBB2","target":"Human epidermal growth factor receptor 2 / 人表皮生长因子受体2","cell":"HER2 expression / HER2表达","note":"Breast and gastric scoring differ / 乳腺与胃癌评分不同"},{"group":"P","organ":"Prostate,Breast","name":"AR","gene":"AR","target":"Androgen receptor / 雄激素受体","cell":"Androgen receptor phenotype / 雄激素受体表型","note":"Not prostate-exclusive / 非前列腺专属"},{"group":"P","organ":"Colorectal,Stomach,Uterus","name":"MLH1","gene":"MLH1","target":"Mismatch repair protein MLH1 / 错配修复蛋白MLH1","cell":"Mismatch repair status / 错配修复状态","note":"Pair PMS2; internal controls / 联合PMS2及内部对照"},{"group":"P","organ":"Colorectal,Stomach,Uterus","name":"PMS2","gene":"PMS2","target":"Mismatch repair protein PMS2 / 错配修复蛋白PMS2","cell":"Mismatch repair status / 错配修复状态","note":"Pair MLH1 / 联合MLH1"},{"group":"P","organ":"Colorectal,Stomach,Uterus","name":"MSH2","gene":"MSH2","target":"Mismatch repair protein MSH2 / 错配修复蛋白MSH2","cell":"Mismatch repair status / 错配修复状态","note":"Pair MSH6; internal controls / 联合MSH6及内部对照"},{"group":"P","organ":"Colorectal,Stomach,Uterus","name":"MSH6","gene":"MSH6","target":"Mismatch repair protein MSH6 / 错配修复蛋白MSH6","cell":"Mismatch repair status / 错配修复状态","note":"Pair MSH2 / 联合MSH2"},{"group":"P","organ":"Lung","name":"ALK","gene":"ALK","target":"Anaplastic lymphoma kinase / 间变性淋巴瘤激酶","cell":"ALK expression / ALK表达","note":"Validated assay; molecular confirmation as appropriate / 经验证检测，必要时分子确认"},{"group":"P","organ":"Lung","name":"ROS1","gene":"ROS1","target":"ROS proto-oncogene 1 / ROS1原癌基因","cell":"ROS1 expression / ROS1表达","note":"Positive screen may need molecular confirmation / 筛查阳性可能需分子确认"}];
 const groups={"E":"Epithelial & basal / 上皮与基底","I":"Immune cells / 免疫细胞","S":"Stroma & ECM / 基质与细胞外基质","V":"Blood & lymphatic vessels / 血管与淋巴管","O":"Organ lineages / 器官相关谱系","L":"Other lineages / 其他细胞谱系","T":"Cell states / 细胞状态","P":"Clinical biomarkers / 临床生物标志物"};
-const organs={"*":"Shared / 通用","Breast":"Breast / 乳腺","Lung":"Lung / 肺","Colorectal":"Colorectal / 结直肠","Stomach":"Stomach / 胃","Liver":"Liver / 肝","Kidney":"Kidney / 肾","Brain":"Brain / 脑","Prostate":"Prostate / 前列腺","Pancreas":"Pancreas / 胰腺","Uterus":"Uterus & cervix / 子宫及宫颈","Ovary":"Ovary / 卵巢","Esophagus":"Esophagus / 食管","Bladder":"Bladder / 膀胱","Skin":"Skin / 皮肤","Thyroid":"Thyroid / 甲状腺"};
-const sites={"N":"Nucleus / 细胞核","C":"Cytoplasm / 细胞质","M":"Membrane / 细胞膜","X":"Extracellular / 细胞外"};
-const panels=[["Breast invasion / 乳腺浸润","Pan-CK + p63 + SMMHC","Evaluate myoepithelial distribution; absence alone is not diagnostic. / 评估肌上皮分布，单纯缺失不能确诊浸润。"],["Nodal metastasis / 淋巴结转移","Pan-CK + GATA3 (breast context) + CD45","Identify epithelial cells among leukocytes; correlate with primary tumor and morphology. / 在白细胞中寻找上皮细胞，结合原发灶和形态。"],["Lung subtype / 肺癌分型","TTF-1 + Napsin A + p40","Supports glandular versus squamous differentiation. / 辅助鉴别腺性与鳞状分化。"],["Colorectal lineage / 结直肠谱系","CK7 + CK20 + CDX2 + SATB2","Pattern supports lower GI origin; not definitive. / 支持下消化道来源，非绝对。"],["Immune phenotyping / 免疫细胞分型","Pan-CK + CD3 + CD8 + CD4 + FOXP3 + CD20 + CD68 + CD163","Require coexpression and exclusion logic; CD68/CD163 do not establish M1/M2 function. / 需要联合表达与排除逻辑，不能直接确定M1/M2功能。"],["Vessels / 血管与淋巴管","CD31 + ERG + PDPN + PROX1 + α-SMA","Use localization and lineage together. / 结合定位及谱系。"],["Tumor–stroma interface / 肿瘤基质界面","Pan-CK + FAP + α-SMA + Collagen IV","Separate compartments and assess matrix architecture. / 区分组织区室及评估基质结构。"],["MMR / 错配修复","MLH1 + PMS2 + MSH2 + MSH6","Check internal controls; IHC loss is not a germline diagnosis. / 检查内部对照，IHC缺失不等于胚系诊断。"]];
-const refs=[["Human Protein Atlas — tissue expression / 组织表达","https://www.proteinatlas.org/humanproteome/tissue"],["SEOM–GECOD 2025 — unknown primary / 原发灶不明肿瘤","https://pmc.ncbi.nlm.nih.gov/articles/PMC13099792/"],["Pathology consensus — lineage panels / 谱系组合","https://pmc.ncbi.nlm.nih.gov/articles/PMC6182632/"],["Pitfalls in breast pathology / 乳腺病理陷阱","https://doi.org/10.1111/his.14799"],["Multiplex IF immune panels / 多重免疫荧光组合","https://doi.org/10.1038/s41598-021-88156-0"],["Published antibody clone examples / 抗体克隆文献示例","https://pmc.ncbi.nlm.nih.gov/articles/PMC12707859/"],["CAP IHC analytic validation / 免疫组化验证","https://www.cap.org/cap-guidelines/principles-of-analytic-validation-of-immunohistochemical-assays/"],["CAP IHC topic center / 免疫组化专题","https://www.cap.org/education/practice-hubs/immunohistochemistry-topic-center/"],["NordiQC — IHC quality assessment / 免疫组化质控","https://www.nordiqc.org/"],["Antibody Registry — RRID / 抗体标识检索","https://antibodyregistry.org/"]];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const options=(obj,first)=>'<option value="">'+first+'</option>'+Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+
+const labels={all:'Shared · 通用',Breast:'Breast · 乳腺',Colon:'Colon · 结肠',Lung:'Lung · 肺'};
+const zh={Epithelial:'上皮',Immune:'免疫',Stromal:'基质',Vascular:'血管与淋巴管',Adipose:'脂肪',Neural:'神经胶质'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=genes=>genes.map(g=>'<span class="bm-gene">'+esc(g)+'</span>').join('');
+let selected='all',mode='rna',lineage='',priority='';
+const organKeys=()=>['all',...new Set(taxonomy.filter(r=>r.organ!=='all').map(r=>r.organ))];
+const roots=taxonomy.filter(r=>r.parent==='root');
 export function markerAtlas(){
-return '<section class="pane atlas marker-atlas"><div class="marker-intro"><div><div class="eyebrow">Reference library · Human tissues</div><h2>Marker &amp; Antibody Atlas <small>标志物与抗体图谱</small></h2><p>Explore protein targets by cell lineage, organ and subcellular localization.<br>按细胞谱系、器官及亚细胞定位查阅蛋白靶标与抗体。</p></div><div class="marker-stat"><strong>'+rows.length+'</strong>Reference entries / 参考条目<br><small>'+Object.keys(groups).length+' categories</small></div></div><div class="marker-tabs" role="group" aria-label="Atlas views"><button data-marker-tab="catalog" aria-pressed="true">Marker catalog · 标志物目录</button><button data-marker-tab="panels" aria-pressed="false">Example panels · 组合示例</button><button data-marker-tab="guide" aria-pressed="false">Antibody guide · 抗体指南</button></div><div data-marker-view="catalog"><p class="marker-notice">A marker is a biological target or feature; an antibody is a detection reagent. Positive staining alone does not establish identity or malignancy. / Marker是生物学靶标或特征，抗体是检测工具；单一阳性不能确定细胞身份或恶性。</p><div class="marker-filters"><label>Search / 搜索<input id="marker-search" type="search" placeholder="CD8, KRT19, macrophage, 巨噬细胞…"></label><label>Organ / 器官<select id="marker-organ">'+options(Object.fromEntries(Object.entries(organs).filter(([k])=>k!=="*")),"All organs / 全部器官")+'</select></label><label>Location / 定位<select id="marker-site">'+options(sites,"All locations / 全部定位")+'</select></label><button id="marker-reset">Reset / 重置</button></div><div class="marker-layout"><aside class="marker-categories"><div class="panel-label">CELL &amp; TISSUE INDEX / 分类</div><button data-marker-group="" aria-pressed="true">All categories / 全部分类 <small>'+rows.length+'</small></button>'+Object.entries(groups).map(([k,v])=>'<button data-marker-group="'+k+'" aria-pressed="false">'+esc(v)+' <small>'+rows.filter(r=>r[0]===k).length+'</small></button>').join('')+'</aside><div class="marker-results"><div class="marker-results-head"><span id="marker-count" role="status" aria-live="polite"></span><label><input id="marker-shared" type="checkbox" checked> Include shared markers / 包含通用标志物</label></div><div id="marker-results"></div></div></div></div><div data-marker-view="panels" hidden><p class="marker-notice">Illustrative learning panels, not validated clinical assays or fixed experimental protocols. / 学习型组合示例，并非已验证临床检测或固定实验方案。</p><div class="marker-panels">'+panels.map(([t,m,d])=>'<article><h3>'+esc(t)+'</h3><strong>'+esc(m)+'</strong><p>'+esc(d)+'</p></article>').join('')+'</div></div><div data-marker-view="guide" hidden><div class="marker-panels"><article><h3>Target → antibody → signal / 靶标、抗体与信号</h3><p>CK19 protein → anti-CK19 primary antibody → DAB or fluorescence signal. KRT19 encodes CK19; mRNA abundance is not protein abundance.</p><p>CK19蛋白→靶向一抗→DAB或荧光信号。KRT19编码CK19；RNA表达不等于蛋白表达。</p></article><article><h3>Clone &amp; epitope / 克隆与表位</h3><p>Clone identifies a monoclonal antibody lineage; epitope is its binding region. AE1/AE3 is a cocktail. Record vendor, catalog, RRID, clone, host, reactivity, lot and conjugate.</p><p>克隆标识单克隆抗体来源，表位是结合区域。AE1/AE3是抗体混合物。记录厂家、货号、RRID、克隆、宿主、物种反应性、批号和偶联物。</p></article><article><h3>Validation / 实验验证</h3><p>Check FFPE-IHC, IF or flow application, fixation, retrieval, expected localization and positive/negative controls. Verify clone-specific performance; multiplex imaging also requires assessment of cross-reactivity and spectral spillover.</p><p>核对适用技术、固定、抗原修复、预期定位及阳性/阴性对照；验证具体克隆性能，多重成像需评估交叉反应与光谱串扰。</p></article><article><h3>Spatial analysis / 空间分析</h3><p>Use coexpression, morphology and context for cell identity. ECM is structural, not a cell identity. Serial H&amp;E/IHC sections do not guarantee one-to-one cell correspondence.</p><p>联合表达、形态和组织背景确定细胞身份；ECM反映结构而非细胞身份；连续切片不能保证细胞一一对应。</p></article></div></div><details class="marker-references"><summary>Sources &amp; further reading / 参考资料</summary><div>'+refs.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>').join('')+'</div></details><p class="marker-foot">Curated human-tissue learning index, not an exhaustive antibody inventory. Organ tags are selected contexts, not exclusive expression. Clone examples are illustrative; — means not specified. / 人体组织学习索引，非完整抗体库；器官标签是使用场景而非特异表达；克隆仅为示例，—表示未指定。</p></section>';
+return '<section class="pane atlas marker-atlas"><div class="marker-intro"><div><div class="eyebrow">Human tissue · Molecular reference</div><h2>Biomarkers <small>生物学标志物</small></h2><p>Cell identities, tissue-specific subtypes and molecular programs.</p></div><div class="marker-stat"><strong>'+taxonomy.length+'</strong>RNA taxonomy entries<br><small>'+ (organKeys().length-1)+' organs · '+roots.length+' lineages</small></div></div><div class="bm-toolbar"><label>Search markers or cells<input id="bm-search" type="search" placeholder="EPCAM, macrophage, 乳腺…"></label><label>Priority<select id="bm-priority"><option value="">All priorities</option><option value="core">Core</option><option value="extended">Extended</option></select></label></div><div class="marker-layout"><aside class="marker-categories"><div class="panel-label">RNA CELL TAXONOMY / 细胞分类</div><div id="bm-organs">'+organKeys().map(o=>'<button data-bm-organ="'+esc(o)+'">'+esc(labels[o]||o)+' <small>'+taxonomy.filter(r=>r.organ===o).length+'</small></button>').join('')+'</div><div class="panel-label bm-index-label">LINEAGE / 谱系</div><div id="bm-lineages"><button data-bm-lineage="">All lineages</button>'+roots.map(r=>'<button data-bm-lineage="'+r.name+'">'+r.name+' <small>'+zh[r.name]+'</small></button>').join('')+'</div><div class="panel-label bm-index-label">OTHER BIOMARKERS / 其他</div><button data-bm-mode="state">Cell states &amp; programs</button><button data-bm-mode="protein">Protein reference</button></aside><div class="marker-results"><div id="bm-content"></div></div></div><p class="marker-foot">Research candidate markers, not validated diagnostic rules. RNA abundance is not protein abundance. Cell identity requires context and joint expression; core/extended indicate research priority, not specificity.</p></section>';
 }
 export function bindMarkerAtlas(){
 const root=document.querySelector('.marker-atlas');if(!root)return;
-let group='';const $=s=>root.querySelector(s);
-const q=$('#marker-search'),o=$('#marker-organ'),s=$('#marker-site'),shared=$('#marker-shared');
+const q=root.querySelector('#bm-search'),p=root.querySelector('#bm-priority'),out=root.querySelector('#bm-content');
+p.value=priority;
+const match=(...v)=>q.value.trim().toLowerCase().split(/\s+/).every(t=>v.join(' ').toLowerCase().includes(t));
 function render(){
-const terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-const found=rows.filter(r=>(!group||r[0]===group)&&(!o.value||r[1].split(',').includes(o.value)||(shared.checked&&r[1]==='*'))&&(!s.value||r[6].split(',').includes(s.value))&&terms.every(t=>[...r,groups[r[0]],...r[1].split(',').map(k=>organs[k]),...r[6].split(',').map(k=>sites[k])].join(' ').toLowerCase().includes(t)));
-$('#marker-count').textContent=found.length+' / '+rows.length+' entries · 条目';
-$('#marker-results').innerHTML=found.length?Object.entries(groups).map(([g,title])=>{const rr=found.filter(r=>r[0]===g);return rr.length?'<section class="marker-section"><h3>'+esc(title)+' <small>'+rr.length+'</small></h3><div class="atlas-table marker-table"><table><thead><tr><th>Marker / 基因</th><th>Target &amp; antibody / 靶标与抗体</th><th>Cells &amp; location / 细胞与定位</th><th>Interpretation / 判读要点</th></tr></thead><tbody>'+rr.map(r=>'<tr><td><strong>'+esc(r[2])+'</strong><small>'+esc(r[3])+'</small></td><td>'+esc(r[4])+'<small>Antibody / 抗体: '+esc(r[2]==='HMB45'?'anti-PMEL':r[2]==='Hep Par 1'?'anti-CPS1 (Hep Par 1)':'anti-'+r[2])+'</small><small>Clone example / 克隆示例: '+esc(r[5])+'</small></td><td>'+esc(r[7])+'<div class="marker-locations">'+r[6].split(',').map(k=>'<span>'+esc(sites[k])+'</span>').join('')+'</div><small>'+r[1].split(',').map(k=>esc(organs[k])).join(' · ')+'</small></td><td>'+esc(r[8])+'</td></tr>').join('')+'</tbody></table></div></section>':''}).join(''):'<div class="empty">No matching markers / 未找到匹配标志物</div>';
+root.querySelectorAll('[data-bm-organ]').forEach(b=>b.setAttribute('aria-pressed',String(mode==='rna'&&b.dataset.bmOrgan===selected)));
+root.querySelectorAll('[data-bm-lineage]').forEach(b=>b.setAttribute('aria-pressed',String(mode==='rna'&&b.dataset.bmLineage===lineage)));
+root.querySelectorAll('[data-bm-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bmMode===mode)));
+p.disabled=mode!=='rna';
+if(mode==='state'){out.innerHTML='<div class="bm-heading"><h3>Cell states &amp; molecular programs</h3><p>Separate attributes, not cell identities. All require independent validation.</p></div>'+Object.entries(states).filter(([n,g])=>match(n,g)).map(([n,g])=>'<div class="bm-node"><strong>'+esc(n)+'</strong><div class="bm-genes">'+(g?chips(g.split(' ')):'<small>No fixed marker set — independent evidence required.</small>')+'</div></div>').join('');return;}
+if(mode==='protein'){out.innerHTML='<div class="bm-heading"><h3>Protein biomarker reference</h3><p>Historical protein-level notes; not RNA annotation rules. Organ associations are not exclusive.</p></div>'+Object.entries(groups).map(([k,title])=>{const found=proteins.filter(r=>r.group===k&&match(...Object.values(r)));return found.length?'<details class="bm-group" open><summary>'+esc(title)+' <small>'+found.length+'</small></summary>'+found.map(r=>'<div class="bm-node"><strong>'+esc(r.name)+'</strong><div class="bm-genes">'+chips([r.gene])+'</div><p>'+esc(r.cell)+' · '+esc(r.organ==='*'?'Shared':r.organ)+'</p><p>'+esc(r.note)+'</p></div>').join('')+'</details>':''}).join('');return;}
+const eligible=taxonomy.filter(r=>r.organ==='all'||r.organ===selected);
+const hits=new Set(eligible.filter(r=>(!priority||r.priority===priority)&&match(r.name,r.parent,r.genes.join(' '),labels[r.organ]||r.organ,zh[r.name]||'',zh[r.parent]||'')));
+function node(r){const children=eligible.filter(c=>c.parent===r.name).map(node).filter(Boolean);if(!hits.has(r)&&!children.length)return '';return '<div class="bm-branch"><div class="bm-node '+(hits.has(r)?'':'bm-context')+'"><div class="bm-node-title"><strong>'+esc(r.name)+(zh[r.name]?' <small>'+zh[r.name]+'</small>':'')+'</strong><span class="bm-priority">'+esc(r.priority)+'</span>'+(r.organ!=='all'?'<span class="bm-organ">'+esc(r.organ)+'</span>':'')+'</div><div class="bm-genes">'+chips(r.genes)+'</div></div>'+(children.length?'<div class="bm-children">'+children.join('')+'</div>':'')+'</div>';}
+const sections=roots.filter(r=>!lineage||r.name===lineage).map(r=>{const tree=node(r);return tree?'<section class="bm-group">'+tree+'</section>':''}).join('');
+out.innerHTML='<div class="bm-heading"><h3>'+esc(labels[selected]||selected)+'</h3><p>'+(selected==='all'?'Shared cell lineages and subtypes across tissues.':'Shared lineages with '+esc(selected)+'-specific subtypes highlighted.')+'</p></div>'+(sections||'<p class="marker-notice">No matching cells or markers.</p>');
 }
-function pick(g){group=g;root.querySelectorAll('[data-marker-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.markerGroup===g)));render()}
-root.querySelectorAll('[data-marker-group]').forEach(b=>b.onclick=()=>pick(b.dataset.markerGroup));
-root.querySelectorAll('[data-marker-tab]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-marker-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelectorAll('[data-marker-view]').forEach(v=>v.hidden=v.dataset.markerView!==b.dataset.markerTab)});
-q.oninput=render;o.onchange=s.onchange=shared.onchange=render;
-$('#marker-reset').onclick=()=>{q.value=o.value=s.value='';shared.checked=true;pick('')};render();
+root.querySelectorAll('[data-bm-organ]').forEach(b=>b.onclick=()=>{selected=b.dataset.bmOrgan;mode='rna';lineage='';render()});
+root.querySelectorAll('[data-bm-lineage]').forEach(b=>b.onclick=()=>{lineage=b.dataset.bmLineage;mode='rna';render()});
+root.querySelectorAll('[data-bm-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.bmMode;render()});
+q.oninput=render;p.onchange=()=>{priority=p.value;render()};render();
 }
