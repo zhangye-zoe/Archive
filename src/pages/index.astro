@@ -3,11 +3,31 @@ import '../styles/global.css';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 const base=import.meta.env.BASE_URL;
 // Embed public archive data in the same deployment as the application.
 // Independent, fixed-URL JSON caches must not mix old notes with a new page.
 const loadData=(name)=>JSON.parse(readFileSync(resolve(process.cwd(),'public','data',name+'.json'),'utf8'));
 const archiveData={papers:loadData('papers'),entries:loadData('entries')};
+// Derive updates from committed content, keeping original publication dates unchanged.
+const git=(args)=>{try{return execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']}).trim()}catch{return ''}};
+const history=git(['log','--format=%H%x09%cs','--','public/data/entries.json']).split('\n').filter(Boolean);
+const latest=new Map();
+const key=e=>JSON.stringify([e.module,e.category,e.title]);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let newer=archiveData.entries;
+for(const line of history){
+ const [sha,date]=line.split('\t');
+ let older;try{older=JSON.parse(git(['show',sha+'^:public/data/entries.json']))}catch{older=[]}
+ const previous=new Map(older.map(e=>[key(e),e]));
+ for(const e of newer){if(!latest.has(key(e))&&!same(e,previous.get(key(e))))latest.set(key(e),date)}
+ newer=older;
+}
+const recent=archiveData.entries.filter(e=>e.module!=='lexicon').map(e=>({...e,updatedAt:latest.get(key(e))||e.date}));
+const topics=[['Anatomy & pathology','cancer',['src/scripts/cancer-atlas.js','src/scripts/breast-atlas.js','src/scripts/lung-atlas.js']],['Biomarker reference','cancer',['src/scripts/marker-atlas.js']],['Archive layout','home',['src/styles/global.css','src/styles/cancer-library.css','src/pages/index.astro']]];
+for(const [title,module,files] of topics){const date=git(['log','-1','--format=%cs','--',...files]);if(date)recent.push({title,module,category:'Archive update',summary:'Knowledge structure and presentation updated',body:'Automatically generated from the latest committed source changes.',date,updatedAt:date})}
+recent.sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+const serializedRecent=JSON.stringify(recent).replace(/</g,'\\u003c');
 const serializedData=JSON.stringify(archiveData).replace(/</g,'\\u003c');
 const revision=createHash('sha256').update(serializedData).digest('hex').slice(0,12);
 ---
@@ -15,5 +35,6 @@ const revision=createHash('sha256').update(serializedData).digest('hex').slice(0
 <header><a class="brand" href="#home">Archive</a><nav id="nav"></nav><button id="theme" aria-label="Switch color theme">☾ Night</button></header>
 <main id="app" data-base={base} data-revision={revision}></main><footer class="archive-footer"><div class="footer-inner"><div class="footer-identity"><span class="footer-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg></span><div><a class="footer-title" href="#home">Archive <span>·</span> Ye Zhang</a><p>A personal research and knowledge archive.</p></div></div><div class="footer-links"><a href="https://zhangye-zoe.com/">Homepage <span aria-hidden="true">↗</span></a><a href="https://github.com/zhangye-zoe/Archive">Source <span aria-hidden="true">↗</span></a><a href="#literature">Literature <span aria-hidden="true">→</span></a></div></div><div class="footer-bottom"><span>© {new Date().getFullYear()} Ye Zhang</span><span>Built with <a href="https://astro.build/">Astro</a> <span aria-hidden="true">·</span> Hosted on <a href="https://pages.github.com/">GitHub Pages</a></span></div></footer>
 <script type="application/json" id="archive-data" is:inline set:html={serializedData}></script>
+<script type="application/json" id="archive-recent" is:inline set:html={serializedRecent}></script>
 <script src="../scripts/client.js"></script>
 </body></html>
